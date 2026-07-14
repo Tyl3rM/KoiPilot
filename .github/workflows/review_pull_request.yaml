@@ -18,7 +18,7 @@ jobs:
   redirect:
     if: >-
       ${{
-        github.repository == 'FrogAi/FrogPilot' &&
+        github.repository == 'FrogAi/KoiPilot' &&
         github.event.pull_request.base.ref != vars.BRANCH_PR_TARGET &&
         github.event.pull_request.user.login != 'FrogAi' &&
         (github.event.action != 'reopened' || github.actor != 'FrogAi')

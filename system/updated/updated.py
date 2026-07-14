@@ -22,7 +22,7 @@ from openpilot.selfdrive.controls.lib.alertmanager import set_offroad_alert
 from openpilot.system.hardware import AGNOS, HARDWARE
 from openpilot.system.version import get_build_metadata
 
-from openpilot.frogpilot.common.frogpilot_variables import BACKUP_PATH, get_frogpilot_toggles, params_memory
+from openpilot.koipilot.common.koipilot_variables import BACKUP_PATH, get_koipilot_toggles, params_memory
 
 LOCK_FILE = os.getenv("UPDATER_LOCK_FILE", "/tmp/safe_staging_overlay.lock")
 STAGING_ROOT = os.getenv("UPDATER_STAGING_ROOT", "/data/safe_staging")
@@ -441,15 +441,15 @@ def main() -> None:
     # Run the update loop
     first_run = True
 
-    # FrogPilot variables
+    # KoiPilot variables
     install_date_set = params.get("InstallDate", encoding='utf-8') is not None and params.get("Updated", encoding='utf-8') is not None
 
-    frogpilot_toggles = get_frogpilot_toggles()
+    koipilot_toggles = get_koipilot_toggles()
 
     while True:
       wait_helper.ready_event.clear()
 
-      frogpilot_toggles = get_frogpilot_toggles()
+      koipilot_toggles = get_koipilot_toggles()
 
       manual_update_requested = params_memory.get_bool("ManualUpdateInitiated")
       params_memory.remove("ManualUpdateInitiated")
@@ -483,7 +483,7 @@ def main() -> None:
         last_fetch = read_time_from_param(params, "UpdaterLastFetchTime")
         timed_out = last_fetch is None or (datetime.datetime.utcnow() - last_fetch > datetime.timedelta(days=3))
         user_requested_fetch = wait_helper.user_request == UserRequest.FETCH
-        if manual_update_requested or frogpilot_toggles.automatic_updates:
+        if manual_update_requested or koipilot_toggles.automatic_updates:
           if params.get_bool("NetworkMetered") and not timed_out and not user_requested_fetch:
             cloudlog.info("skipping fetch, connection metered")
           elif wait_helper.user_request == UserRequest.CHECK:

@@ -35,37 +35,37 @@ Sidebar::Sidebar(QWidget *parent) : QFrame(parent), onroad(false), flag_pressed(
 
   pm = std::make_unique<PubMaster, const std::initializer_list<const char *>>({"userFlag"});
 
-  // FrogPilot variables
-  QObject::connect(frogpilotUIState(), &FrogPilotUIState::themeUpdated, this, &Sidebar::updateTheme);
+  // KoiPilot variables
+  QObject::connect(koipilotUIState(), &KoiPilotUIState::themeUpdated, this, &Sidebar::updateTheme);
 }
 
 void Sidebar::updateTheme() {
-  FrogPilotUIState &fs = *frogpilotUIState();
-  FrogPilotUIScene &frogpilot_scene = fs.frogpilot_scene;
-  QJsonObject &frogpilot_toggles = fs.frogpilot_toggles;
+  KoiPilotUIState &fs = *koipilotUIState();
+  KoiPilotUIScene &koipilot_scene = fs.koipilot_scene;
+  QJsonObject &koipilot_toggles = fs.koipilot_toggles;
 
   update_theme(&fs);
 
-  isCPU = frogpilot_toggles.value("cpu_metrics").toBool();
-  isDeveloperUI = frogpilot_toggles.value("developer_ui").toBool();
-  isFahrenheit = frogpilot_toggles.value("fahrenheit").toBool();
-  isGPU = frogpilot_toggles.value("gpu_metrics").toBool();
-  isIP = frogpilot_toggles.value("ip_metrics").toBool();
-  isMemoryUsage = frogpilot_toggles.value("memory_metrics").toBool();
-  isNumericalTemp = frogpilot_toggles.value("numerical_temp").toBool();
-  isStorageLeft = frogpilot_toggles.value("storage_left_metrics").toBool();
-  isStorageUsed = frogpilot_toggles.value("storage_used_metrics").toBool();
-  sidebar_color1 = frogpilot_scene.use_stock_colors ? good_color : frogpilot_scene.sidebar_color1;
-  sidebar_color2 = frogpilot_scene.use_stock_colors ? good_color : frogpilot_scene.sidebar_color2;
-  sidebar_color3 = frogpilot_scene.use_stock_colors ? good_color : frogpilot_scene.sidebar_color3;
+  isCPU = koipilot_toggles.value("cpu_metrics").toBool();
+  isDeveloperUI = koipilot_toggles.value("developer_ui").toBool();
+  isFahrenheit = koipilot_toggles.value("fahrenheit").toBool();
+  isGPU = koipilot_toggles.value("gpu_metrics").toBool();
+  isIP = koipilot_toggles.value("ip_metrics").toBool();
+  isMemoryUsage = koipilot_toggles.value("memory_metrics").toBool();
+  isNumericalTemp = koipilot_toggles.value("numerical_temp").toBool();
+  isStorageLeft = koipilot_toggles.value("storage_left_metrics").toBool();
+  isStorageUsed = koipilot_toggles.value("storage_used_metrics").toBool();
+  sidebar_color1 = koipilot_scene.use_stock_colors ? good_color : koipilot_scene.sidebar_color1;
+  sidebar_color2 = koipilot_scene.use_stock_colors ? good_color : koipilot_scene.sidebar_color2;
+  sidebar_color3 = koipilot_scene.use_stock_colors ? good_color : koipilot_scene.sidebar_color3;
 
-  if (util::random_int(0, 100) == 69 && frogpilot_toggles.value("random_events").toBool()) {
-    loadImage("../../frogpilot/assets/random_events/icons/button_home", home_img, home_gif, home_btn.size(), this);
+  if (util::random_int(0, 100) == 69 && koipilot_toggles.value("random_events").toBool()) {
+    loadImage("../../koipilot/assets/random_events/icons/button_home", home_img, home_gif, home_btn.size(), this);
   } else {
-    loadImage("../../frogpilot/assets/active_theme/icons/button_home", home_img, home_gif, home_btn.size(), this);
+    loadImage("../../koipilot/assets/active_theme/icons/button_home", home_img, home_gif, home_btn.size(), this);
   }
-  loadImage("../../frogpilot/assets/active_theme/icons/button_flag", flag_img, flag_gif, home_btn.size(), this);
-  loadImage("../../frogpilot/assets/active_theme/icons/button_settings", settings_img, settings_gif, settings_btn.size(), this);
+  loadImage("../../koipilot/assets/active_theme/icons/button_flag", flag_img, flag_gif, home_btn.size(), this);
+  loadImage("../../koipilot/assets/active_theme/icons/button_settings", settings_img, settings_gif, settings_btn.size(), this);
 }
 
 void Sidebar::showEvent(QShowEvent *event) {
@@ -116,7 +116,7 @@ void Sidebar::mousePressEvent(QMouseEvent *event) {
   }
 
   update();
-  updateFrogPilotToggles();
+  updateKoiPilotToggles();
 }
 
 void Sidebar::mouseReleaseEvent(QMouseEvent *event) {
@@ -136,7 +136,7 @@ void Sidebar::mouseReleaseEvent(QMouseEvent *event) {
 void Sidebar::offroadTransition(bool offroad) {
   onroad = !offroad;
 
-  // FrogPilot variables
+  // KoiPilot variables
   if (onroad) {
     updateTheme();
   }
@@ -144,7 +144,7 @@ void Sidebar::offroadTransition(bool offroad) {
   update();
 }
 
-void Sidebar::updateState(const UIState &s, const FrogPilotUIState &fs) {
+void Sidebar::updateState(const UIState &s, const KoiPilotUIState &fs) {
   if (!isVisible()) return;
 
   auto &sm = *(s.sm);
@@ -184,9 +184,9 @@ void Sidebar::updateState(const UIState &s, const FrogPilotUIState &fs) {
   }
   setProperty("pandaStatus", QVariant::fromValue(pandaStatus));
 
-  // FrogPilot variables
+  // KoiPilot variables
   const SubMaster &frog_sm = *(fs.sm);
-  const cereal::FrogPilotDeviceState::Reader &frogpilotDeviceState = frog_sm["frogpilotDeviceState"].getFrogpilotDeviceState();
+  const cereal::KoiPilotDeviceState::Reader &koipilotDeviceState = frog_sm["koipilotDeviceState"].getKoipilotDeviceState();
 
   if (isCPU || isGPU) {
     capnp::List<int8_t>::Reader cpu_loads = deviceState.getCpuUsagePercent();
@@ -208,8 +208,8 @@ void Sidebar::updateState(const UIState &s, const FrogPilotUIState &fs) {
   if (isMemoryUsage || isStorageLeft || isStorageUsed) {
     int free_space = deviceState.getFreeSpacePercent();
     int memory_usage = deviceState.getMemoryUsagePercent();
-    int storage_left = frogpilotDeviceState.getFreeSpace();
-    int storage_used = frogpilotDeviceState.getUsedSpace();
+    int storage_left = koipilotDeviceState.getFreeSpace();
+    int storage_used = koipilotDeviceState.getUsedSpace();
 
     QString memory = QString::number(memory_usage) + "%";
     QString storage = QString::number(isStorageLeft ? storage_left : storage_used) + tr(" GB");
@@ -273,7 +273,7 @@ void Sidebar::paintEvent(QPaintEvent *event) {
     p.setPen(QColor(0xff, 0xff, 0xff));
     p.save();
     p.setFont(InterFont(30));
-    p.drawText(QRect(50, 196, 225, 27), Qt::AlignLeft | Qt::AlignVCenter, frogpilotUIState()->wifi->getIp4Address());
+    p.drawText(QRect(50, 196, 225, 27), Qt::AlignLeft | Qt::AlignVCenter, koipilotUIState()->wifi->getIp4Address());
     p.restore();
   } else {
     for (int i = 0; i < 5; ++i) {

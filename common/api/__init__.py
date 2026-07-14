@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 from openpilot.system.hardware.hw import Paths
 from openpilot.system.version import get_version
 
-from openpilot.frogpilot.common.frogpilot_utilities import use_konik_server
+from openpilot.koipilot.common.koipilot_utilities import use_konik_server
 
 API_HOST = os.getenv('API_HOST', 'https://api.commadotai.com')
 KONIK_API_HOST = os.getenv('API_HOST', 'https://api.konik.ai')

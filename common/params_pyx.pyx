@@ -13,7 +13,7 @@ cdef extern from "common/params.h":
     DEVELOPMENT_ONLY
     ALL
 
-    # FrogPilot variables
+    # KoiPilot variables
     DONT_LOG
 
   cdef cppclass c_Params "Params":
@@ -36,7 +36,7 @@ cdef extern from "common/params.h":
     void clearAll(ParamKeyType)
     vector[string] allKeys()
 
-    # FrogPilot variables
+    # KoiPilot variables
     ParamKeyType getKeyType(string) nogil
 
 
@@ -163,6 +163,6 @@ cdef class Params:
   def all_keys(self):
     return self.p.allKeys()
 
-  # FrogPilot variables
+  # KoiPilot variables
   def get_key_flag(self, key):
     return self.p.getKeyType(self.check_key(key))

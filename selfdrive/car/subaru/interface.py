@@ -5,12 +5,12 @@ from openpilot.selfdrive.car.disable_ecu import disable_ecu
 from openpilot.selfdrive.car.interfaces import CarInterfaceBase
 from openpilot.selfdrive.car.subaru.values import CAR, GLOBAL_ES_ADDR, SubaruFlags
 
-FrogPilotButtonType = custom.FrogPilotCarState.ButtonEvent.Type
+KoiPilotButtonType = custom.KoiPilotCarState.ButtonEvent.Type
 
 class CarInterface(CarInterfaceBase):
 
   @staticmethod
-  def _get_params(ret, candidate: CAR, fingerprint, car_fw, experimental_long, docs, frogpilot_toggles):
+  def _get_params(ret, candidate: CAR, fingerprint, car_fw, experimental_long, docs, koipilot_toggles):
     ret.carName = "subaru"
     ret.radarUnavailable = True
     # for HYBRID CARS to be upstreamed, we need:
@@ -98,12 +98,12 @@ class CarInterface(CarInterfaceBase):
     return ret
 
   # returns a car.CarState
-  def _update(self, c, frogpilot_toggles):
+  def _update(self, c, koipilot_toggles):
 
-    ret, fp_ret = self.CS.update(self.cp, self.cp_cam, self.cp_body, frogpilot_toggles)
+    ret, fp_ret = self.CS.update(self.cp, self.cp_cam, self.cp_body, koipilot_toggles)
 
     ret.buttonEvents = [
-      *create_button_events(self.CS.lkas_enabled, self.CS.lkas_previously_enabled, {1: FrogPilotButtonType.lkas}),
+      *create_button_events(self.CS.lkas_enabled, self.CS.lkas_previously_enabled, {1: KoiPilotButtonType.lkas}),
     ]
 
     ret.events = self.create_common_events(ret).to_msg()

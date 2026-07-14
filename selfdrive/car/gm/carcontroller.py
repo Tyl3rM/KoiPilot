@@ -52,7 +52,7 @@ class CarController(CarControllerBase):
     self.packer_obj = CANPacker(DBC[self.CP.carFingerprint]['radar'])
     self.packer_ch = CANPacker(DBC[self.CP.carFingerprint]['chassis'])
 
-    # FrogPilot variables
+    # KoiPilot variables
     self.accel_g = 0.0
 
     self.pitch = FirstOrderFilter(0., 0.09 * 4, DT_CTRL * 4)  # runs at 25 Hz
@@ -72,7 +72,7 @@ class CarController(CarControllerBase):
     return pedal_gas
 
 
-  def update(self, CC, CS, now_nanos, frogpilot_toggles):
+  def update(self, CC, CS, now_nanos, koipilot_toggles):
     actuators = CC.actuators
     accel = brake_accel = actuators.accel
     hud_control = CC.hudControl
@@ -124,7 +124,7 @@ class CarController(CarControllerBase):
 
         # Pitch compensated acceleration;
         # TODO: include future pitch (sm['modelDataV2'].orientation.y) to account for long actuator delay
-        if frogpilot_toggles.long_pitch and len(CC.orientationNED) > 1:
+        if koipilot_toggles.long_pitch and len(CC.orientationNED) > 1:
           self.pitch.update(CC.orientationNED[1])
           self.accel_g = ACCELERATION_DUE_TO_GRAVITY * apply_deadzone(self.pitch.x, PITCH_DEADZONE) # driving uphill is positive pitch
           accel += self.accel_g
@@ -139,7 +139,7 @@ class CarController(CarControllerBase):
           self.apply_brake = 0
         elif near_stop and stopping and not CC.cruiseControl.resume:
           self.apply_gas = self.params.INACTIVE_REGEN
-          self.apply_brake = int(min(-100 * frogpilot_toggles.stopAccel, self.params.MAX_BRAKE))
+          self.apply_brake = int(min(-100 * koipilot_toggles.stopAccel, self.params.MAX_BRAKE))
         else:
           # Normal operation
           if self.CP.carFingerprint in EV_CAR:
@@ -183,8 +183,8 @@ class CarController(CarControllerBase):
             resume = actuators.longControlState != LongCtrlState.starting or CC.cruiseControl.resume
             at_full_stop = at_full_stop and not resume
 
-          # FrogPilot variables
-          if CC.cruiseControl.resume and CS.out.cruiseState.standstill and frogpilot_toggles.volt_sng:
+          # KoiPilot variables
+          if CC.cruiseControl.resume and CS.out.cruiseState.standstill and koipilot_toggles.volt_sng:
             acc_engaged = False
           else:
             acc_engaged = CC.enabled

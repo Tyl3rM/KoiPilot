@@ -2617,16 +2617,16 @@ struct Event {
     NAV_MODEL,
     MAP_RENDER_STATE,
     UI_PLAN,
-    FROGPILOT_CAR_CONTROL,
-    FROGPILOT_CAR_PARAMS,
-    FROGPILOT_CAR_STATE,
-    FROGPILOT_CONTROLS_STATE,
-    FROGPILOT_DEVICE_STATE,
-    FROGPILOT_MODEL_V2,
-    FROGPILOT_NAVIGATION,
-    FROGPILOT_ONROAD_EVENTS,
-    FROGPILOT_PLAN,
-    FROGPILOT_RADAR_STATE,
+    KOIPILOT_CAR_CONTROL,
+    KOIPILOT_CAR_PARAMS,
+    KOIPILOT_CAR_STATE,
+    KOIPILOT_CONTROLS_STATE,
+    KOIPILOT_DEVICE_STATE,
+    KOIPILOT_MODEL_V2,
+    KOIPILOT_NAVIGATION,
+    KOIPILOT_ONROAD_EVENTS,
+    KOIPILOT_PLAN,
+    KOIPILOT_RADAR_STATE,
     LIVESTREAM_ROAD_ENCODE_IDX,
     LIVESTREAM_WIDE_ROAD_ENCODE_IDX,
     LIVESTREAM_DRIVER_ENCODE_IDX,
@@ -20252,45 +20252,45 @@ public:
   inline bool hasUiPlan() const;
   inline  ::cereal::UiPlan::Reader getUiPlan() const;
 
-  inline bool isFrogpilotCarControl() const;
-  inline bool hasFrogpilotCarControl() const;
-  inline  ::cereal::FrogPilotCarControl::Reader getFrogpilotCarControl() const;
+  inline bool isKoipilotCarControl() const;
+  inline bool hasKoipilotCarControl() const;
+  inline  ::cereal::KoiPilotCarControl::Reader getKoipilotCarControl() const;
 
-  inline bool isFrogpilotCarParams() const;
-  inline bool hasFrogpilotCarParams() const;
-  inline  ::cereal::FrogPilotCarParams::Reader getFrogpilotCarParams() const;
+  inline bool isKoipilotCarParams() const;
+  inline bool hasKoipilotCarParams() const;
+  inline  ::cereal::KoiPilotCarParams::Reader getKoipilotCarParams() const;
 
-  inline bool isFrogpilotCarState() const;
-  inline bool hasFrogpilotCarState() const;
-  inline  ::cereal::FrogPilotCarState::Reader getFrogpilotCarState() const;
+  inline bool isKoipilotCarState() const;
+  inline bool hasKoipilotCarState() const;
+  inline  ::cereal::KoiPilotCarState::Reader getKoipilotCarState() const;
 
-  inline bool isFrogpilotControlsState() const;
-  inline bool hasFrogpilotControlsState() const;
-  inline  ::cereal::FrogPilotControlsState::Reader getFrogpilotControlsState() const;
+  inline bool isKoipilotControlsState() const;
+  inline bool hasKoipilotControlsState() const;
+  inline  ::cereal::KoiPilotControlsState::Reader getKoipilotControlsState() const;
 
-  inline bool isFrogpilotDeviceState() const;
-  inline bool hasFrogpilotDeviceState() const;
-  inline  ::cereal::FrogPilotDeviceState::Reader getFrogpilotDeviceState() const;
+  inline bool isKoipilotDeviceState() const;
+  inline bool hasKoipilotDeviceState() const;
+  inline  ::cereal::KoiPilotDeviceState::Reader getKoipilotDeviceState() const;
 
-  inline bool isFrogpilotModelV2() const;
-  inline bool hasFrogpilotModelV2() const;
-  inline  ::cereal::FrogPilotModelDataV2::Reader getFrogpilotModelV2() const;
+  inline bool isKoipilotModelV2() const;
+  inline bool hasKoipilotModelV2() const;
+  inline  ::cereal::KoiPilotModelDataV2::Reader getKoipilotModelV2() const;
 
-  inline bool isFrogpilotNavigation() const;
-  inline bool hasFrogpilotNavigation() const;
-  inline  ::cereal::FrogPilotNavigation::Reader getFrogpilotNavigation() const;
+  inline bool isKoipilotNavigation() const;
+  inline bool hasKoipilotNavigation() const;
+  inline  ::cereal::KoiPilotNavigation::Reader getKoipilotNavigation() const;
 
-  inline bool isFrogpilotOnroadEvents() const;
-  inline bool hasFrogpilotOnroadEvents() const;
-  inline  ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader getFrogpilotOnroadEvents() const;
+  inline bool isKoipilotOnroadEvents() const;
+  inline bool hasKoipilotOnroadEvents() const;
+  inline  ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader getKoipilotOnroadEvents() const;
 
-  inline bool isFrogpilotPlan() const;
-  inline bool hasFrogpilotPlan() const;
-  inline  ::cereal::FrogPilotPlan::Reader getFrogpilotPlan() const;
+  inline bool isKoipilotPlan() const;
+  inline bool hasKoipilotPlan() const;
+  inline  ::cereal::KoiPilotPlan::Reader getKoipilotPlan() const;
 
-  inline bool isFrogpilotRadarState() const;
-  inline bool hasFrogpilotRadarState() const;
-  inline  ::cereal::FrogPilotRadarState::Reader getFrogpilotRadarState() const;
+  inline bool isKoipilotRadarState() const;
+  inline bool hasKoipilotRadarState() const;
+  inline  ::cereal::KoiPilotRadarState::Reader getKoipilotRadarState() const;
 
   inline bool isLivestreamRoadEncodeIdx() const;
   inline bool hasLivestreamRoadEncodeIdx() const;
@@ -21223,85 +21223,85 @@ public:
   inline void adoptUiPlan(::capnp::Orphan< ::cereal::UiPlan>&& value);
   inline ::capnp::Orphan< ::cereal::UiPlan> disownUiPlan();
 
-  inline bool isFrogpilotCarControl();
-  inline bool hasFrogpilotCarControl();
-  inline  ::cereal::FrogPilotCarControl::Builder getFrogpilotCarControl();
-  inline void setFrogpilotCarControl( ::cereal::FrogPilotCarControl::Reader value);
-  inline  ::cereal::FrogPilotCarControl::Builder initFrogpilotCarControl();
-  inline void adoptFrogpilotCarControl(::capnp::Orphan< ::cereal::FrogPilotCarControl>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotCarControl> disownFrogpilotCarControl();
+  inline bool isKoipilotCarControl();
+  inline bool hasKoipilotCarControl();
+  inline  ::cereal::KoiPilotCarControl::Builder getKoipilotCarControl();
+  inline void setKoipilotCarControl( ::cereal::KoiPilotCarControl::Reader value);
+  inline  ::cereal::KoiPilotCarControl::Builder initKoipilotCarControl();
+  inline void adoptKoipilotCarControl(::capnp::Orphan< ::cereal::KoiPilotCarControl>&& value);
+  inline ::capnp::Orphan< ::cereal::KoiPilotCarControl> disownKoipilotCarControl();
 
-  inline bool isFrogpilotCarParams();
-  inline bool hasFrogpilotCarParams();
-  inline  ::cereal::FrogPilotCarParams::Builder getFrogpilotCarParams();
-  inline void setFrogpilotCarParams( ::cereal::FrogPilotCarParams::Reader value);
-  inline  ::cereal::FrogPilotCarParams::Builder initFrogpilotCarParams();
-  inline void adoptFrogpilotCarParams(::capnp::Orphan< ::cereal::FrogPilotCarParams>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotCarParams> disownFrogpilotCarParams();
+  inline bool isKoipilotCarParams();
+  inline bool hasKoipilotCarParams();
+  inline  ::cereal::KoiPilotCarParams::Builder getKoipilotCarParams();
+  inline void setKoipilotCarParams( ::cereal::KoiPilotCarParams::Reader value);
+  inline  ::cereal::KoiPilotCarParams::Builder initKoipilotCarParams();
+  inline void adoptKoipilotCarParams(::capnp::Orphan< ::cereal::KoiPilotCarParams>&& value);
+  inline ::capnp::Orphan< ::cereal::KoiPilotCarParams> disownKoipilotCarParams();
 
-  inline bool isFrogpilotCarState();
-  inline bool hasFrogpilotCarState();
-  inline  ::cereal::FrogPilotCarState::Builder getFrogpilotCarState();
-  inline void setFrogpilotCarState( ::cereal::FrogPilotCarState::Reader value);
-  inline  ::cereal::FrogPilotCarState::Builder initFrogpilotCarState();
-  inline void adoptFrogpilotCarState(::capnp::Orphan< ::cereal::FrogPilotCarState>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotCarState> disownFrogpilotCarState();
+  inline bool isKoipilotCarState();
+  inline bool hasKoipilotCarState();
+  inline  ::cereal::KoiPilotCarState::Builder getKoipilotCarState();
+  inline void setKoipilotCarState( ::cereal::KoiPilotCarState::Reader value);
+  inline  ::cereal::KoiPilotCarState::Builder initKoipilotCarState();
+  inline void adoptKoipilotCarState(::capnp::Orphan< ::cereal::KoiPilotCarState>&& value);
+  inline ::capnp::Orphan< ::cereal::KoiPilotCarState> disownKoipilotCarState();
 
-  inline bool isFrogpilotControlsState();
-  inline bool hasFrogpilotControlsState();
-  inline  ::cereal::FrogPilotControlsState::Builder getFrogpilotControlsState();
-  inline void setFrogpilotControlsState( ::cereal::FrogPilotControlsState::Reader value);
-  inline  ::cereal::FrogPilotControlsState::Builder initFrogpilotControlsState();
-  inline void adoptFrogpilotControlsState(::capnp::Orphan< ::cereal::FrogPilotControlsState>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotControlsState> disownFrogpilotControlsState();
+  inline bool isKoipilotControlsState();
+  inline bool hasKoipilotControlsState();
+  inline  ::cereal::KoiPilotControlsState::Builder getKoipilotControlsState();
+  inline void setKoipilotControlsState( ::cereal::KoiPilotControlsState::Reader value);
+  inline  ::cereal::KoiPilotControlsState::Builder initKoipilotControlsState();
+  inline void adoptKoipilotControlsState(::capnp::Orphan< ::cereal::KoiPilotControlsState>&& value);
+  inline ::capnp::Orphan< ::cereal::KoiPilotControlsState> disownKoipilotControlsState();
 
-  inline bool isFrogpilotDeviceState();
-  inline bool hasFrogpilotDeviceState();
-  inline  ::cereal::FrogPilotDeviceState::Builder getFrogpilotDeviceState();
-  inline void setFrogpilotDeviceState( ::cereal::FrogPilotDeviceState::Reader value);
-  inline  ::cereal::FrogPilotDeviceState::Builder initFrogpilotDeviceState();
-  inline void adoptFrogpilotDeviceState(::capnp::Orphan< ::cereal::FrogPilotDeviceState>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotDeviceState> disownFrogpilotDeviceState();
+  inline bool isKoipilotDeviceState();
+  inline bool hasKoipilotDeviceState();
+  inline  ::cereal::KoiPilotDeviceState::Builder getKoipilotDeviceState();
+  inline void setKoipilotDeviceState( ::cereal::KoiPilotDeviceState::Reader value);
+  inline  ::cereal::KoiPilotDeviceState::Builder initKoipilotDeviceState();
+  inline void adoptKoipilotDeviceState(::capnp::Orphan< ::cereal::KoiPilotDeviceState>&& value);
+  inline ::capnp::Orphan< ::cereal::KoiPilotDeviceState> disownKoipilotDeviceState();
 
-  inline bool isFrogpilotModelV2();
-  inline bool hasFrogpilotModelV2();
-  inline  ::cereal::FrogPilotModelDataV2::Builder getFrogpilotModelV2();
-  inline void setFrogpilotModelV2( ::cereal::FrogPilotModelDataV2::Reader value);
-  inline  ::cereal::FrogPilotModelDataV2::Builder initFrogpilotModelV2();
-  inline void adoptFrogpilotModelV2(::capnp::Orphan< ::cereal::FrogPilotModelDataV2>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotModelDataV2> disownFrogpilotModelV2();
+  inline bool isKoipilotModelV2();
+  inline bool hasKoipilotModelV2();
+  inline  ::cereal::KoiPilotModelDataV2::Builder getKoipilotModelV2();
+  inline void setKoipilotModelV2( ::cereal::KoiPilotModelDataV2::Reader value);
+  inline  ::cereal::KoiPilotModelDataV2::Builder initKoipilotModelV2();
+  inline void adoptKoipilotModelV2(::capnp::Orphan< ::cereal::KoiPilotModelDataV2>&& value);
+  inline ::capnp::Orphan< ::cereal::KoiPilotModelDataV2> disownKoipilotModelV2();
 
-  inline bool isFrogpilotNavigation();
-  inline bool hasFrogpilotNavigation();
-  inline  ::cereal::FrogPilotNavigation::Builder getFrogpilotNavigation();
-  inline void setFrogpilotNavigation( ::cereal::FrogPilotNavigation::Reader value);
-  inline  ::cereal::FrogPilotNavigation::Builder initFrogpilotNavigation();
-  inline void adoptFrogpilotNavigation(::capnp::Orphan< ::cereal::FrogPilotNavigation>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotNavigation> disownFrogpilotNavigation();
+  inline bool isKoipilotNavigation();
+  inline bool hasKoipilotNavigation();
+  inline  ::cereal::KoiPilotNavigation::Builder getKoipilotNavigation();
+  inline void setKoipilotNavigation( ::cereal::KoiPilotNavigation::Reader value);
+  inline  ::cereal::KoiPilotNavigation::Builder initKoipilotNavigation();
+  inline void adoptKoipilotNavigation(::capnp::Orphan< ::cereal::KoiPilotNavigation>&& value);
+  inline ::capnp::Orphan< ::cereal::KoiPilotNavigation> disownKoipilotNavigation();
 
-  inline bool isFrogpilotOnroadEvents();
-  inline bool hasFrogpilotOnroadEvents();
-  inline  ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder getFrogpilotOnroadEvents();
-  inline void setFrogpilotOnroadEvents( ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader value);
-  inline  ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder initFrogpilotOnroadEvents(unsigned int size);
-  inline void adoptFrogpilotOnroadEvents(::capnp::Orphan< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>&& value);
-  inline ::capnp::Orphan< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>> disownFrogpilotOnroadEvents();
+  inline bool isKoipilotOnroadEvents();
+  inline bool hasKoipilotOnroadEvents();
+  inline  ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder getKoipilotOnroadEvents();
+  inline void setKoipilotOnroadEvents( ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader value);
+  inline  ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder initKoipilotOnroadEvents(unsigned int size);
+  inline void adoptKoipilotOnroadEvents(::capnp::Orphan< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>>&& value);
+  inline ::capnp::Orphan< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>> disownKoipilotOnroadEvents();
 
-  inline bool isFrogpilotPlan();
-  inline bool hasFrogpilotPlan();
-  inline  ::cereal::FrogPilotPlan::Builder getFrogpilotPlan();
-  inline void setFrogpilotPlan( ::cereal::FrogPilotPlan::Reader value);
-  inline  ::cereal::FrogPilotPlan::Builder initFrogpilotPlan();
-  inline void adoptFrogpilotPlan(::capnp::Orphan< ::cereal::FrogPilotPlan>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotPlan> disownFrogpilotPlan();
+  inline bool isKoipilotPlan();
+  inline bool hasKoipilotPlan();
+  inline  ::cereal::KoiPilotPlan::Builder getKoipilotPlan();
+  inline void setKoipilotPlan( ::cereal::KoiPilotPlan::Reader value);
+  inline  ::cereal::KoiPilotPlan::Builder initKoipilotPlan();
+  inline void adoptKoipilotPlan(::capnp::Orphan< ::cereal::KoiPilotPlan>&& value);
+  inline ::capnp::Orphan< ::cereal::KoiPilotPlan> disownKoipilotPlan();
 
-  inline bool isFrogpilotRadarState();
-  inline bool hasFrogpilotRadarState();
-  inline  ::cereal::FrogPilotRadarState::Builder getFrogpilotRadarState();
-  inline void setFrogpilotRadarState( ::cereal::FrogPilotRadarState::Reader value);
-  inline  ::cereal::FrogPilotRadarState::Builder initFrogpilotRadarState();
-  inline void adoptFrogpilotRadarState(::capnp::Orphan< ::cereal::FrogPilotRadarState>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotRadarState> disownFrogpilotRadarState();
+  inline bool isKoipilotRadarState();
+  inline bool hasKoipilotRadarState();
+  inline  ::cereal::KoiPilotRadarState::Builder getKoipilotRadarState();
+  inline void setKoipilotRadarState( ::cereal::KoiPilotRadarState::Reader value);
+  inline  ::cereal::KoiPilotRadarState::Builder initKoipilotRadarState();
+  inline void adoptKoipilotRadarState(::capnp::Orphan< ::cereal::KoiPilotRadarState>&& value);
+  inline ::capnp::Orphan< ::cereal::KoiPilotRadarState> disownKoipilotRadarState();
 
   inline bool isLivestreamRoadEncodeIdx();
   inline bool hasLivestreamRoadEncodeIdx();
@@ -54401,543 +54401,543 @@ inline ::capnp::Orphan< ::cereal::UiPlan> Event::Builder::disownUiPlan() {
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool Event::Reader::isFrogpilotCarControl() const {
-  return which() == Event::FROGPILOT_CAR_CONTROL;
+inline bool Event::Reader::isKoipilotCarControl() const {
+  return which() == Event::KOIPILOT_CAR_CONTROL;
 }
-inline bool Event::Builder::isFrogpilotCarControl() {
-  return which() == Event::FROGPILOT_CAR_CONTROL;
+inline bool Event::Builder::isKoipilotCarControl() {
+  return which() == Event::KOIPILOT_CAR_CONTROL;
 }
-inline bool Event::Reader::hasFrogpilotCarControl() const {
-  if (which() != Event::FROGPILOT_CAR_CONTROL) return false;
+inline bool Event::Reader::hasKoipilotCarControl() const {
+  if (which() != Event::KOIPILOT_CAR_CONTROL) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool Event::Builder::hasFrogpilotCarControl() {
-  if (which() != Event::FROGPILOT_CAR_CONTROL) return false;
+inline bool Event::Builder::hasKoipilotCarControl() {
+  if (which() != Event::KOIPILOT_CAR_CONTROL) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::FrogPilotCarControl::Reader Event::Reader::getFrogpilotCarControl() const {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CAR_CONTROL),
+inline  ::cereal::KoiPilotCarControl::Reader Event::Reader::getKoipilotCarControl() const {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_CAR_CONTROL),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarControl>::get(_reader.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarControl>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::FrogPilotCarControl::Builder Event::Builder::getFrogpilotCarControl() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CAR_CONTROL),
+inline  ::cereal::KoiPilotCarControl::Builder Event::Builder::getKoipilotCarControl() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_CAR_CONTROL),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarControl>::get(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarControl>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setFrogpilotCarControl( ::cereal::FrogPilotCarControl::Reader value) {
+inline void Event::Builder::setKoipilotCarControl( ::cereal::KoiPilotCarControl::Reader value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CAR_CONTROL);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarControl>::set(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_CAR_CONTROL);
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarControl>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::FrogPilotCarControl::Builder Event::Builder::initFrogpilotCarControl() {
+inline  ::cereal::KoiPilotCarControl::Builder Event::Builder::initKoipilotCarControl() {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CAR_CONTROL);
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarControl>::init(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_CAR_CONTROL);
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarControl>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::adoptFrogpilotCarControl(
-    ::capnp::Orphan< ::cereal::FrogPilotCarControl>&& value) {
+inline void Event::Builder::adoptKoipilotCarControl(
+    ::capnp::Orphan< ::cereal::KoiPilotCarControl>&& value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CAR_CONTROL);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarControl>::adopt(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_CAR_CONTROL);
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarControl>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::FrogPilotCarControl> Event::Builder::disownFrogpilotCarControl() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CAR_CONTROL),
+inline ::capnp::Orphan< ::cereal::KoiPilotCarControl> Event::Builder::disownKoipilotCarControl() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_CAR_CONTROL),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarControl>::disown(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarControl>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool Event::Reader::isFrogpilotCarParams() const {
-  return which() == Event::FROGPILOT_CAR_PARAMS;
+inline bool Event::Reader::isKoipilotCarParams() const {
+  return which() == Event::KOIPILOT_CAR_PARAMS;
 }
-inline bool Event::Builder::isFrogpilotCarParams() {
-  return which() == Event::FROGPILOT_CAR_PARAMS;
+inline bool Event::Builder::isKoipilotCarParams() {
+  return which() == Event::KOIPILOT_CAR_PARAMS;
 }
-inline bool Event::Reader::hasFrogpilotCarParams() const {
-  if (which() != Event::FROGPILOT_CAR_PARAMS) return false;
+inline bool Event::Reader::hasKoipilotCarParams() const {
+  if (which() != Event::KOIPILOT_CAR_PARAMS) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool Event::Builder::hasFrogpilotCarParams() {
-  if (which() != Event::FROGPILOT_CAR_PARAMS) return false;
+inline bool Event::Builder::hasKoipilotCarParams() {
+  if (which() != Event::KOIPILOT_CAR_PARAMS) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::FrogPilotCarParams::Reader Event::Reader::getFrogpilotCarParams() const {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CAR_PARAMS),
+inline  ::cereal::KoiPilotCarParams::Reader Event::Reader::getKoipilotCarParams() const {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_CAR_PARAMS),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarParams>::get(_reader.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarParams>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::FrogPilotCarParams::Builder Event::Builder::getFrogpilotCarParams() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CAR_PARAMS),
+inline  ::cereal::KoiPilotCarParams::Builder Event::Builder::getKoipilotCarParams() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_CAR_PARAMS),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarParams>::get(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarParams>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setFrogpilotCarParams( ::cereal::FrogPilotCarParams::Reader value) {
+inline void Event::Builder::setKoipilotCarParams( ::cereal::KoiPilotCarParams::Reader value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CAR_PARAMS);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarParams>::set(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_CAR_PARAMS);
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarParams>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::FrogPilotCarParams::Builder Event::Builder::initFrogpilotCarParams() {
+inline  ::cereal::KoiPilotCarParams::Builder Event::Builder::initKoipilotCarParams() {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CAR_PARAMS);
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarParams>::init(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_CAR_PARAMS);
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarParams>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::adoptFrogpilotCarParams(
-    ::capnp::Orphan< ::cereal::FrogPilotCarParams>&& value) {
+inline void Event::Builder::adoptKoipilotCarParams(
+    ::capnp::Orphan< ::cereal::KoiPilotCarParams>&& value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CAR_PARAMS);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarParams>::adopt(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_CAR_PARAMS);
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarParams>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::FrogPilotCarParams> Event::Builder::disownFrogpilotCarParams() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CAR_PARAMS),
+inline ::capnp::Orphan< ::cereal::KoiPilotCarParams> Event::Builder::disownKoipilotCarParams() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_CAR_PARAMS),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarParams>::disown(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarParams>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool Event::Reader::isFrogpilotCarState() const {
-  return which() == Event::FROGPILOT_CAR_STATE;
+inline bool Event::Reader::isKoipilotCarState() const {
+  return which() == Event::KOIPILOT_CAR_STATE;
 }
-inline bool Event::Builder::isFrogpilotCarState() {
-  return which() == Event::FROGPILOT_CAR_STATE;
+inline bool Event::Builder::isKoipilotCarState() {
+  return which() == Event::KOIPILOT_CAR_STATE;
 }
-inline bool Event::Reader::hasFrogpilotCarState() const {
-  if (which() != Event::FROGPILOT_CAR_STATE) return false;
+inline bool Event::Reader::hasKoipilotCarState() const {
+  if (which() != Event::KOIPILOT_CAR_STATE) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool Event::Builder::hasFrogpilotCarState() {
-  if (which() != Event::FROGPILOT_CAR_STATE) return false;
+inline bool Event::Builder::hasKoipilotCarState() {
+  if (which() != Event::KOIPILOT_CAR_STATE) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::FrogPilotCarState::Reader Event::Reader::getFrogpilotCarState() const {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CAR_STATE),
+inline  ::cereal::KoiPilotCarState::Reader Event::Reader::getKoipilotCarState() const {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_CAR_STATE),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarState>::get(_reader.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarState>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::FrogPilotCarState::Builder Event::Builder::getFrogpilotCarState() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CAR_STATE),
+inline  ::cereal::KoiPilotCarState::Builder Event::Builder::getKoipilotCarState() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_CAR_STATE),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarState>::get(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarState>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setFrogpilotCarState( ::cereal::FrogPilotCarState::Reader value) {
+inline void Event::Builder::setKoipilotCarState( ::cereal::KoiPilotCarState::Reader value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CAR_STATE);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarState>::set(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_CAR_STATE);
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarState>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::FrogPilotCarState::Builder Event::Builder::initFrogpilotCarState() {
+inline  ::cereal::KoiPilotCarState::Builder Event::Builder::initKoipilotCarState() {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CAR_STATE);
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarState>::init(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_CAR_STATE);
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarState>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::adoptFrogpilotCarState(
-    ::capnp::Orphan< ::cereal::FrogPilotCarState>&& value) {
+inline void Event::Builder::adoptKoipilotCarState(
+    ::capnp::Orphan< ::cereal::KoiPilotCarState>&& value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CAR_STATE);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarState>::adopt(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_CAR_STATE);
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarState>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::FrogPilotCarState> Event::Builder::disownFrogpilotCarState() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CAR_STATE),
+inline ::capnp::Orphan< ::cereal::KoiPilotCarState> Event::Builder::disownKoipilotCarState() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_CAR_STATE),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarState>::disown(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarState>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool Event::Reader::isFrogpilotControlsState() const {
-  return which() == Event::FROGPILOT_CONTROLS_STATE;
+inline bool Event::Reader::isKoipilotControlsState() const {
+  return which() == Event::KOIPILOT_CONTROLS_STATE;
 }
-inline bool Event::Builder::isFrogpilotControlsState() {
-  return which() == Event::FROGPILOT_CONTROLS_STATE;
+inline bool Event::Builder::isKoipilotControlsState() {
+  return which() == Event::KOIPILOT_CONTROLS_STATE;
 }
-inline bool Event::Reader::hasFrogpilotControlsState() const {
-  if (which() != Event::FROGPILOT_CONTROLS_STATE) return false;
+inline bool Event::Reader::hasKoipilotControlsState() const {
+  if (which() != Event::KOIPILOT_CONTROLS_STATE) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool Event::Builder::hasFrogpilotControlsState() {
-  if (which() != Event::FROGPILOT_CONTROLS_STATE) return false;
+inline bool Event::Builder::hasKoipilotControlsState() {
+  if (which() != Event::KOIPILOT_CONTROLS_STATE) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::FrogPilotControlsState::Reader Event::Reader::getFrogpilotControlsState() const {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CONTROLS_STATE),
+inline  ::cereal::KoiPilotControlsState::Reader Event::Reader::getKoipilotControlsState() const {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_CONTROLS_STATE),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotControlsState>::get(_reader.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotControlsState>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::FrogPilotControlsState::Builder Event::Builder::getFrogpilotControlsState() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CONTROLS_STATE),
+inline  ::cereal::KoiPilotControlsState::Builder Event::Builder::getKoipilotControlsState() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_CONTROLS_STATE),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotControlsState>::get(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotControlsState>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setFrogpilotControlsState( ::cereal::FrogPilotControlsState::Reader value) {
+inline void Event::Builder::setKoipilotControlsState( ::cereal::KoiPilotControlsState::Reader value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CONTROLS_STATE);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotControlsState>::set(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_CONTROLS_STATE);
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotControlsState>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::FrogPilotControlsState::Builder Event::Builder::initFrogpilotControlsState() {
+inline  ::cereal::KoiPilotControlsState::Builder Event::Builder::initKoipilotControlsState() {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CONTROLS_STATE);
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotControlsState>::init(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_CONTROLS_STATE);
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotControlsState>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::adoptFrogpilotControlsState(
-    ::capnp::Orphan< ::cereal::FrogPilotControlsState>&& value) {
+inline void Event::Builder::adoptKoipilotControlsState(
+    ::capnp::Orphan< ::cereal::KoiPilotControlsState>&& value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CONTROLS_STATE);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotControlsState>::adopt(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_CONTROLS_STATE);
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotControlsState>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::FrogPilotControlsState> Event::Builder::disownFrogpilotControlsState() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CONTROLS_STATE),
+inline ::capnp::Orphan< ::cereal::KoiPilotControlsState> Event::Builder::disownKoipilotControlsState() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_CONTROLS_STATE),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotControlsState>::disown(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotControlsState>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool Event::Reader::isFrogpilotDeviceState() const {
-  return which() == Event::FROGPILOT_DEVICE_STATE;
+inline bool Event::Reader::isKoipilotDeviceState() const {
+  return which() == Event::KOIPILOT_DEVICE_STATE;
 }
-inline bool Event::Builder::isFrogpilotDeviceState() {
-  return which() == Event::FROGPILOT_DEVICE_STATE;
+inline bool Event::Builder::isKoipilotDeviceState() {
+  return which() == Event::KOIPILOT_DEVICE_STATE;
 }
-inline bool Event::Reader::hasFrogpilotDeviceState() const {
-  if (which() != Event::FROGPILOT_DEVICE_STATE) return false;
+inline bool Event::Reader::hasKoipilotDeviceState() const {
+  if (which() != Event::KOIPILOT_DEVICE_STATE) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool Event::Builder::hasFrogpilotDeviceState() {
-  if (which() != Event::FROGPILOT_DEVICE_STATE) return false;
+inline bool Event::Builder::hasKoipilotDeviceState() {
+  if (which() != Event::KOIPILOT_DEVICE_STATE) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::FrogPilotDeviceState::Reader Event::Reader::getFrogpilotDeviceState() const {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_DEVICE_STATE),
+inline  ::cereal::KoiPilotDeviceState::Reader Event::Reader::getKoipilotDeviceState() const {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_DEVICE_STATE),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotDeviceState>::get(_reader.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotDeviceState>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::FrogPilotDeviceState::Builder Event::Builder::getFrogpilotDeviceState() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_DEVICE_STATE),
+inline  ::cereal::KoiPilotDeviceState::Builder Event::Builder::getKoipilotDeviceState() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_DEVICE_STATE),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotDeviceState>::get(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotDeviceState>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setFrogpilotDeviceState( ::cereal::FrogPilotDeviceState::Reader value) {
+inline void Event::Builder::setKoipilotDeviceState( ::cereal::KoiPilotDeviceState::Reader value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_DEVICE_STATE);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotDeviceState>::set(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_DEVICE_STATE);
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotDeviceState>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::FrogPilotDeviceState::Builder Event::Builder::initFrogpilotDeviceState() {
+inline  ::cereal::KoiPilotDeviceState::Builder Event::Builder::initKoipilotDeviceState() {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_DEVICE_STATE);
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotDeviceState>::init(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_DEVICE_STATE);
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotDeviceState>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::adoptFrogpilotDeviceState(
-    ::capnp::Orphan< ::cereal::FrogPilotDeviceState>&& value) {
+inline void Event::Builder::adoptKoipilotDeviceState(
+    ::capnp::Orphan< ::cereal::KoiPilotDeviceState>&& value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_DEVICE_STATE);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotDeviceState>::adopt(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_DEVICE_STATE);
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotDeviceState>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::FrogPilotDeviceState> Event::Builder::disownFrogpilotDeviceState() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_DEVICE_STATE),
+inline ::capnp::Orphan< ::cereal::KoiPilotDeviceState> Event::Builder::disownKoipilotDeviceState() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_DEVICE_STATE),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotDeviceState>::disown(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotDeviceState>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool Event::Reader::isFrogpilotModelV2() const {
-  return which() == Event::FROGPILOT_MODEL_V2;
+inline bool Event::Reader::isKoipilotModelV2() const {
+  return which() == Event::KOIPILOT_MODEL_V2;
 }
-inline bool Event::Builder::isFrogpilotModelV2() {
-  return which() == Event::FROGPILOT_MODEL_V2;
+inline bool Event::Builder::isKoipilotModelV2() {
+  return which() == Event::KOIPILOT_MODEL_V2;
 }
-inline bool Event::Reader::hasFrogpilotModelV2() const {
-  if (which() != Event::FROGPILOT_MODEL_V2) return false;
+inline bool Event::Reader::hasKoipilotModelV2() const {
+  if (which() != Event::KOIPILOT_MODEL_V2) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool Event::Builder::hasFrogpilotModelV2() {
-  if (which() != Event::FROGPILOT_MODEL_V2) return false;
+inline bool Event::Builder::hasKoipilotModelV2() {
+  if (which() != Event::KOIPILOT_MODEL_V2) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::FrogPilotModelDataV2::Reader Event::Reader::getFrogpilotModelV2() const {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_MODEL_V2),
+inline  ::cereal::KoiPilotModelDataV2::Reader Event::Reader::getKoipilotModelV2() const {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_MODEL_V2),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotModelDataV2>::get(_reader.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotModelDataV2>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::FrogPilotModelDataV2::Builder Event::Builder::getFrogpilotModelV2() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_MODEL_V2),
+inline  ::cereal::KoiPilotModelDataV2::Builder Event::Builder::getKoipilotModelV2() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_MODEL_V2),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotModelDataV2>::get(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotModelDataV2>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setFrogpilotModelV2( ::cereal::FrogPilotModelDataV2::Reader value) {
+inline void Event::Builder::setKoipilotModelV2( ::cereal::KoiPilotModelDataV2::Reader value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_MODEL_V2);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotModelDataV2>::set(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_MODEL_V2);
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotModelDataV2>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::FrogPilotModelDataV2::Builder Event::Builder::initFrogpilotModelV2() {
+inline  ::cereal::KoiPilotModelDataV2::Builder Event::Builder::initKoipilotModelV2() {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_MODEL_V2);
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotModelDataV2>::init(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_MODEL_V2);
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotModelDataV2>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::adoptFrogpilotModelV2(
-    ::capnp::Orphan< ::cereal::FrogPilotModelDataV2>&& value) {
+inline void Event::Builder::adoptKoipilotModelV2(
+    ::capnp::Orphan< ::cereal::KoiPilotModelDataV2>&& value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_MODEL_V2);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotModelDataV2>::adopt(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_MODEL_V2);
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotModelDataV2>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::FrogPilotModelDataV2> Event::Builder::disownFrogpilotModelV2() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_MODEL_V2),
+inline ::capnp::Orphan< ::cereal::KoiPilotModelDataV2> Event::Builder::disownKoipilotModelV2() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_MODEL_V2),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotModelDataV2>::disown(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotModelDataV2>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool Event::Reader::isFrogpilotNavigation() const {
-  return which() == Event::FROGPILOT_NAVIGATION;
+inline bool Event::Reader::isKoipilotNavigation() const {
+  return which() == Event::KOIPILOT_NAVIGATION;
 }
-inline bool Event::Builder::isFrogpilotNavigation() {
-  return which() == Event::FROGPILOT_NAVIGATION;
+inline bool Event::Builder::isKoipilotNavigation() {
+  return which() == Event::KOIPILOT_NAVIGATION;
 }
-inline bool Event::Reader::hasFrogpilotNavigation() const {
-  if (which() != Event::FROGPILOT_NAVIGATION) return false;
+inline bool Event::Reader::hasKoipilotNavigation() const {
+  if (which() != Event::KOIPILOT_NAVIGATION) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool Event::Builder::hasFrogpilotNavigation() {
-  if (which() != Event::FROGPILOT_NAVIGATION) return false;
+inline bool Event::Builder::hasKoipilotNavigation() {
+  if (which() != Event::KOIPILOT_NAVIGATION) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::FrogPilotNavigation::Reader Event::Reader::getFrogpilotNavigation() const {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_NAVIGATION),
+inline  ::cereal::KoiPilotNavigation::Reader Event::Reader::getKoipilotNavigation() const {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_NAVIGATION),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotNavigation>::get(_reader.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotNavigation>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::FrogPilotNavigation::Builder Event::Builder::getFrogpilotNavigation() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_NAVIGATION),
+inline  ::cereal::KoiPilotNavigation::Builder Event::Builder::getKoipilotNavigation() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_NAVIGATION),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotNavigation>::get(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotNavigation>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setFrogpilotNavigation( ::cereal::FrogPilotNavigation::Reader value) {
+inline void Event::Builder::setKoipilotNavigation( ::cereal::KoiPilotNavigation::Reader value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_NAVIGATION);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotNavigation>::set(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_NAVIGATION);
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotNavigation>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::FrogPilotNavigation::Builder Event::Builder::initFrogpilotNavigation() {
+inline  ::cereal::KoiPilotNavigation::Builder Event::Builder::initKoipilotNavigation() {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_NAVIGATION);
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotNavigation>::init(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_NAVIGATION);
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotNavigation>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::adoptFrogpilotNavigation(
-    ::capnp::Orphan< ::cereal::FrogPilotNavigation>&& value) {
+inline void Event::Builder::adoptKoipilotNavigation(
+    ::capnp::Orphan< ::cereal::KoiPilotNavigation>&& value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_NAVIGATION);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotNavigation>::adopt(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_NAVIGATION);
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotNavigation>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::FrogPilotNavigation> Event::Builder::disownFrogpilotNavigation() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_NAVIGATION),
+inline ::capnp::Orphan< ::cereal::KoiPilotNavigation> Event::Builder::disownKoipilotNavigation() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_NAVIGATION),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotNavigation>::disown(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotNavigation>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool Event::Reader::isFrogpilotOnroadEvents() const {
-  return which() == Event::FROGPILOT_ONROAD_EVENTS;
+inline bool Event::Reader::isKoipilotOnroadEvents() const {
+  return which() == Event::KOIPILOT_ONROAD_EVENTS;
 }
-inline bool Event::Builder::isFrogpilotOnroadEvents() {
-  return which() == Event::FROGPILOT_ONROAD_EVENTS;
+inline bool Event::Builder::isKoipilotOnroadEvents() {
+  return which() == Event::KOIPILOT_ONROAD_EVENTS;
 }
-inline bool Event::Reader::hasFrogpilotOnroadEvents() const {
-  if (which() != Event::FROGPILOT_ONROAD_EVENTS) return false;
+inline bool Event::Reader::hasKoipilotOnroadEvents() const {
+  if (which() != Event::KOIPILOT_ONROAD_EVENTS) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool Event::Builder::hasFrogpilotOnroadEvents() {
-  if (which() != Event::FROGPILOT_ONROAD_EVENTS) return false;
+inline bool Event::Builder::hasKoipilotOnroadEvents() {
+  if (which() != Event::KOIPILOT_ONROAD_EVENTS) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader Event::Reader::getFrogpilotOnroadEvents() const {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_ONROAD_EVENTS),
+inline  ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader Event::Reader::getKoipilotOnroadEvents() const {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_ONROAD_EVENTS),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>::get(_reader.getPointerField(
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder Event::Builder::getFrogpilotOnroadEvents() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_ONROAD_EVENTS),
+inline  ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder Event::Builder::getKoipilotOnroadEvents() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_ONROAD_EVENTS),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>::get(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setFrogpilotOnroadEvents( ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader value) {
+inline void Event::Builder::setKoipilotOnroadEvents( ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_ONROAD_EVENTS);
-  ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>::set(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_ONROAD_EVENTS);
+  ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder Event::Builder::initFrogpilotOnroadEvents(unsigned int size) {
+inline  ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder Event::Builder::initKoipilotOnroadEvents(unsigned int size) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_ONROAD_EVENTS);
-  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>::init(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_ONROAD_EVENTS);
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), size);
 }
-inline void Event::Builder::adoptFrogpilotOnroadEvents(
-    ::capnp::Orphan< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>&& value) {
+inline void Event::Builder::adoptKoipilotOnroadEvents(
+    ::capnp::Orphan< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>>&& value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_ONROAD_EVENTS);
-  ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>::adopt(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_ONROAD_EVENTS);
+  ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>> Event::Builder::disownFrogpilotOnroadEvents() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_ONROAD_EVENTS),
+inline ::capnp::Orphan< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>> Event::Builder::disownKoipilotOnroadEvents() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_ONROAD_EVENTS),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>::disown(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool Event::Reader::isFrogpilotPlan() const {
-  return which() == Event::FROGPILOT_PLAN;
+inline bool Event::Reader::isKoipilotPlan() const {
+  return which() == Event::KOIPILOT_PLAN;
 }
-inline bool Event::Builder::isFrogpilotPlan() {
-  return which() == Event::FROGPILOT_PLAN;
+inline bool Event::Builder::isKoipilotPlan() {
+  return which() == Event::KOIPILOT_PLAN;
 }
-inline bool Event::Reader::hasFrogpilotPlan() const {
-  if (which() != Event::FROGPILOT_PLAN) return false;
+inline bool Event::Reader::hasKoipilotPlan() const {
+  if (which() != Event::KOIPILOT_PLAN) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool Event::Builder::hasFrogpilotPlan() {
-  if (which() != Event::FROGPILOT_PLAN) return false;
+inline bool Event::Builder::hasKoipilotPlan() {
+  if (which() != Event::KOIPILOT_PLAN) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::FrogPilotPlan::Reader Event::Reader::getFrogpilotPlan() const {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_PLAN),
+inline  ::cereal::KoiPilotPlan::Reader Event::Reader::getKoipilotPlan() const {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_PLAN),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotPlan>::get(_reader.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotPlan>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::FrogPilotPlan::Builder Event::Builder::getFrogpilotPlan() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_PLAN),
+inline  ::cereal::KoiPilotPlan::Builder Event::Builder::getKoipilotPlan() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_PLAN),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotPlan>::get(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotPlan>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setFrogpilotPlan( ::cereal::FrogPilotPlan::Reader value) {
+inline void Event::Builder::setKoipilotPlan( ::cereal::KoiPilotPlan::Reader value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_PLAN);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotPlan>::set(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_PLAN);
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotPlan>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::FrogPilotPlan::Builder Event::Builder::initFrogpilotPlan() {
+inline  ::cereal::KoiPilotPlan::Builder Event::Builder::initKoipilotPlan() {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_PLAN);
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotPlan>::init(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_PLAN);
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotPlan>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::adoptFrogpilotPlan(
-    ::capnp::Orphan< ::cereal::FrogPilotPlan>&& value) {
+inline void Event::Builder::adoptKoipilotPlan(
+    ::capnp::Orphan< ::cereal::KoiPilotPlan>&& value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_PLAN);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotPlan>::adopt(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_PLAN);
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotPlan>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::FrogPilotPlan> Event::Builder::disownFrogpilotPlan() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_PLAN),
+inline ::capnp::Orphan< ::cereal::KoiPilotPlan> Event::Builder::disownKoipilotPlan() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_PLAN),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotPlan>::disown(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotPlan>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool Event::Reader::isFrogpilotRadarState() const {
-  return which() == Event::FROGPILOT_RADAR_STATE;
+inline bool Event::Reader::isKoipilotRadarState() const {
+  return which() == Event::KOIPILOT_RADAR_STATE;
 }
-inline bool Event::Builder::isFrogpilotRadarState() {
-  return which() == Event::FROGPILOT_RADAR_STATE;
+inline bool Event::Builder::isKoipilotRadarState() {
+  return which() == Event::KOIPILOT_RADAR_STATE;
 }
-inline bool Event::Reader::hasFrogpilotRadarState() const {
-  if (which() != Event::FROGPILOT_RADAR_STATE) return false;
+inline bool Event::Reader::hasKoipilotRadarState() const {
+  if (which() != Event::KOIPILOT_RADAR_STATE) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool Event::Builder::hasFrogpilotRadarState() {
-  if (which() != Event::FROGPILOT_RADAR_STATE) return false;
+inline bool Event::Builder::hasKoipilotRadarState() {
+  if (which() != Event::KOIPILOT_RADAR_STATE) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::FrogPilotRadarState::Reader Event::Reader::getFrogpilotRadarState() const {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_RADAR_STATE),
+inline  ::cereal::KoiPilotRadarState::Reader Event::Reader::getKoipilotRadarState() const {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_RADAR_STATE),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState>::get(_reader.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotRadarState>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::FrogPilotRadarState::Builder Event::Builder::getFrogpilotRadarState() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_RADAR_STATE),
+inline  ::cereal::KoiPilotRadarState::Builder Event::Builder::getKoipilotRadarState() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_RADAR_STATE),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState>::get(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotRadarState>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setFrogpilotRadarState( ::cereal::FrogPilotRadarState::Reader value) {
+inline void Event::Builder::setKoipilotRadarState( ::cereal::KoiPilotRadarState::Reader value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_RADAR_STATE);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState>::set(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_RADAR_STATE);
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotRadarState>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::FrogPilotRadarState::Builder Event::Builder::initFrogpilotRadarState() {
+inline  ::cereal::KoiPilotRadarState::Builder Event::Builder::initKoipilotRadarState() {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_RADAR_STATE);
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState>::init(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_RADAR_STATE);
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotRadarState>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::adoptFrogpilotRadarState(
-    ::capnp::Orphan< ::cereal::FrogPilotRadarState>&& value) {
+inline void Event::Builder::adoptKoipilotRadarState(
+    ::capnp::Orphan< ::cereal::KoiPilotRadarState>&& value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_RADAR_STATE);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState>::adopt(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::KOIPILOT_RADAR_STATE);
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotRadarState>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::FrogPilotRadarState> Event::Builder::disownFrogpilotRadarState() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_RADAR_STATE),
+inline ::capnp::Orphan< ::cereal::KoiPilotRadarState> Event::Builder::disownKoipilotRadarState() {
+  KJ_IREQUIRE((which() == Event::KOIPILOT_RADAR_STATE),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState>::disown(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotRadarState>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 

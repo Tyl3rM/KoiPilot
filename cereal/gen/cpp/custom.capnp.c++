@@ -2674,171 +2674,171 @@ const ::capnp::_::RawSchema s_8511c6ee1d2a98c1 = {
 
 namespace cereal {
 
-// FrogPilotCarControl
+// KoiPilotCarControl
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr uint16_t FrogPilotCarControl::_capnpPrivate::dataWordSize;
-constexpr uint16_t FrogPilotCarControl::_capnpPrivate::pointerCount;
+constexpr uint16_t KoiPilotCarControl::_capnpPrivate::dataWordSize;
+constexpr uint16_t KoiPilotCarControl::_capnpPrivate::pointerCount;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #if !CAPNP_LITE
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr ::capnp::Kind FrogPilotCarControl::_capnpPrivate::kind;
-constexpr ::capnp::_::RawSchema const* FrogPilotCarControl::_capnpPrivate::schema;
+constexpr ::capnp::Kind KoiPilotCarControl::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* KoiPilotCarControl::_capnpPrivate::schema;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #endif  // !CAPNP_LITE
 
-// FrogPilotCarControl::HUDControl
+// KoiPilotCarControl::HUDControl
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr uint16_t FrogPilotCarControl::HUDControl::_capnpPrivate::dataWordSize;
-constexpr uint16_t FrogPilotCarControl::HUDControl::_capnpPrivate::pointerCount;
+constexpr uint16_t KoiPilotCarControl::HUDControl::_capnpPrivate::dataWordSize;
+constexpr uint16_t KoiPilotCarControl::HUDControl::_capnpPrivate::pointerCount;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #if !CAPNP_LITE
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr ::capnp::Kind FrogPilotCarControl::HUDControl::_capnpPrivate::kind;
-constexpr ::capnp::_::RawSchema const* FrogPilotCarControl::HUDControl::_capnpPrivate::schema;
+constexpr ::capnp::Kind KoiPilotCarControl::HUDControl::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* KoiPilotCarControl::HUDControl::_capnpPrivate::schema;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #endif  // !CAPNP_LITE
 
-// FrogPilotCarEvent
+// KoiPilotCarEvent
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr uint16_t FrogPilotCarEvent::_capnpPrivate::dataWordSize;
-constexpr uint16_t FrogPilotCarEvent::_capnpPrivate::pointerCount;
+constexpr uint16_t KoiPilotCarEvent::_capnpPrivate::dataWordSize;
+constexpr uint16_t KoiPilotCarEvent::_capnpPrivate::pointerCount;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #if !CAPNP_LITE
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr ::capnp::Kind FrogPilotCarEvent::_capnpPrivate::kind;
-constexpr ::capnp::_::RawSchema const* FrogPilotCarEvent::_capnpPrivate::schema;
+constexpr ::capnp::Kind KoiPilotCarEvent::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* KoiPilotCarEvent::_capnpPrivate::schema;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #endif  // !CAPNP_LITE
 
-// FrogPilotCarParams
+// KoiPilotCarParams
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr uint16_t FrogPilotCarParams::_capnpPrivate::dataWordSize;
-constexpr uint16_t FrogPilotCarParams::_capnpPrivate::pointerCount;
+constexpr uint16_t KoiPilotCarParams::_capnpPrivate::dataWordSize;
+constexpr uint16_t KoiPilotCarParams::_capnpPrivate::pointerCount;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #if !CAPNP_LITE
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr ::capnp::Kind FrogPilotCarParams::_capnpPrivate::kind;
-constexpr ::capnp::_::RawSchema const* FrogPilotCarParams::_capnpPrivate::schema;
+constexpr ::capnp::Kind KoiPilotCarParams::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* KoiPilotCarParams::_capnpPrivate::schema;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #endif  // !CAPNP_LITE
 
-// FrogPilotCarParams::SafetyConfig
+// KoiPilotCarParams::SafetyConfig
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr uint16_t FrogPilotCarParams::SafetyConfig::_capnpPrivate::dataWordSize;
-constexpr uint16_t FrogPilotCarParams::SafetyConfig::_capnpPrivate::pointerCount;
+constexpr uint16_t KoiPilotCarParams::SafetyConfig::_capnpPrivate::dataWordSize;
+constexpr uint16_t KoiPilotCarParams::SafetyConfig::_capnpPrivate::pointerCount;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #if !CAPNP_LITE
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr ::capnp::Kind FrogPilotCarParams::SafetyConfig::_capnpPrivate::kind;
-constexpr ::capnp::_::RawSchema const* FrogPilotCarParams::SafetyConfig::_capnpPrivate::schema;
+constexpr ::capnp::Kind KoiPilotCarParams::SafetyConfig::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* KoiPilotCarParams::SafetyConfig::_capnpPrivate::schema;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #endif  // !CAPNP_LITE
 
-// FrogPilotCarState
+// KoiPilotCarState
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr uint16_t FrogPilotCarState::_capnpPrivate::dataWordSize;
-constexpr uint16_t FrogPilotCarState::_capnpPrivate::pointerCount;
+constexpr uint16_t KoiPilotCarState::_capnpPrivate::dataWordSize;
+constexpr uint16_t KoiPilotCarState::_capnpPrivate::pointerCount;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #if !CAPNP_LITE
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr ::capnp::Kind FrogPilotCarState::_capnpPrivate::kind;
-constexpr ::capnp::_::RawSchema const* FrogPilotCarState::_capnpPrivate::schema;
+constexpr ::capnp::Kind KoiPilotCarState::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* KoiPilotCarState::_capnpPrivate::schema;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #endif  // !CAPNP_LITE
 
-// FrogPilotCarState::ButtonEvent
+// KoiPilotCarState::ButtonEvent
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr uint16_t FrogPilotCarState::ButtonEvent::_capnpPrivate::dataWordSize;
-constexpr uint16_t FrogPilotCarState::ButtonEvent::_capnpPrivate::pointerCount;
+constexpr uint16_t KoiPilotCarState::ButtonEvent::_capnpPrivate::dataWordSize;
+constexpr uint16_t KoiPilotCarState::ButtonEvent::_capnpPrivate::pointerCount;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #if !CAPNP_LITE
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr ::capnp::Kind FrogPilotCarState::ButtonEvent::_capnpPrivate::kind;
-constexpr ::capnp::_::RawSchema const* FrogPilotCarState::ButtonEvent::_capnpPrivate::schema;
+constexpr ::capnp::Kind KoiPilotCarState::ButtonEvent::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* KoiPilotCarState::ButtonEvent::_capnpPrivate::schema;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #endif  // !CAPNP_LITE
 
-// FrogPilotControlsState
+// KoiPilotControlsState
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr uint16_t FrogPilotControlsState::_capnpPrivate::dataWordSize;
-constexpr uint16_t FrogPilotControlsState::_capnpPrivate::pointerCount;
+constexpr uint16_t KoiPilotControlsState::_capnpPrivate::dataWordSize;
+constexpr uint16_t KoiPilotControlsState::_capnpPrivate::pointerCount;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #if !CAPNP_LITE
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr ::capnp::Kind FrogPilotControlsState::_capnpPrivate::kind;
-constexpr ::capnp::_::RawSchema const* FrogPilotControlsState::_capnpPrivate::schema;
+constexpr ::capnp::Kind KoiPilotControlsState::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* KoiPilotControlsState::_capnpPrivate::schema;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #endif  // !CAPNP_LITE
 
-// FrogPilotDeviceState
+// KoiPilotDeviceState
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr uint16_t FrogPilotDeviceState::_capnpPrivate::dataWordSize;
-constexpr uint16_t FrogPilotDeviceState::_capnpPrivate::pointerCount;
+constexpr uint16_t KoiPilotDeviceState::_capnpPrivate::dataWordSize;
+constexpr uint16_t KoiPilotDeviceState::_capnpPrivate::pointerCount;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #if !CAPNP_LITE
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr ::capnp::Kind FrogPilotDeviceState::_capnpPrivate::kind;
-constexpr ::capnp::_::RawSchema const* FrogPilotDeviceState::_capnpPrivate::schema;
+constexpr ::capnp::Kind KoiPilotDeviceState::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* KoiPilotDeviceState::_capnpPrivate::schema;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #endif  // !CAPNP_LITE
 
-// FrogPilotModelDataV2
+// KoiPilotModelDataV2
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr uint16_t FrogPilotModelDataV2::_capnpPrivate::dataWordSize;
-constexpr uint16_t FrogPilotModelDataV2::_capnpPrivate::pointerCount;
+constexpr uint16_t KoiPilotModelDataV2::_capnpPrivate::dataWordSize;
+constexpr uint16_t KoiPilotModelDataV2::_capnpPrivate::pointerCount;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #if !CAPNP_LITE
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr ::capnp::Kind FrogPilotModelDataV2::_capnpPrivate::kind;
-constexpr ::capnp::_::RawSchema const* FrogPilotModelDataV2::_capnpPrivate::schema;
+constexpr ::capnp::Kind KoiPilotModelDataV2::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* KoiPilotModelDataV2::_capnpPrivate::schema;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #endif  // !CAPNP_LITE
 
-// FrogPilotNavigation
+// KoiPilotNavigation
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr uint16_t FrogPilotNavigation::_capnpPrivate::dataWordSize;
-constexpr uint16_t FrogPilotNavigation::_capnpPrivate::pointerCount;
+constexpr uint16_t KoiPilotNavigation::_capnpPrivate::dataWordSize;
+constexpr uint16_t KoiPilotNavigation::_capnpPrivate::pointerCount;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #if !CAPNP_LITE
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr ::capnp::Kind FrogPilotNavigation::_capnpPrivate::kind;
-constexpr ::capnp::_::RawSchema const* FrogPilotNavigation::_capnpPrivate::schema;
+constexpr ::capnp::Kind KoiPilotNavigation::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* KoiPilotNavigation::_capnpPrivate::schema;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #endif  // !CAPNP_LITE
 
-// FrogPilotPlan
+// KoiPilotPlan
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr uint16_t FrogPilotPlan::_capnpPrivate::dataWordSize;
-constexpr uint16_t FrogPilotPlan::_capnpPrivate::pointerCount;
+constexpr uint16_t KoiPilotPlan::_capnpPrivate::dataWordSize;
+constexpr uint16_t KoiPilotPlan::_capnpPrivate::pointerCount;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #if !CAPNP_LITE
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr ::capnp::Kind FrogPilotPlan::_capnpPrivate::kind;
-constexpr ::capnp::_::RawSchema const* FrogPilotPlan::_capnpPrivate::schema;
+constexpr ::capnp::Kind KoiPilotPlan::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* KoiPilotPlan::_capnpPrivate::schema;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #endif  // !CAPNP_LITE
 
-// FrogPilotRadarState
+// KoiPilotRadarState
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr uint16_t FrogPilotRadarState::_capnpPrivate::dataWordSize;
-constexpr uint16_t FrogPilotRadarState::_capnpPrivate::pointerCount;
+constexpr uint16_t KoiPilotRadarState::_capnpPrivate::dataWordSize;
+constexpr uint16_t KoiPilotRadarState::_capnpPrivate::pointerCount;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #if !CAPNP_LITE
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr ::capnp::Kind FrogPilotRadarState::_capnpPrivate::kind;
-constexpr ::capnp::_::RawSchema const* FrogPilotRadarState::_capnpPrivate::schema;
+constexpr ::capnp::Kind KoiPilotRadarState::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* KoiPilotRadarState::_capnpPrivate::schema;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #endif  // !CAPNP_LITE
 
-// FrogPilotRadarState::LeadData
+// KoiPilotRadarState::LeadData
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr uint16_t FrogPilotRadarState::LeadData::_capnpPrivate::dataWordSize;
-constexpr uint16_t FrogPilotRadarState::LeadData::_capnpPrivate::pointerCount;
+constexpr uint16_t KoiPilotRadarState::LeadData::_capnpPrivate::dataWordSize;
+constexpr uint16_t KoiPilotRadarState::LeadData::_capnpPrivate::pointerCount;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #if !CAPNP_LITE
 #if CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
-constexpr ::capnp::Kind FrogPilotRadarState::LeadData::_capnpPrivate::kind;
-constexpr ::capnp::_::RawSchema const* FrogPilotRadarState::LeadData::_capnpPrivate::schema;
+constexpr ::capnp::Kind KoiPilotRadarState::LeadData::_capnpPrivate::kind;
+constexpr ::capnp::_::RawSchema const* KoiPilotRadarState::LeadData::_capnpPrivate::schema;
 #endif  // !CAPNP_NEED_REDUNDANT_CONSTEXPR_DECL
 #endif  // !CAPNP_LITE
 

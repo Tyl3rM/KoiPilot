@@ -26,7 +26,7 @@ QString getVersion() {
 }
 
 QString getBrand() {
-  return QObject::tr("FrogPilot");
+  return QObject::tr("KoiPilot");
 }
 
 QString getUserAgent() {

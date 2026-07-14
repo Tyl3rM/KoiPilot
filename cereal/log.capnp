@@ -2407,16 +2407,16 @@ struct Event {
     customReservedRawData2 @126 :Data;
 
     # *********** Custom: reserved for forks ***********
-    frogpilotCarControl @107 :Custom.FrogPilotCarControl;
-    frogpilotCarParams @108 :Custom.FrogPilotCarParams;
-    frogpilotCarState @109 :Custom.FrogPilotCarState;
-    frogpilotControlsState @110 :Custom.FrogPilotControlsState;
-    frogpilotDeviceState @111 :Custom.FrogPilotDeviceState;
-    frogpilotModelV2 @112 :Custom.FrogPilotModelDataV2;
-    frogpilotNavigation @113 :Custom.FrogPilotNavigation;
-    frogpilotOnroadEvents @114: List(Custom.FrogPilotCarEvent);
-    frogpilotPlan @115 :Custom.FrogPilotPlan;
-    frogpilotRadarState @116 :Custom.FrogPilotRadarState;
+    koipilotCarControl @107 :Custom.KoiPilotCarControl;
+    koipilotCarParams @108 :Custom.KoiPilotCarParams;
+    koipilotCarState @109 :Custom.KoiPilotCarState;
+    koipilotControlsState @110 :Custom.KoiPilotControlsState;
+    koipilotDeviceState @111 :Custom.KoiPilotDeviceState;
+    koipilotModelV2 @112 :Custom.KoiPilotModelDataV2;
+    koipilotNavigation @113 :Custom.KoiPilotNavigation;
+    koipilotOnroadEvents @114: List(Custom.KoiPilotCarEvent);
+    koipilotPlan @115 :Custom.KoiPilotPlan;
+    koipilotRadarState @116 :Custom.KoiPilotRadarState;
 
     # *********** legacy + deprecated ***********
     model @9 :Legacy.ModelData; # TODO: rename modelV2 and mark this as deprecated

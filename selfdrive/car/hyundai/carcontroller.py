@@ -57,12 +57,12 @@ class CarController(CarControllerBase):
     self.car_fingerprint = CP.carFingerprint
     self.last_button_frame = 0
 
-  def update(self, CC, CS, now_nanos, frogpilot_toggles):
+  def update(self, CC, CS, now_nanos, koipilot_toggles):
     actuators = CC.actuators
     hud_control = CC.hudControl
 
     # steering torque
-    self.params = CarControllerParams(self.CP, CS.out.vEgoRaw, frogpilot_toggles)
+    self.params = CarControllerParams(self.CP, CS.out.vEgoRaw, koipilot_toggles)
     new_steer = int(round(actuators.steer * self.params.STEER_MAX))
     apply_steer = apply_driver_steer_torque_limits(new_steer, self.apply_steer_last, CS.out.steeringTorque, self.params)
     apply_steer = clip(apply_steer, -self.params.STEER_MAX, self.params.STEER_MAX)

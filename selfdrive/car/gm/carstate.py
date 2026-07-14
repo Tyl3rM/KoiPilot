@@ -33,9 +33,9 @@ class CarState(CarStateBase):
     self.single_pedal_mode = False
     self.pedal_steady = 0.
 
-  def update(self, pt_cp, cam_cp, loopback_cp, frogpilot_toggles):
+  def update(self, pt_cp, cam_cp, loopback_cp, koipilot_toggles):
     ret = car.CarState.new_message()
-    fp_ret = custom.FrogPilotCarState.new_message()
+    fp_ret = custom.KoiPilotCarState.new_message()
 
     self.prev_cruise_buttons = self.cruise_buttons
     self.prev_distance_button = self.distance_button
@@ -169,7 +169,7 @@ class CarState(CarStateBase):
         ret.leftBlindspot = cam_cp.vl["BCMBlindSpotMonitor"]["LeftBSM"] == 1
         ret.rightBlindspot = cam_cp.vl["BCMBlindSpotMonitor"]["RightBSM"] == 1
 
-    # FrogPilot CarState functions
+    # KoiPilot CarState functions
     self.lkas_previously_enabled = self.lkas_enabled
     if self.CP.carFingerprint in SDGM_CAR:
       self.lkas_enabled = cam_cp.vl["ASCMSteeringButton"]["LKAButton"]

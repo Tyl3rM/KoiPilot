@@ -19,7 +19,7 @@ class Sidebar : public QFrame {
   Q_PROPERTY(QString netType MEMBER net_type NOTIFY valueChanged);
   Q_PROPERTY(int netStrength MEMBER net_strength NOTIFY valueChanged);
 
-  // FrogPilot properties
+  // KoiPilot properties
   Q_PROPERTY(ItemStatus chipStatus MEMBER chip_status NOTIFY valueChanged)
   Q_PROPERTY(ItemStatus memoryStatus MEMBER memory_status NOTIFY valueChanged)
   Q_PROPERTY(ItemStatus storageStatus MEMBER storage_status NOTIFY valueChanged)
@@ -33,7 +33,7 @@ signals:
 
 public slots:
   void offroadTransition(bool offroad);
-  void updateState(const UIState &s, const FrogPilotUIState &fs);
+  void updateState(const UIState &s, const KoiPilotUIState &fs);
 
 protected:
   void paintEvent(QPaintEvent *event) override;
@@ -63,13 +63,13 @@ protected:
   QString net_type;
   int net_strength = 0;
 
-  // FrogPilot variables
+  // KoiPilot variables
   ItemStatus chip_status, memory_status, storage_status;
 
 private:
   std::unique_ptr<PubMaster> pm;
 
-  // FrogPilot variables
+  // KoiPilot variables
   void showEvent(QShowEvent *event);
   void updateTheme();
 

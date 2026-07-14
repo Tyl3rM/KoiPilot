@@ -10,7 +10,7 @@ using Car = import "car.capnp";
 # cereal, so use these if you want custom events in your fork.
 
 # you can rename the struct, but don't change the identifier
-struct FrogPilotCarControl {
+struct KoiPilotCarControl {
   hudControl @0 :HUDControl;
 
   struct HUDControl {
@@ -49,7 +49,7 @@ struct FrogPilotCarControl {
   }
 }
 
-struct FrogPilotCarEvent @0x81c2f05a394cf4af {
+struct KoiPilotCarEvent @0x81c2f05a394cf4af {
   name @0 :EventName;
 
   enable @1 :Bool;
@@ -98,7 +98,7 @@ struct FrogPilotCarEvent @0x81c2f05a394cf4af {
   }
 }
 
-struct FrogPilotCarParams @0xf35cc4560bbf6ec2 {
+struct KoiPilotCarParams @0xf35cc4560bbf6ec2 {
   canUsePedal @0 :Bool;
   canUseSDSU @1 :Bool;
   fpFlags @2 :UInt32;
@@ -111,7 +111,7 @@ struct FrogPilotCarParams @0xf35cc4560bbf6ec2 {
   }
 }
 
-struct FrogPilotCarState @0xda96579883444c35 {
+struct KoiPilotCarState @0xda96579883444c35 {
   accelPressed @0 :Bool;
   alwaysOnLateralAllowed @1 :Bool;
   alwaysOnLateralEnabled @2 :Bool;
@@ -136,7 +136,7 @@ struct FrogPilotCarState @0xda96579883444c35 {
   }
 }
 
-struct FrogPilotControlsState @0x80ae746ee2596b11 {
+struct KoiPilotControlsState @0x80ae746ee2596b11 {
   alertStatus @0 :AlertStatus;
   alertText1 @1 :Text;
   alertText2 @2 :Text;
@@ -156,16 +156,16 @@ struct FrogPilotControlsState @0x80ae746ee2596b11 {
     normal @0;       # low priority alert for user's convenience
     userPrompt @1;   # mid priority alert that might require user intervention
     critical @2;     # high priority alert that needs immediate user intervention
-    frogpilot @3;    # FrogPilot startup alert
+    koipilot @3;    # KoiPilot startup alert
   }
 }
 
-struct FrogPilotDeviceState @0xa5cd762cd951a455 {
+struct KoiPilotDeviceState @0xa5cd762cd951a455 {
   freeSpace @0 :Int16;
   usedSpace @1 :Int16;
 }
 
-struct FrogPilotModelDataV2 @0xf98d843bfd7004a3 {
+struct KoiPilotModelDataV2 @0xf98d843bfd7004a3 {
   turnDirection @0 :TurnDirection;
 
   enum TurnDirection {
@@ -175,13 +175,13 @@ struct FrogPilotModelDataV2 @0xf98d843bfd7004a3 {
   }
 }
 
-struct FrogPilotNavigation @0xf416ec09499d9d19 {
+struct KoiPilotNavigation @0xf416ec09499d9d19 {
   approachingIntersection @0 :Bool;
   approachingTurn @1 :Bool;
   navigationSpeedLimit @2 :Float32;
 }
 
-struct FrogPilotPlan @0xa1680744031fdb2d {
+struct KoiPilotPlan @0xa1680744031fdb2d {
   accelerationJerk @0 :Float32;
   accelerationJerkStock @1 :Float32;
   cscControllingSpeed @2 :Bool;
@@ -192,7 +192,7 @@ struct FrogPilotPlan @0xa1680744031fdb2d {
   experimentalMode @7 :Bool;
   forcingStop @8 :Bool;
   forcingStopLength @9 :Float32;
-  frogpilotEvents @10 :List(FrogPilotCarEvent);
+  koipilotEvents @10 :List(KoiPilotCarEvent);
   increasedStoppedDistance @11 :Float32;
   lateralCheck @12 :Bool;
   laneWidthLeft @13 :Float32;
@@ -221,7 +221,7 @@ struct FrogPilotPlan @0xa1680744031fdb2d {
   weatherId @36 :Int16;
 }
 
-struct FrogPilotRadarState @0xcb9fd56c7057593a {
+struct KoiPilotRadarState @0xcb9fd56c7057593a {
   leadLeft @0 :LeadData;
   leadRight @1 :LeadData;
 

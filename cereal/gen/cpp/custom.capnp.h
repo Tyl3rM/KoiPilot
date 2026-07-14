@@ -105,7 +105,7 @@ enum class AlertStatus_a2c63a48f3d64159: uint16_t {
   NORMAL,
   USER_PROMPT,
   CRITICAL,
-  FROGPILOT,
+  KOIPILOT,
 };
 CAPNP_DECLARE_ENUM(AlertStatus, a2c63a48f3d64159);
 CAPNP_DECLARE_SCHEMA(a5cd762cd951a455);
@@ -127,8 +127,8 @@ CAPNP_DECLARE_SCHEMA(8511c6ee1d2a98c1);
 
 namespace cereal {
 
-struct FrogPilotCarControl {
-  FrogPilotCarControl() = delete;
+struct KoiPilotCarControl {
+  KoiPilotCarControl() = delete;
 
   class Reader;
   class Builder;
@@ -143,7 +143,7 @@ struct FrogPilotCarControl {
   };
 };
 
-struct FrogPilotCarControl::HUDControl {
+struct KoiPilotCarControl::HUDControl {
   HUDControl() = delete;
 
   class Reader;
@@ -160,8 +160,8 @@ struct FrogPilotCarControl::HUDControl {
   };
 };
 
-struct FrogPilotCarEvent {
-  FrogPilotCarEvent() = delete;
+struct KoiPilotCarEvent {
+  KoiPilotCarEvent() = delete;
 
   class Reader;
   class Builder;
@@ -177,8 +177,8 @@ struct FrogPilotCarEvent {
   };
 };
 
-struct FrogPilotCarParams {
-  FrogPilotCarParams() = delete;
+struct KoiPilotCarParams {
+  KoiPilotCarParams() = delete;
 
   class Reader;
   class Builder;
@@ -193,7 +193,7 @@ struct FrogPilotCarParams {
   };
 };
 
-struct FrogPilotCarParams::SafetyConfig {
+struct KoiPilotCarParams::SafetyConfig {
   SafetyConfig() = delete;
 
   class Reader;
@@ -208,8 +208,8 @@ struct FrogPilotCarParams::SafetyConfig {
   };
 };
 
-struct FrogPilotCarState {
-  FrogPilotCarState() = delete;
+struct KoiPilotCarState {
+  KoiPilotCarState() = delete;
 
   class Reader;
   class Builder;
@@ -224,7 +224,7 @@ struct FrogPilotCarState {
   };
 };
 
-struct FrogPilotCarState::ButtonEvent {
+struct KoiPilotCarState::ButtonEvent {
   ButtonEvent() = delete;
 
   class Reader;
@@ -241,8 +241,8 @@ struct FrogPilotCarState::ButtonEvent {
   };
 };
 
-struct FrogPilotControlsState {
-  FrogPilotControlsState() = delete;
+struct KoiPilotControlsState {
+  KoiPilotControlsState() = delete;
 
   class Reader;
   class Builder;
@@ -260,8 +260,8 @@ struct FrogPilotControlsState {
   };
 };
 
-struct FrogPilotDeviceState {
-  FrogPilotDeviceState() = delete;
+struct KoiPilotDeviceState {
+  KoiPilotDeviceState() = delete;
 
   class Reader;
   class Builder;
@@ -275,8 +275,8 @@ struct FrogPilotDeviceState {
   };
 };
 
-struct FrogPilotModelDataV2 {
-  FrogPilotModelDataV2() = delete;
+struct KoiPilotModelDataV2 {
+  KoiPilotModelDataV2() = delete;
 
   class Reader;
   class Builder;
@@ -292,8 +292,8 @@ struct FrogPilotModelDataV2 {
   };
 };
 
-struct FrogPilotNavigation {
-  FrogPilotNavigation() = delete;
+struct KoiPilotNavigation {
+  KoiPilotNavigation() = delete;
 
   class Reader;
   class Builder;
@@ -307,8 +307,8 @@ struct FrogPilotNavigation {
   };
 };
 
-struct FrogPilotPlan {
-  FrogPilotPlan() = delete;
+struct KoiPilotPlan {
+  KoiPilotPlan() = delete;
 
   class Reader;
   class Builder;
@@ -322,8 +322,8 @@ struct FrogPilotPlan {
   };
 };
 
-struct FrogPilotRadarState {
-  FrogPilotRadarState() = delete;
+struct KoiPilotRadarState {
+  KoiPilotRadarState() = delete;
 
   class Reader;
   class Builder;
@@ -338,7 +338,7 @@ struct FrogPilotRadarState {
   };
 };
 
-struct FrogPilotRadarState::LeadData {
+struct KoiPilotRadarState::LeadData {
   LeadData() = delete;
 
   class Reader;
@@ -355,9 +355,9 @@ struct FrogPilotRadarState::LeadData {
 
 // =======================================================================================
 
-class FrogPilotCarControl::Reader {
+class KoiPilotCarControl::Reader {
 public:
-  typedef FrogPilotCarControl Reads;
+  typedef KoiPilotCarControl Reads;
 
   Reader() = default;
   inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
@@ -373,7 +373,7 @@ public:
 #endif  // !CAPNP_LITE
 
   inline bool hasHudControl() const;
-  inline  ::cereal::FrogPilotCarControl::HUDControl::Reader getHudControl() const;
+  inline  ::cereal::KoiPilotCarControl::HUDControl::Reader getHudControl() const;
 
 private:
   ::capnp::_::StructReader _reader;
@@ -387,9 +387,9 @@ private:
   friend class ::capnp::Orphanage;
 };
 
-class FrogPilotCarControl::Builder {
+class KoiPilotCarControl::Builder {
 public:
-  typedef FrogPilotCarControl Builds;
+  typedef KoiPilotCarControl Builds;
 
   Builder() = delete;  // Deleted to discourage incorrect usage.
                        // You can explicitly initialize to nullptr instead.
@@ -404,11 +404,11 @@ public:
 #endif  // !CAPNP_LITE
 
   inline bool hasHudControl();
-  inline  ::cereal::FrogPilotCarControl::HUDControl::Builder getHudControl();
-  inline void setHudControl( ::cereal::FrogPilotCarControl::HUDControl::Reader value);
-  inline  ::cereal::FrogPilotCarControl::HUDControl::Builder initHudControl();
-  inline void adoptHudControl(::capnp::Orphan< ::cereal::FrogPilotCarControl::HUDControl>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotCarControl::HUDControl> disownHudControl();
+  inline  ::cereal::KoiPilotCarControl::HUDControl::Builder getHudControl();
+  inline void setHudControl( ::cereal::KoiPilotCarControl::HUDControl::Reader value);
+  inline  ::cereal::KoiPilotCarControl::HUDControl::Builder initHudControl();
+  inline void adoptHudControl(::capnp::Orphan< ::cereal::KoiPilotCarControl::HUDControl>&& value);
+  inline ::capnp::Orphan< ::cereal::KoiPilotCarControl::HUDControl> disownHudControl();
 
 private:
   ::capnp::_::StructBuilder _builder;
@@ -420,15 +420,15 @@ private:
 };
 
 #if !CAPNP_LITE
-class FrogPilotCarControl::Pipeline {
+class KoiPilotCarControl::Pipeline {
 public:
-  typedef FrogPilotCarControl Pipelines;
+  typedef KoiPilotCarControl Pipelines;
 
   inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
   inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
       : _typeless(kj::mv(typeless)) {}
 
-  inline  ::cereal::FrogPilotCarControl::HUDControl::Pipeline getHudControl();
+  inline  ::cereal::KoiPilotCarControl::HUDControl::Pipeline getHudControl();
 private:
   ::capnp::AnyPointer::Pipeline _typeless;
   friend class ::capnp::PipelineHook;
@@ -437,7 +437,7 @@ private:
 };
 #endif  // !CAPNP_LITE
 
-class FrogPilotCarControl::HUDControl::Reader {
+class KoiPilotCarControl::HUDControl::Reader {
 public:
   typedef HUDControl Reads;
 
@@ -454,7 +454,7 @@ public:
   }
 #endif  // !CAPNP_LITE
 
-  inline  ::cereal::FrogPilotCarControl::HUDControl::AudibleAlert getAudibleAlert() const;
+  inline  ::cereal::KoiPilotCarControl::HUDControl::AudibleAlert getAudibleAlert() const;
 
 private:
   ::capnp::_::StructReader _reader;
@@ -468,7 +468,7 @@ private:
   friend class ::capnp::Orphanage;
 };
 
-class FrogPilotCarControl::HUDControl::Builder {
+class KoiPilotCarControl::HUDControl::Builder {
 public:
   typedef HUDControl Builds;
 
@@ -484,8 +484,8 @@ public:
   inline ::kj::StringTree toString() const { return asReader().toString(); }
 #endif  // !CAPNP_LITE
 
-  inline  ::cereal::FrogPilotCarControl::HUDControl::AudibleAlert getAudibleAlert();
-  inline void setAudibleAlert( ::cereal::FrogPilotCarControl::HUDControl::AudibleAlert value);
+  inline  ::cereal::KoiPilotCarControl::HUDControl::AudibleAlert getAudibleAlert();
+  inline void setAudibleAlert( ::cereal::KoiPilotCarControl::HUDControl::AudibleAlert value);
 
 private:
   ::capnp::_::StructBuilder _builder;
@@ -497,7 +497,7 @@ private:
 };
 
 #if !CAPNP_LITE
-class FrogPilotCarControl::HUDControl::Pipeline {
+class KoiPilotCarControl::HUDControl::Pipeline {
 public:
   typedef HUDControl Pipelines;
 
@@ -513,9 +513,9 @@ private:
 };
 #endif  // !CAPNP_LITE
 
-class FrogPilotCarEvent::Reader {
+class KoiPilotCarEvent::Reader {
 public:
-  typedef FrogPilotCarEvent Reads;
+  typedef KoiPilotCarEvent Reads;
 
   Reader() = default;
   inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
@@ -530,7 +530,7 @@ public:
   }
 #endif  // !CAPNP_LITE
 
-  inline  ::cereal::FrogPilotCarEvent::EventName getName() const;
+  inline  ::cereal::KoiPilotCarEvent::EventName getName() const;
 
   inline bool getEnable() const;
 
@@ -564,9 +564,9 @@ private:
   friend class ::capnp::Orphanage;
 };
 
-class FrogPilotCarEvent::Builder {
+class KoiPilotCarEvent::Builder {
 public:
-  typedef FrogPilotCarEvent Builds;
+  typedef KoiPilotCarEvent Builds;
 
   Builder() = delete;  // Deleted to discourage incorrect usage.
                        // You can explicitly initialize to nullptr instead.
@@ -580,8 +580,8 @@ public:
   inline ::kj::StringTree toString() const { return asReader().toString(); }
 #endif  // !CAPNP_LITE
 
-  inline  ::cereal::FrogPilotCarEvent::EventName getName();
-  inline void setName( ::cereal::FrogPilotCarEvent::EventName value);
+  inline  ::cereal::KoiPilotCarEvent::EventName getName();
+  inline void setName( ::cereal::KoiPilotCarEvent::EventName value);
 
   inline bool getEnable();
   inline void setEnable(bool value);
@@ -623,9 +623,9 @@ private:
 };
 
 #if !CAPNP_LITE
-class FrogPilotCarEvent::Pipeline {
+class KoiPilotCarEvent::Pipeline {
 public:
-  typedef FrogPilotCarEvent Pipelines;
+  typedef KoiPilotCarEvent Pipelines;
 
   inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
   inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
@@ -639,9 +639,9 @@ private:
 };
 #endif  // !CAPNP_LITE
 
-class FrogPilotCarParams::Reader {
+class KoiPilotCarParams::Reader {
 public:
-  typedef FrogPilotCarParams Reads;
+  typedef KoiPilotCarParams Reads;
 
   Reader() = default;
   inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
@@ -667,7 +667,7 @@ public:
   inline bool getOpenpilotLongitudinalControlDisabled() const;
 
   inline bool hasSafetyConfigs() const;
-  inline  ::capnp::List< ::cereal::FrogPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>::Reader getSafetyConfigs() const;
+  inline  ::capnp::List< ::cereal::KoiPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>::Reader getSafetyConfigs() const;
 
 private:
   ::capnp::_::StructReader _reader;
@@ -681,9 +681,9 @@ private:
   friend class ::capnp::Orphanage;
 };
 
-class FrogPilotCarParams::Builder {
+class KoiPilotCarParams::Builder {
 public:
-  typedef FrogPilotCarParams Builds;
+  typedef KoiPilotCarParams Builds;
 
   Builder() = delete;  // Deleted to discourage incorrect usage.
                        // You can explicitly initialize to nullptr instead.
@@ -713,11 +713,11 @@ public:
   inline void setOpenpilotLongitudinalControlDisabled(bool value);
 
   inline bool hasSafetyConfigs();
-  inline  ::capnp::List< ::cereal::FrogPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>::Builder getSafetyConfigs();
-  inline void setSafetyConfigs( ::capnp::List< ::cereal::FrogPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>::Reader value);
-  inline  ::capnp::List< ::cereal::FrogPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>::Builder initSafetyConfigs(unsigned int size);
-  inline void adoptSafetyConfigs(::capnp::Orphan< ::capnp::List< ::cereal::FrogPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>>&& value);
-  inline ::capnp::Orphan< ::capnp::List< ::cereal::FrogPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>> disownSafetyConfigs();
+  inline  ::capnp::List< ::cereal::KoiPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>::Builder getSafetyConfigs();
+  inline void setSafetyConfigs( ::capnp::List< ::cereal::KoiPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>::Reader value);
+  inline  ::capnp::List< ::cereal::KoiPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>::Builder initSafetyConfigs(unsigned int size);
+  inline void adoptSafetyConfigs(::capnp::Orphan< ::capnp::List< ::cereal::KoiPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>>&& value);
+  inline ::capnp::Orphan< ::capnp::List< ::cereal::KoiPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>> disownSafetyConfigs();
 
 private:
   ::capnp::_::StructBuilder _builder;
@@ -729,9 +729,9 @@ private:
 };
 
 #if !CAPNP_LITE
-class FrogPilotCarParams::Pipeline {
+class KoiPilotCarParams::Pipeline {
 public:
-  typedef FrogPilotCarParams Pipelines;
+  typedef KoiPilotCarParams Pipelines;
 
   inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
   inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
@@ -745,7 +745,7 @@ private:
 };
 #endif  // !CAPNP_LITE
 
-class FrogPilotCarParams::SafetyConfig::Reader {
+class KoiPilotCarParams::SafetyConfig::Reader {
 public:
   typedef SafetyConfig Reads;
 
@@ -776,7 +776,7 @@ private:
   friend class ::capnp::Orphanage;
 };
 
-class FrogPilotCarParams::SafetyConfig::Builder {
+class KoiPilotCarParams::SafetyConfig::Builder {
 public:
   typedef SafetyConfig Builds;
 
@@ -805,7 +805,7 @@ private:
 };
 
 #if !CAPNP_LITE
-class FrogPilotCarParams::SafetyConfig::Pipeline {
+class KoiPilotCarParams::SafetyConfig::Pipeline {
 public:
   typedef SafetyConfig Pipelines;
 
@@ -821,9 +821,9 @@ private:
 };
 #endif  // !CAPNP_LITE
 
-class FrogPilotCarState::Reader {
+class KoiPilotCarState::Reader {
 public:
-  typedef FrogPilotCarState Reads;
+  typedef KoiPilotCarState Reads;
 
   Reader() = default;
   inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
@@ -882,9 +882,9 @@ private:
   friend class ::capnp::Orphanage;
 };
 
-class FrogPilotCarState::Builder {
+class KoiPilotCarState::Builder {
 public:
-  typedef FrogPilotCarState Builds;
+  typedef KoiPilotCarState Builds;
 
   Builder() = delete;  // Deleted to discourage incorrect usage.
                        // You can explicitly initialize to nullptr instead.
@@ -956,9 +956,9 @@ private:
 };
 
 #if !CAPNP_LITE
-class FrogPilotCarState::Pipeline {
+class KoiPilotCarState::Pipeline {
 public:
-  typedef FrogPilotCarState Pipelines;
+  typedef KoiPilotCarState Pipelines;
 
   inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
   inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
@@ -972,7 +972,7 @@ private:
 };
 #endif  // !CAPNP_LITE
 
-class FrogPilotCarState::ButtonEvent::Reader {
+class KoiPilotCarState::ButtonEvent::Reader {
 public:
   typedef ButtonEvent Reads;
 
@@ -1001,7 +1001,7 @@ private:
   friend class ::capnp::Orphanage;
 };
 
-class FrogPilotCarState::ButtonEvent::Builder {
+class KoiPilotCarState::ButtonEvent::Builder {
 public:
   typedef ButtonEvent Builds;
 
@@ -1027,7 +1027,7 @@ private:
 };
 
 #if !CAPNP_LITE
-class FrogPilotCarState::ButtonEvent::Pipeline {
+class KoiPilotCarState::ButtonEvent::Pipeline {
 public:
   typedef ButtonEvent Pipelines;
 
@@ -1043,9 +1043,9 @@ private:
 };
 #endif  // !CAPNP_LITE
 
-class FrogPilotControlsState::Reader {
+class KoiPilotControlsState::Reader {
 public:
-  typedef FrogPilotControlsState Reads;
+  typedef KoiPilotControlsState Reads;
 
   Reader() = default;
   inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
@@ -1060,7 +1060,7 @@ public:
   }
 #endif  // !CAPNP_LITE
 
-  inline  ::cereal::FrogPilotControlsState::AlertStatus getAlertStatus() const;
+  inline  ::cereal::KoiPilotControlsState::AlertStatus getAlertStatus() const;
 
   inline bool hasAlertText1() const;
   inline  ::capnp::Text::Reader getAlertText1() const;
@@ -1068,7 +1068,7 @@ public:
   inline bool hasAlertText2() const;
   inline  ::capnp::Text::Reader getAlertText2() const;
 
-  inline  ::cereal::FrogPilotControlsState::AlertSize getAlertSize() const;
+  inline  ::cereal::KoiPilotControlsState::AlertSize getAlertSize() const;
 
   inline float getAlertBlinkingRate() const;
 
@@ -1089,9 +1089,9 @@ private:
   friend class ::capnp::Orphanage;
 };
 
-class FrogPilotControlsState::Builder {
+class KoiPilotControlsState::Builder {
 public:
-  typedef FrogPilotControlsState Builds;
+  typedef KoiPilotControlsState Builds;
 
   Builder() = delete;  // Deleted to discourage incorrect usage.
                        // You can explicitly initialize to nullptr instead.
@@ -1105,8 +1105,8 @@ public:
   inline ::kj::StringTree toString() const { return asReader().toString(); }
 #endif  // !CAPNP_LITE
 
-  inline  ::cereal::FrogPilotControlsState::AlertStatus getAlertStatus();
-  inline void setAlertStatus( ::cereal::FrogPilotControlsState::AlertStatus value);
+  inline  ::cereal::KoiPilotControlsState::AlertStatus getAlertStatus();
+  inline void setAlertStatus( ::cereal::KoiPilotControlsState::AlertStatus value);
 
   inline bool hasAlertText1();
   inline  ::capnp::Text::Builder getAlertText1();
@@ -1122,8 +1122,8 @@ public:
   inline void adoptAlertText2(::capnp::Orphan< ::capnp::Text>&& value);
   inline ::capnp::Orphan< ::capnp::Text> disownAlertText2();
 
-  inline  ::cereal::FrogPilotControlsState::AlertSize getAlertSize();
-  inline void setAlertSize( ::cereal::FrogPilotControlsState::AlertSize value);
+  inline  ::cereal::KoiPilotControlsState::AlertSize getAlertSize();
+  inline void setAlertSize( ::cereal::KoiPilotControlsState::AlertSize value);
 
   inline float getAlertBlinkingRate();
   inline void setAlertBlinkingRate(float value);
@@ -1148,9 +1148,9 @@ private:
 };
 
 #if !CAPNP_LITE
-class FrogPilotControlsState::Pipeline {
+class KoiPilotControlsState::Pipeline {
 public:
-  typedef FrogPilotControlsState Pipelines;
+  typedef KoiPilotControlsState Pipelines;
 
   inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
   inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
@@ -1164,9 +1164,9 @@ private:
 };
 #endif  // !CAPNP_LITE
 
-class FrogPilotDeviceState::Reader {
+class KoiPilotDeviceState::Reader {
 public:
-  typedef FrogPilotDeviceState Reads;
+  typedef KoiPilotDeviceState Reads;
 
   Reader() = default;
   inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
@@ -1197,9 +1197,9 @@ private:
   friend class ::capnp::Orphanage;
 };
 
-class FrogPilotDeviceState::Builder {
+class KoiPilotDeviceState::Builder {
 public:
-  typedef FrogPilotDeviceState Builds;
+  typedef KoiPilotDeviceState Builds;
 
   Builder() = delete;  // Deleted to discourage incorrect usage.
                        // You can explicitly initialize to nullptr instead.
@@ -1229,9 +1229,9 @@ private:
 };
 
 #if !CAPNP_LITE
-class FrogPilotDeviceState::Pipeline {
+class KoiPilotDeviceState::Pipeline {
 public:
-  typedef FrogPilotDeviceState Pipelines;
+  typedef KoiPilotDeviceState Pipelines;
 
   inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
   inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
@@ -1245,9 +1245,9 @@ private:
 };
 #endif  // !CAPNP_LITE
 
-class FrogPilotModelDataV2::Reader {
+class KoiPilotModelDataV2::Reader {
 public:
-  typedef FrogPilotModelDataV2 Reads;
+  typedef KoiPilotModelDataV2 Reads;
 
   Reader() = default;
   inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
@@ -1262,7 +1262,7 @@ public:
   }
 #endif  // !CAPNP_LITE
 
-  inline  ::cereal::FrogPilotModelDataV2::TurnDirection getTurnDirection() const;
+  inline  ::cereal::KoiPilotModelDataV2::TurnDirection getTurnDirection() const;
 
 private:
   ::capnp::_::StructReader _reader;
@@ -1276,9 +1276,9 @@ private:
   friend class ::capnp::Orphanage;
 };
 
-class FrogPilotModelDataV2::Builder {
+class KoiPilotModelDataV2::Builder {
 public:
-  typedef FrogPilotModelDataV2 Builds;
+  typedef KoiPilotModelDataV2 Builds;
 
   Builder() = delete;  // Deleted to discourage incorrect usage.
                        // You can explicitly initialize to nullptr instead.
@@ -1292,8 +1292,8 @@ public:
   inline ::kj::StringTree toString() const { return asReader().toString(); }
 #endif  // !CAPNP_LITE
 
-  inline  ::cereal::FrogPilotModelDataV2::TurnDirection getTurnDirection();
-  inline void setTurnDirection( ::cereal::FrogPilotModelDataV2::TurnDirection value);
+  inline  ::cereal::KoiPilotModelDataV2::TurnDirection getTurnDirection();
+  inline void setTurnDirection( ::cereal::KoiPilotModelDataV2::TurnDirection value);
 
 private:
   ::capnp::_::StructBuilder _builder;
@@ -1305,9 +1305,9 @@ private:
 };
 
 #if !CAPNP_LITE
-class FrogPilotModelDataV2::Pipeline {
+class KoiPilotModelDataV2::Pipeline {
 public:
-  typedef FrogPilotModelDataV2 Pipelines;
+  typedef KoiPilotModelDataV2 Pipelines;
 
   inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
   inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
@@ -1321,9 +1321,9 @@ private:
 };
 #endif  // !CAPNP_LITE
 
-class FrogPilotNavigation::Reader {
+class KoiPilotNavigation::Reader {
 public:
-  typedef FrogPilotNavigation Reads;
+  typedef KoiPilotNavigation Reads;
 
   Reader() = default;
   inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
@@ -1356,9 +1356,9 @@ private:
   friend class ::capnp::Orphanage;
 };
 
-class FrogPilotNavigation::Builder {
+class KoiPilotNavigation::Builder {
 public:
-  typedef FrogPilotNavigation Builds;
+  typedef KoiPilotNavigation Builds;
 
   Builder() = delete;  // Deleted to discourage incorrect usage.
                        // You can explicitly initialize to nullptr instead.
@@ -1391,9 +1391,9 @@ private:
 };
 
 #if !CAPNP_LITE
-class FrogPilotNavigation::Pipeline {
+class KoiPilotNavigation::Pipeline {
 public:
-  typedef FrogPilotNavigation Pipelines;
+  typedef KoiPilotNavigation Pipelines;
 
   inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
   inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
@@ -1407,9 +1407,9 @@ private:
 };
 #endif  // !CAPNP_LITE
 
-class FrogPilotPlan::Reader {
+class KoiPilotPlan::Reader {
 public:
-  typedef FrogPilotPlan Reads;
+  typedef KoiPilotPlan Reads;
 
   Reader() = default;
   inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
@@ -1444,8 +1444,8 @@ public:
 
   inline float getForcingStopLength() const;
 
-  inline bool hasFrogpilotEvents() const;
-  inline  ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader getFrogpilotEvents() const;
+  inline bool hasKoipilotEvents() const;
+  inline  ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader getKoipilotEvents() const;
 
   inline float getIncreasedStoppedDistance() const;
 
@@ -1512,9 +1512,9 @@ private:
   friend class ::capnp::Orphanage;
 };
 
-class FrogPilotPlan::Builder {
+class KoiPilotPlan::Builder {
 public:
-  typedef FrogPilotPlan Builds;
+  typedef KoiPilotPlan Builds;
 
   Builder() = delete;  // Deleted to discourage incorrect usage.
                        // You can explicitly initialize to nullptr instead.
@@ -1558,12 +1558,12 @@ public:
   inline float getForcingStopLength();
   inline void setForcingStopLength(float value);
 
-  inline bool hasFrogpilotEvents();
-  inline  ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder getFrogpilotEvents();
-  inline void setFrogpilotEvents( ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader value);
-  inline  ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder initFrogpilotEvents(unsigned int size);
-  inline void adoptFrogpilotEvents(::capnp::Orphan< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>&& value);
-  inline ::capnp::Orphan< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>> disownFrogpilotEvents();
+  inline bool hasKoipilotEvents();
+  inline  ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder getKoipilotEvents();
+  inline void setKoipilotEvents( ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader value);
+  inline  ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder initKoipilotEvents(unsigned int size);
+  inline void adoptKoipilotEvents(::capnp::Orphan< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>>&& value);
+  inline ::capnp::Orphan< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>> disownKoipilotEvents();
 
   inline float getIncreasedStoppedDistance();
   inline void setIncreasedStoppedDistance(float value);
@@ -1657,9 +1657,9 @@ private:
 };
 
 #if !CAPNP_LITE
-class FrogPilotPlan::Pipeline {
+class KoiPilotPlan::Pipeline {
 public:
-  typedef FrogPilotPlan Pipelines;
+  typedef KoiPilotPlan Pipelines;
 
   inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
   inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
@@ -1673,9 +1673,9 @@ private:
 };
 #endif  // !CAPNP_LITE
 
-class FrogPilotRadarState::Reader {
+class KoiPilotRadarState::Reader {
 public:
-  typedef FrogPilotRadarState Reads;
+  typedef KoiPilotRadarState Reads;
 
   Reader() = default;
   inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
@@ -1691,10 +1691,10 @@ public:
 #endif  // !CAPNP_LITE
 
   inline bool hasLeadLeft() const;
-  inline  ::cereal::FrogPilotRadarState::LeadData::Reader getLeadLeft() const;
+  inline  ::cereal::KoiPilotRadarState::LeadData::Reader getLeadLeft() const;
 
   inline bool hasLeadRight() const;
-  inline  ::cereal::FrogPilotRadarState::LeadData::Reader getLeadRight() const;
+  inline  ::cereal::KoiPilotRadarState::LeadData::Reader getLeadRight() const;
 
 private:
   ::capnp::_::StructReader _reader;
@@ -1708,9 +1708,9 @@ private:
   friend class ::capnp::Orphanage;
 };
 
-class FrogPilotRadarState::Builder {
+class KoiPilotRadarState::Builder {
 public:
-  typedef FrogPilotRadarState Builds;
+  typedef KoiPilotRadarState Builds;
 
   Builder() = delete;  // Deleted to discourage incorrect usage.
                        // You can explicitly initialize to nullptr instead.
@@ -1725,18 +1725,18 @@ public:
 #endif  // !CAPNP_LITE
 
   inline bool hasLeadLeft();
-  inline  ::cereal::FrogPilotRadarState::LeadData::Builder getLeadLeft();
-  inline void setLeadLeft( ::cereal::FrogPilotRadarState::LeadData::Reader value);
-  inline  ::cereal::FrogPilotRadarState::LeadData::Builder initLeadLeft();
-  inline void adoptLeadLeft(::capnp::Orphan< ::cereal::FrogPilotRadarState::LeadData>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotRadarState::LeadData> disownLeadLeft();
+  inline  ::cereal::KoiPilotRadarState::LeadData::Builder getLeadLeft();
+  inline void setLeadLeft( ::cereal::KoiPilotRadarState::LeadData::Reader value);
+  inline  ::cereal::KoiPilotRadarState::LeadData::Builder initLeadLeft();
+  inline void adoptLeadLeft(::capnp::Orphan< ::cereal::KoiPilotRadarState::LeadData>&& value);
+  inline ::capnp::Orphan< ::cereal::KoiPilotRadarState::LeadData> disownLeadLeft();
 
   inline bool hasLeadRight();
-  inline  ::cereal::FrogPilotRadarState::LeadData::Builder getLeadRight();
-  inline void setLeadRight( ::cereal::FrogPilotRadarState::LeadData::Reader value);
-  inline  ::cereal::FrogPilotRadarState::LeadData::Builder initLeadRight();
-  inline void adoptLeadRight(::capnp::Orphan< ::cereal::FrogPilotRadarState::LeadData>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotRadarState::LeadData> disownLeadRight();
+  inline  ::cereal::KoiPilotRadarState::LeadData::Builder getLeadRight();
+  inline void setLeadRight( ::cereal::KoiPilotRadarState::LeadData::Reader value);
+  inline  ::cereal::KoiPilotRadarState::LeadData::Builder initLeadRight();
+  inline void adoptLeadRight(::capnp::Orphan< ::cereal::KoiPilotRadarState::LeadData>&& value);
+  inline ::capnp::Orphan< ::cereal::KoiPilotRadarState::LeadData> disownLeadRight();
 
 private:
   ::capnp::_::StructBuilder _builder;
@@ -1748,16 +1748,16 @@ private:
 };
 
 #if !CAPNP_LITE
-class FrogPilotRadarState::Pipeline {
+class KoiPilotRadarState::Pipeline {
 public:
-  typedef FrogPilotRadarState Pipelines;
+  typedef KoiPilotRadarState Pipelines;
 
   inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
   inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
       : _typeless(kj::mv(typeless)) {}
 
-  inline  ::cereal::FrogPilotRadarState::LeadData::Pipeline getLeadLeft();
-  inline  ::cereal::FrogPilotRadarState::LeadData::Pipeline getLeadRight();
+  inline  ::cereal::KoiPilotRadarState::LeadData::Pipeline getLeadLeft();
+  inline  ::cereal::KoiPilotRadarState::LeadData::Pipeline getLeadRight();
 private:
   ::capnp::AnyPointer::Pipeline _typeless;
   friend class ::capnp::PipelineHook;
@@ -1766,7 +1766,7 @@ private:
 };
 #endif  // !CAPNP_LITE
 
-class FrogPilotRadarState::LeadData::Reader {
+class KoiPilotRadarState::LeadData::Reader {
 public:
   typedef LeadData Reads;
 
@@ -1827,7 +1827,7 @@ private:
   friend class ::capnp::Orphanage;
 };
 
-class FrogPilotRadarState::LeadData::Builder {
+class KoiPilotRadarState::LeadData::Builder {
 public:
   typedef LeadData Builds;
 
@@ -1901,7 +1901,7 @@ private:
 };
 
 #if !CAPNP_LITE
-class FrogPilotRadarState::LeadData::Pipeline {
+class KoiPilotRadarState::LeadData::Pipeline {
 public:
   typedef LeadData Pipelines;
 
@@ -1919,1653 +1919,1653 @@ private:
 
 // =======================================================================================
 
-inline bool FrogPilotCarControl::Reader::hasHudControl() const {
+inline bool KoiPilotCarControl::Reader::hasHudControl() const {
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool FrogPilotCarControl::Builder::hasHudControl() {
+inline bool KoiPilotCarControl::Builder::hasHudControl() {
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::FrogPilotCarControl::HUDControl::Reader FrogPilotCarControl::Reader::getHudControl() const {
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarControl::HUDControl>::get(_reader.getPointerField(
+inline  ::cereal::KoiPilotCarControl::HUDControl::Reader KoiPilotCarControl::Reader::getHudControl() const {
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarControl::HUDControl>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::FrogPilotCarControl::HUDControl::Builder FrogPilotCarControl::Builder::getHudControl() {
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarControl::HUDControl>::get(_builder.getPointerField(
+inline  ::cereal::KoiPilotCarControl::HUDControl::Builder KoiPilotCarControl::Builder::getHudControl() {
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarControl::HUDControl>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 #if !CAPNP_LITE
-inline  ::cereal::FrogPilotCarControl::HUDControl::Pipeline FrogPilotCarControl::Pipeline::getHudControl() {
-  return  ::cereal::FrogPilotCarControl::HUDControl::Pipeline(_typeless.getPointerField(0));
+inline  ::cereal::KoiPilotCarControl::HUDControl::Pipeline KoiPilotCarControl::Pipeline::getHudControl() {
+  return  ::cereal::KoiPilotCarControl::HUDControl::Pipeline(_typeless.getPointerField(0));
 }
 #endif  // !CAPNP_LITE
-inline void FrogPilotCarControl::Builder::setHudControl( ::cereal::FrogPilotCarControl::HUDControl::Reader value) {
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarControl::HUDControl>::set(_builder.getPointerField(
+inline void KoiPilotCarControl::Builder::setHudControl( ::cereal::KoiPilotCarControl::HUDControl::Reader value) {
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarControl::HUDControl>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::FrogPilotCarControl::HUDControl::Builder FrogPilotCarControl::Builder::initHudControl() {
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarControl::HUDControl>::init(_builder.getPointerField(
+inline  ::cereal::KoiPilotCarControl::HUDControl::Builder KoiPilotCarControl::Builder::initHudControl() {
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarControl::HUDControl>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void FrogPilotCarControl::Builder::adoptHudControl(
-    ::capnp::Orphan< ::cereal::FrogPilotCarControl::HUDControl>&& value) {
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarControl::HUDControl>::adopt(_builder.getPointerField(
+inline void KoiPilotCarControl::Builder::adoptHudControl(
+    ::capnp::Orphan< ::cereal::KoiPilotCarControl::HUDControl>&& value) {
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarControl::HUDControl>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::FrogPilotCarControl::HUDControl> FrogPilotCarControl::Builder::disownHudControl() {
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarControl::HUDControl>::disown(_builder.getPointerField(
+inline ::capnp::Orphan< ::cereal::KoiPilotCarControl::HUDControl> KoiPilotCarControl::Builder::disownHudControl() {
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotCarControl::HUDControl>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline  ::cereal::FrogPilotCarControl::HUDControl::AudibleAlert FrogPilotCarControl::HUDControl::Reader::getAudibleAlert() const {
-  return _reader.getDataField< ::cereal::FrogPilotCarControl::HUDControl::AudibleAlert>(
+inline  ::cereal::KoiPilotCarControl::HUDControl::AudibleAlert KoiPilotCarControl::HUDControl::Reader::getAudibleAlert() const {
+  return _reader.getDataField< ::cereal::KoiPilotCarControl::HUDControl::AudibleAlert>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
 
-inline  ::cereal::FrogPilotCarControl::HUDControl::AudibleAlert FrogPilotCarControl::HUDControl::Builder::getAudibleAlert() {
-  return _builder.getDataField< ::cereal::FrogPilotCarControl::HUDControl::AudibleAlert>(
+inline  ::cereal::KoiPilotCarControl::HUDControl::AudibleAlert KoiPilotCarControl::HUDControl::Builder::getAudibleAlert() {
+  return _builder.getDataField< ::cereal::KoiPilotCarControl::HUDControl::AudibleAlert>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarControl::HUDControl::Builder::setAudibleAlert( ::cereal::FrogPilotCarControl::HUDControl::AudibleAlert value) {
-  _builder.setDataField< ::cereal::FrogPilotCarControl::HUDControl::AudibleAlert>(
+inline void KoiPilotCarControl::HUDControl::Builder::setAudibleAlert( ::cereal::KoiPilotCarControl::HUDControl::AudibleAlert value) {
+  _builder.setDataField< ::cereal::KoiPilotCarControl::HUDControl::AudibleAlert>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
 }
 
-inline  ::cereal::FrogPilotCarEvent::EventName FrogPilotCarEvent::Reader::getName() const {
-  return _reader.getDataField< ::cereal::FrogPilotCarEvent::EventName>(
+inline  ::cereal::KoiPilotCarEvent::EventName KoiPilotCarEvent::Reader::getName() const {
+  return _reader.getDataField< ::cereal::KoiPilotCarEvent::EventName>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
 
-inline  ::cereal::FrogPilotCarEvent::EventName FrogPilotCarEvent::Builder::getName() {
-  return _builder.getDataField< ::cereal::FrogPilotCarEvent::EventName>(
+inline  ::cereal::KoiPilotCarEvent::EventName KoiPilotCarEvent::Builder::getName() {
+  return _builder.getDataField< ::cereal::KoiPilotCarEvent::EventName>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarEvent::Builder::setName( ::cereal::FrogPilotCarEvent::EventName value) {
-  _builder.setDataField< ::cereal::FrogPilotCarEvent::EventName>(
+inline void KoiPilotCarEvent::Builder::setName( ::cereal::KoiPilotCarEvent::EventName value) {
+  _builder.setDataField< ::cereal::KoiPilotCarEvent::EventName>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarEvent::Reader::getEnable() const {
+inline bool KoiPilotCarEvent::Reader::getEnable() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<16>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarEvent::Builder::getEnable() {
+inline bool KoiPilotCarEvent::Builder::getEnable() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<16>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarEvent::Builder::setEnable(bool value) {
+inline void KoiPilotCarEvent::Builder::setEnable(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<16>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarEvent::Reader::getNoEntry() const {
+inline bool KoiPilotCarEvent::Reader::getNoEntry() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<17>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarEvent::Builder::getNoEntry() {
+inline bool KoiPilotCarEvent::Builder::getNoEntry() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<17>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarEvent::Builder::setNoEntry(bool value) {
+inline void KoiPilotCarEvent::Builder::setNoEntry(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<17>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarEvent::Reader::getWarning() const {
+inline bool KoiPilotCarEvent::Reader::getWarning() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<18>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarEvent::Builder::getWarning() {
+inline bool KoiPilotCarEvent::Builder::getWarning() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<18>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarEvent::Builder::setWarning(bool value) {
+inline void KoiPilotCarEvent::Builder::setWarning(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<18>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarEvent::Reader::getUserDisable() const {
+inline bool KoiPilotCarEvent::Reader::getUserDisable() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<19>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarEvent::Builder::getUserDisable() {
+inline bool KoiPilotCarEvent::Builder::getUserDisable() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<19>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarEvent::Builder::setUserDisable(bool value) {
+inline void KoiPilotCarEvent::Builder::setUserDisable(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<19>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarEvent::Reader::getSoftDisable() const {
+inline bool KoiPilotCarEvent::Reader::getSoftDisable() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<20>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarEvent::Builder::getSoftDisable() {
+inline bool KoiPilotCarEvent::Builder::getSoftDisable() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<20>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarEvent::Builder::setSoftDisable(bool value) {
+inline void KoiPilotCarEvent::Builder::setSoftDisable(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<20>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarEvent::Reader::getImmediateDisable() const {
+inline bool KoiPilotCarEvent::Reader::getImmediateDisable() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<21>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarEvent::Builder::getImmediateDisable() {
+inline bool KoiPilotCarEvent::Builder::getImmediateDisable() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<21>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarEvent::Builder::setImmediateDisable(bool value) {
+inline void KoiPilotCarEvent::Builder::setImmediateDisable(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<21>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarEvent::Reader::getPreEnable() const {
+inline bool KoiPilotCarEvent::Reader::getPreEnable() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<22>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarEvent::Builder::getPreEnable() {
+inline bool KoiPilotCarEvent::Builder::getPreEnable() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<22>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarEvent::Builder::setPreEnable(bool value) {
+inline void KoiPilotCarEvent::Builder::setPreEnable(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<22>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarEvent::Reader::getPermanent() const {
+inline bool KoiPilotCarEvent::Reader::getPermanent() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<23>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarEvent::Builder::getPermanent() {
+inline bool KoiPilotCarEvent::Builder::getPermanent() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<23>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarEvent::Builder::setPermanent(bool value) {
+inline void KoiPilotCarEvent::Builder::setPermanent(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<23>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarEvent::Reader::getOverrideLongitudinal() const {
+inline bool KoiPilotCarEvent::Reader::getOverrideLongitudinal() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<24>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarEvent::Builder::getOverrideLongitudinal() {
+inline bool KoiPilotCarEvent::Builder::getOverrideLongitudinal() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<24>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarEvent::Builder::setOverrideLongitudinal(bool value) {
+inline void KoiPilotCarEvent::Builder::setOverrideLongitudinal(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<24>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarEvent::Reader::getOverrideLateral() const {
+inline bool KoiPilotCarEvent::Reader::getOverrideLateral() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<25>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarEvent::Builder::getOverrideLateral() {
+inline bool KoiPilotCarEvent::Builder::getOverrideLateral() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<25>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarEvent::Builder::setOverrideLateral(bool value) {
+inline void KoiPilotCarEvent::Builder::setOverrideLateral(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<25>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarParams::Reader::getCanUsePedal() const {
+inline bool KoiPilotCarParams::Reader::getCanUsePedal() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarParams::Builder::getCanUsePedal() {
+inline bool KoiPilotCarParams::Builder::getCanUsePedal() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarParams::Builder::setCanUsePedal(bool value) {
+inline void KoiPilotCarParams::Builder::setCanUsePedal(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarParams::Reader::getCanUseSDSU() const {
+inline bool KoiPilotCarParams::Reader::getCanUseSDSU() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarParams::Builder::getCanUseSDSU() {
+inline bool KoiPilotCarParams::Builder::getCanUseSDSU() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarParams::Builder::setCanUseSDSU(bool value) {
+inline void KoiPilotCarParams::Builder::setCanUseSDSU(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
 }
 
-inline  ::uint32_t FrogPilotCarParams::Reader::getFpFlags() const {
+inline  ::uint32_t KoiPilotCarParams::Reader::getFpFlags() const {
   return _reader.getDataField< ::uint32_t>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
 
-inline  ::uint32_t FrogPilotCarParams::Builder::getFpFlags() {
+inline  ::uint32_t KoiPilotCarParams::Builder::getFpFlags() {
   return _builder.getDataField< ::uint32_t>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarParams::Builder::setFpFlags( ::uint32_t value) {
+inline void KoiPilotCarParams::Builder::setFpFlags( ::uint32_t value) {
   _builder.setDataField< ::uint32_t>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarParams::Reader::getIsHDA2() const {
+inline bool KoiPilotCarParams::Reader::getIsHDA2() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<2>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarParams::Builder::getIsHDA2() {
+inline bool KoiPilotCarParams::Builder::getIsHDA2() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<2>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarParams::Builder::setIsHDA2(bool value) {
+inline void KoiPilotCarParams::Builder::setIsHDA2(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<2>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarParams::Reader::getOpenpilotLongitudinalControlDisabled() const {
+inline bool KoiPilotCarParams::Reader::getOpenpilotLongitudinalControlDisabled() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<3>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarParams::Builder::getOpenpilotLongitudinalControlDisabled() {
+inline bool KoiPilotCarParams::Builder::getOpenpilotLongitudinalControlDisabled() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<3>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarParams::Builder::setOpenpilotLongitudinalControlDisabled(bool value) {
+inline void KoiPilotCarParams::Builder::setOpenpilotLongitudinalControlDisabled(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<3>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarParams::Reader::hasSafetyConfigs() const {
+inline bool KoiPilotCarParams::Reader::hasSafetyConfigs() const {
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool FrogPilotCarParams::Builder::hasSafetyConfigs() {
+inline bool KoiPilotCarParams::Builder::hasSafetyConfigs() {
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::capnp::List< ::cereal::FrogPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>::Reader FrogPilotCarParams::Reader::getSafetyConfigs() const {
-  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>>::get(_reader.getPointerField(
+inline  ::capnp::List< ::cereal::KoiPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>::Reader KoiPilotCarParams::Reader::getSafetyConfigs() const {
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::KoiPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::capnp::List< ::cereal::FrogPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>::Builder FrogPilotCarParams::Builder::getSafetyConfigs() {
-  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>>::get(_builder.getPointerField(
+inline  ::capnp::List< ::cereal::KoiPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>::Builder KoiPilotCarParams::Builder::getSafetyConfigs() {
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::KoiPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void FrogPilotCarParams::Builder::setSafetyConfigs( ::capnp::List< ::cereal::FrogPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>::Reader value) {
-  ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>>::set(_builder.getPointerField(
+inline void KoiPilotCarParams::Builder::setSafetyConfigs( ::capnp::List< ::cereal::KoiPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>::Reader value) {
+  ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::KoiPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::capnp::List< ::cereal::FrogPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>::Builder FrogPilotCarParams::Builder::initSafetyConfigs(unsigned int size) {
-  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>>::init(_builder.getPointerField(
+inline  ::capnp::List< ::cereal::KoiPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>::Builder KoiPilotCarParams::Builder::initSafetyConfigs(unsigned int size) {
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::KoiPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), size);
 }
-inline void FrogPilotCarParams::Builder::adoptSafetyConfigs(
-    ::capnp::Orphan< ::capnp::List< ::cereal::FrogPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>>&& value) {
-  ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>>::adopt(_builder.getPointerField(
+inline void KoiPilotCarParams::Builder::adoptSafetyConfigs(
+    ::capnp::Orphan< ::capnp::List< ::cereal::KoiPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>>&& value) {
+  ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::KoiPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::capnp::List< ::cereal::FrogPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>> FrogPilotCarParams::Builder::disownSafetyConfigs() {
-  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>>::disown(_builder.getPointerField(
+inline ::capnp::Orphan< ::capnp::List< ::cereal::KoiPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>> KoiPilotCarParams::Builder::disownSafetyConfigs() {
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::KoiPilotCarParams::SafetyConfig,  ::capnp::Kind::STRUCT>>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline  ::uint16_t FrogPilotCarParams::SafetyConfig::Reader::getSafetyParam() const {
+inline  ::uint16_t KoiPilotCarParams::SafetyConfig::Reader::getSafetyParam() const {
   return _reader.getDataField< ::uint16_t>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
 
-inline  ::uint16_t FrogPilotCarParams::SafetyConfig::Builder::getSafetyParam() {
+inline  ::uint16_t KoiPilotCarParams::SafetyConfig::Builder::getSafetyParam() {
   return _builder.getDataField< ::uint16_t>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarParams::SafetyConfig::Builder::setSafetyParam( ::uint16_t value) {
+inline void KoiPilotCarParams::SafetyConfig::Builder::setSafetyParam( ::uint16_t value) {
   _builder.setDataField< ::uint16_t>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarState::Reader::getAccelPressed() const {
+inline bool KoiPilotCarState::Reader::getAccelPressed() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarState::Builder::getAccelPressed() {
+inline bool KoiPilotCarState::Builder::getAccelPressed() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarState::Builder::setAccelPressed(bool value) {
+inline void KoiPilotCarState::Builder::setAccelPressed(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarState::Reader::getAlwaysOnLateralAllowed() const {
+inline bool KoiPilotCarState::Reader::getAlwaysOnLateralAllowed() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarState::Builder::getAlwaysOnLateralAllowed() {
+inline bool KoiPilotCarState::Builder::getAlwaysOnLateralAllowed() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarState::Builder::setAlwaysOnLateralAllowed(bool value) {
+inline void KoiPilotCarState::Builder::setAlwaysOnLateralAllowed(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarState::Reader::getAlwaysOnLateralEnabled() const {
+inline bool KoiPilotCarState::Reader::getAlwaysOnLateralEnabled() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<2>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarState::Builder::getAlwaysOnLateralEnabled() {
+inline bool KoiPilotCarState::Builder::getAlwaysOnLateralEnabled() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<2>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarState::Builder::setAlwaysOnLateralEnabled(bool value) {
+inline void KoiPilotCarState::Builder::setAlwaysOnLateralEnabled(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<2>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarState::Reader::getBrakeLights() const {
+inline bool KoiPilotCarState::Reader::getBrakeLights() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<3>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarState::Builder::getBrakeLights() {
+inline bool KoiPilotCarState::Builder::getBrakeLights() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<3>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarState::Builder::setBrakeLights(bool value) {
+inline void KoiPilotCarState::Builder::setBrakeLights(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<3>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotCarState::Reader::getDashboardSpeedLimit() const {
+inline float KoiPilotCarState::Reader::getDashboardSpeedLimit() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotCarState::Builder::getDashboardSpeedLimit() {
+inline float KoiPilotCarState::Builder::getDashboardSpeedLimit() {
   return _builder.getDataField<float>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarState::Builder::setDashboardSpeedLimit(float value) {
+inline void KoiPilotCarState::Builder::setDashboardSpeedLimit(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarState::Reader::getDecelPressed() const {
+inline bool KoiPilotCarState::Reader::getDecelPressed() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<4>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarState::Builder::getDecelPressed() {
+inline bool KoiPilotCarState::Builder::getDecelPressed() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<4>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarState::Builder::setDecelPressed(bool value) {
+inline void KoiPilotCarState::Builder::setDecelPressed(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<4>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarState::Reader::getDistancePressed() const {
+inline bool KoiPilotCarState::Reader::getDistancePressed() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<5>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarState::Builder::getDistancePressed() {
+inline bool KoiPilotCarState::Builder::getDistancePressed() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<5>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarState::Builder::setDistancePressed(bool value) {
+inline void KoiPilotCarState::Builder::setDistancePressed(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<5>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarState::Reader::getDistanceLongPressed() const {
+inline bool KoiPilotCarState::Reader::getDistanceLongPressed() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<6>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarState::Builder::getDistanceLongPressed() {
+inline bool KoiPilotCarState::Builder::getDistanceLongPressed() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<6>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarState::Builder::setDistanceLongPressed(bool value) {
+inline void KoiPilotCarState::Builder::setDistanceLongPressed(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<6>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarState::Reader::getDistanceVeryLongPressed() const {
+inline bool KoiPilotCarState::Reader::getDistanceVeryLongPressed() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<7>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarState::Builder::getDistanceVeryLongPressed() {
+inline bool KoiPilotCarState::Builder::getDistanceVeryLongPressed() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<7>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarState::Builder::setDistanceVeryLongPressed(bool value) {
+inline void KoiPilotCarState::Builder::setDistanceVeryLongPressed(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<7>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarState::Reader::getEcoGear() const {
+inline bool KoiPilotCarState::Reader::getEcoGear() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<8>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarState::Builder::getEcoGear() {
+inline bool KoiPilotCarState::Builder::getEcoGear() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<8>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarState::Builder::setEcoGear(bool value) {
+inline void KoiPilotCarState::Builder::setEcoGear(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<8>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarState::Reader::getForceCoast() const {
+inline bool KoiPilotCarState::Reader::getForceCoast() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<9>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarState::Builder::getForceCoast() {
+inline bool KoiPilotCarState::Builder::getForceCoast() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<9>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarState::Builder::setForceCoast(bool value) {
+inline void KoiPilotCarState::Builder::setForceCoast(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<9>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarState::Reader::getIsParked() const {
+inline bool KoiPilotCarState::Reader::getIsParked() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<10>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarState::Builder::getIsParked() {
+inline bool KoiPilotCarState::Builder::getIsParked() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<10>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarState::Builder::setIsParked(bool value) {
+inline void KoiPilotCarState::Builder::setIsParked(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<10>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarState::Reader::getPauseLateral() const {
+inline bool KoiPilotCarState::Reader::getPauseLateral() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<11>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarState::Builder::getPauseLateral() {
+inline bool KoiPilotCarState::Builder::getPauseLateral() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<11>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarState::Builder::setPauseLateral(bool value) {
+inline void KoiPilotCarState::Builder::setPauseLateral(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<11>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarState::Reader::getPauseLongitudinal() const {
+inline bool KoiPilotCarState::Reader::getPauseLongitudinal() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<12>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarState::Builder::getPauseLongitudinal() {
+inline bool KoiPilotCarState::Builder::getPauseLongitudinal() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<12>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarState::Builder::setPauseLongitudinal(bool value) {
+inline void KoiPilotCarState::Builder::setPauseLongitudinal(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<12>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarState::Reader::getSportGear() const {
+inline bool KoiPilotCarState::Reader::getSportGear() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<13>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarState::Builder::getSportGear() {
+inline bool KoiPilotCarState::Builder::getSportGear() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<13>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarState::Builder::setSportGear(bool value) {
+inline void KoiPilotCarState::Builder::setSportGear(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<13>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotCarState::Reader::getTrafficModeEnabled() const {
+inline bool KoiPilotCarState::Reader::getTrafficModeEnabled() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<14>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotCarState::Builder::getTrafficModeEnabled() {
+inline bool KoiPilotCarState::Builder::getTrafficModeEnabled() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<14>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotCarState::Builder::setTrafficModeEnabled(bool value) {
+inline void KoiPilotCarState::Builder::setTrafficModeEnabled(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<14>() * ::capnp::ELEMENTS, value);
 }
 
-inline  ::cereal::FrogPilotControlsState::AlertStatus FrogPilotControlsState::Reader::getAlertStatus() const {
-  return _reader.getDataField< ::cereal::FrogPilotControlsState::AlertStatus>(
+inline  ::cereal::KoiPilotControlsState::AlertStatus KoiPilotControlsState::Reader::getAlertStatus() const {
+  return _reader.getDataField< ::cereal::KoiPilotControlsState::AlertStatus>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
 
-inline  ::cereal::FrogPilotControlsState::AlertStatus FrogPilotControlsState::Builder::getAlertStatus() {
-  return _builder.getDataField< ::cereal::FrogPilotControlsState::AlertStatus>(
+inline  ::cereal::KoiPilotControlsState::AlertStatus KoiPilotControlsState::Builder::getAlertStatus() {
+  return _builder.getDataField< ::cereal::KoiPilotControlsState::AlertStatus>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotControlsState::Builder::setAlertStatus( ::cereal::FrogPilotControlsState::AlertStatus value) {
-  _builder.setDataField< ::cereal::FrogPilotControlsState::AlertStatus>(
+inline void KoiPilotControlsState::Builder::setAlertStatus( ::cereal::KoiPilotControlsState::AlertStatus value) {
+  _builder.setDataField< ::cereal::KoiPilotControlsState::AlertStatus>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotControlsState::Reader::hasAlertText1() const {
+inline bool KoiPilotControlsState::Reader::hasAlertText1() const {
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool FrogPilotControlsState::Builder::hasAlertText1() {
+inline bool KoiPilotControlsState::Builder::hasAlertText1() {
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::capnp::Text::Reader FrogPilotControlsState::Reader::getAlertText1() const {
+inline  ::capnp::Text::Reader KoiPilotControlsState::Reader::getAlertText1() const {
   return ::capnp::_::PointerHelpers< ::capnp::Text>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::capnp::Text::Builder FrogPilotControlsState::Builder::getAlertText1() {
+inline  ::capnp::Text::Builder KoiPilotControlsState::Builder::getAlertText1() {
   return ::capnp::_::PointerHelpers< ::capnp::Text>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void FrogPilotControlsState::Builder::setAlertText1( ::capnp::Text::Reader value) {
+inline void KoiPilotControlsState::Builder::setAlertText1( ::capnp::Text::Reader value) {
   ::capnp::_::PointerHelpers< ::capnp::Text>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::capnp::Text::Builder FrogPilotControlsState::Builder::initAlertText1(unsigned int size) {
+inline  ::capnp::Text::Builder KoiPilotControlsState::Builder::initAlertText1(unsigned int size) {
   return ::capnp::_::PointerHelpers< ::capnp::Text>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), size);
 }
-inline void FrogPilotControlsState::Builder::adoptAlertText1(
+inline void KoiPilotControlsState::Builder::adoptAlertText1(
     ::capnp::Orphan< ::capnp::Text>&& value) {
   ::capnp::_::PointerHelpers< ::capnp::Text>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::capnp::Text> FrogPilotControlsState::Builder::disownAlertText1() {
+inline ::capnp::Orphan< ::capnp::Text> KoiPilotControlsState::Builder::disownAlertText1() {
   return ::capnp::_::PointerHelpers< ::capnp::Text>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool FrogPilotControlsState::Reader::hasAlertText2() const {
+inline bool KoiPilotControlsState::Reader::hasAlertText2() const {
   return !_reader.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS).isNull();
 }
-inline bool FrogPilotControlsState::Builder::hasAlertText2() {
+inline bool KoiPilotControlsState::Builder::hasAlertText2() {
   return !_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS).isNull();
 }
-inline  ::capnp::Text::Reader FrogPilotControlsState::Reader::getAlertText2() const {
+inline  ::capnp::Text::Reader KoiPilotControlsState::Reader::getAlertText2() const {
   return ::capnp::_::PointerHelpers< ::capnp::Text>::get(_reader.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS));
 }
-inline  ::capnp::Text::Builder FrogPilotControlsState::Builder::getAlertText2() {
+inline  ::capnp::Text::Builder KoiPilotControlsState::Builder::getAlertText2() {
   return ::capnp::_::PointerHelpers< ::capnp::Text>::get(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS));
 }
-inline void FrogPilotControlsState::Builder::setAlertText2( ::capnp::Text::Reader value) {
+inline void KoiPilotControlsState::Builder::setAlertText2( ::capnp::Text::Reader value) {
   ::capnp::_::PointerHelpers< ::capnp::Text>::set(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS), value);
 }
-inline  ::capnp::Text::Builder FrogPilotControlsState::Builder::initAlertText2(unsigned int size) {
+inline  ::capnp::Text::Builder KoiPilotControlsState::Builder::initAlertText2(unsigned int size) {
   return ::capnp::_::PointerHelpers< ::capnp::Text>::init(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS), size);
 }
-inline void FrogPilotControlsState::Builder::adoptAlertText2(
+inline void KoiPilotControlsState::Builder::adoptAlertText2(
     ::capnp::Orphan< ::capnp::Text>&& value) {
   ::capnp::_::PointerHelpers< ::capnp::Text>::adopt(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::capnp::Text> FrogPilotControlsState::Builder::disownAlertText2() {
+inline ::capnp::Orphan< ::capnp::Text> KoiPilotControlsState::Builder::disownAlertText2() {
   return ::capnp::_::PointerHelpers< ::capnp::Text>::disown(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS));
 }
 
-inline  ::cereal::FrogPilotControlsState::AlertSize FrogPilotControlsState::Reader::getAlertSize() const {
-  return _reader.getDataField< ::cereal::FrogPilotControlsState::AlertSize>(
+inline  ::cereal::KoiPilotControlsState::AlertSize KoiPilotControlsState::Reader::getAlertSize() const {
+  return _reader.getDataField< ::cereal::KoiPilotControlsState::AlertSize>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
 
-inline  ::cereal::FrogPilotControlsState::AlertSize FrogPilotControlsState::Builder::getAlertSize() {
-  return _builder.getDataField< ::cereal::FrogPilotControlsState::AlertSize>(
+inline  ::cereal::KoiPilotControlsState::AlertSize KoiPilotControlsState::Builder::getAlertSize() {
+  return _builder.getDataField< ::cereal::KoiPilotControlsState::AlertSize>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotControlsState::Builder::setAlertSize( ::cereal::FrogPilotControlsState::AlertSize value) {
-  _builder.setDataField< ::cereal::FrogPilotControlsState::AlertSize>(
+inline void KoiPilotControlsState::Builder::setAlertSize( ::cereal::KoiPilotControlsState::AlertSize value) {
+  _builder.setDataField< ::cereal::KoiPilotControlsState::AlertSize>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotControlsState::Reader::getAlertBlinkingRate() const {
+inline float KoiPilotControlsState::Reader::getAlertBlinkingRate() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotControlsState::Builder::getAlertBlinkingRate() {
+inline float KoiPilotControlsState::Builder::getAlertBlinkingRate() {
   return _builder.getDataField<float>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotControlsState::Builder::setAlertBlinkingRate(float value) {
+inline void KoiPilotControlsState::Builder::setAlertBlinkingRate(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotControlsState::Reader::hasAlertType() const {
+inline bool KoiPilotControlsState::Reader::hasAlertType() const {
   return !_reader.getPointerField(
       ::capnp::bounded<2>() * ::capnp::POINTERS).isNull();
 }
-inline bool FrogPilotControlsState::Builder::hasAlertType() {
+inline bool KoiPilotControlsState::Builder::hasAlertType() {
   return !_builder.getPointerField(
       ::capnp::bounded<2>() * ::capnp::POINTERS).isNull();
 }
-inline  ::capnp::Text::Reader FrogPilotControlsState::Reader::getAlertType() const {
+inline  ::capnp::Text::Reader KoiPilotControlsState::Reader::getAlertType() const {
   return ::capnp::_::PointerHelpers< ::capnp::Text>::get(_reader.getPointerField(
       ::capnp::bounded<2>() * ::capnp::POINTERS));
 }
-inline  ::capnp::Text::Builder FrogPilotControlsState::Builder::getAlertType() {
+inline  ::capnp::Text::Builder KoiPilotControlsState::Builder::getAlertType() {
   return ::capnp::_::PointerHelpers< ::capnp::Text>::get(_builder.getPointerField(
       ::capnp::bounded<2>() * ::capnp::POINTERS));
 }
-inline void FrogPilotControlsState::Builder::setAlertType( ::capnp::Text::Reader value) {
+inline void KoiPilotControlsState::Builder::setAlertType( ::capnp::Text::Reader value) {
   ::capnp::_::PointerHelpers< ::capnp::Text>::set(_builder.getPointerField(
       ::capnp::bounded<2>() * ::capnp::POINTERS), value);
 }
-inline  ::capnp::Text::Builder FrogPilotControlsState::Builder::initAlertType(unsigned int size) {
+inline  ::capnp::Text::Builder KoiPilotControlsState::Builder::initAlertType(unsigned int size) {
   return ::capnp::_::PointerHelpers< ::capnp::Text>::init(_builder.getPointerField(
       ::capnp::bounded<2>() * ::capnp::POINTERS), size);
 }
-inline void FrogPilotControlsState::Builder::adoptAlertType(
+inline void KoiPilotControlsState::Builder::adoptAlertType(
     ::capnp::Orphan< ::capnp::Text>&& value) {
   ::capnp::_::PointerHelpers< ::capnp::Text>::adopt(_builder.getPointerField(
       ::capnp::bounded<2>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::capnp::Text> FrogPilotControlsState::Builder::disownAlertType() {
+inline ::capnp::Orphan< ::capnp::Text> KoiPilotControlsState::Builder::disownAlertType() {
   return ::capnp::_::PointerHelpers< ::capnp::Text>::disown(_builder.getPointerField(
       ::capnp::bounded<2>() * ::capnp::POINTERS));
 }
 
-inline  ::cereal::CarControl::HUDControl::AudibleAlert FrogPilotControlsState::Reader::getAlertSound() const {
+inline  ::cereal::CarControl::HUDControl::AudibleAlert KoiPilotControlsState::Reader::getAlertSound() const {
   return _reader.getDataField< ::cereal::CarControl::HUDControl::AudibleAlert>(
       ::capnp::bounded<4>() * ::capnp::ELEMENTS);
 }
 
-inline  ::cereal::CarControl::HUDControl::AudibleAlert FrogPilotControlsState::Builder::getAlertSound() {
+inline  ::cereal::CarControl::HUDControl::AudibleAlert KoiPilotControlsState::Builder::getAlertSound() {
   return _builder.getDataField< ::cereal::CarControl::HUDControl::AudibleAlert>(
       ::capnp::bounded<4>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotControlsState::Builder::setAlertSound( ::cereal::CarControl::HUDControl::AudibleAlert value) {
+inline void KoiPilotControlsState::Builder::setAlertSound( ::cereal::CarControl::HUDControl::AudibleAlert value) {
   _builder.setDataField< ::cereal::CarControl::HUDControl::AudibleAlert>(
       ::capnp::bounded<4>() * ::capnp::ELEMENTS, value);
 }
 
-inline  ::int16_t FrogPilotDeviceState::Reader::getFreeSpace() const {
+inline  ::int16_t KoiPilotDeviceState::Reader::getFreeSpace() const {
   return _reader.getDataField< ::int16_t>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
 
-inline  ::int16_t FrogPilotDeviceState::Builder::getFreeSpace() {
+inline  ::int16_t KoiPilotDeviceState::Builder::getFreeSpace() {
   return _builder.getDataField< ::int16_t>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotDeviceState::Builder::setFreeSpace( ::int16_t value) {
+inline void KoiPilotDeviceState::Builder::setFreeSpace( ::int16_t value) {
   _builder.setDataField< ::int16_t>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
 }
 
-inline  ::int16_t FrogPilotDeviceState::Reader::getUsedSpace() const {
+inline  ::int16_t KoiPilotDeviceState::Reader::getUsedSpace() const {
   return _reader.getDataField< ::int16_t>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
 
-inline  ::int16_t FrogPilotDeviceState::Builder::getUsedSpace() {
+inline  ::int16_t KoiPilotDeviceState::Builder::getUsedSpace() {
   return _builder.getDataField< ::int16_t>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotDeviceState::Builder::setUsedSpace( ::int16_t value) {
+inline void KoiPilotDeviceState::Builder::setUsedSpace( ::int16_t value) {
   _builder.setDataField< ::int16_t>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
 }
 
-inline  ::cereal::FrogPilotModelDataV2::TurnDirection FrogPilotModelDataV2::Reader::getTurnDirection() const {
-  return _reader.getDataField< ::cereal::FrogPilotModelDataV2::TurnDirection>(
+inline  ::cereal::KoiPilotModelDataV2::TurnDirection KoiPilotModelDataV2::Reader::getTurnDirection() const {
+  return _reader.getDataField< ::cereal::KoiPilotModelDataV2::TurnDirection>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
 
-inline  ::cereal::FrogPilotModelDataV2::TurnDirection FrogPilotModelDataV2::Builder::getTurnDirection() {
-  return _builder.getDataField< ::cereal::FrogPilotModelDataV2::TurnDirection>(
+inline  ::cereal::KoiPilotModelDataV2::TurnDirection KoiPilotModelDataV2::Builder::getTurnDirection() {
+  return _builder.getDataField< ::cereal::KoiPilotModelDataV2::TurnDirection>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotModelDataV2::Builder::setTurnDirection( ::cereal::FrogPilotModelDataV2::TurnDirection value) {
-  _builder.setDataField< ::cereal::FrogPilotModelDataV2::TurnDirection>(
+inline void KoiPilotModelDataV2::Builder::setTurnDirection( ::cereal::KoiPilotModelDataV2::TurnDirection value) {
+  _builder.setDataField< ::cereal::KoiPilotModelDataV2::TurnDirection>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotNavigation::Reader::getApproachingIntersection() const {
+inline bool KoiPilotNavigation::Reader::getApproachingIntersection() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotNavigation::Builder::getApproachingIntersection() {
+inline bool KoiPilotNavigation::Builder::getApproachingIntersection() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotNavigation::Builder::setApproachingIntersection(bool value) {
+inline void KoiPilotNavigation::Builder::setApproachingIntersection(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotNavigation::Reader::getApproachingTurn() const {
+inline bool KoiPilotNavigation::Reader::getApproachingTurn() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotNavigation::Builder::getApproachingTurn() {
+inline bool KoiPilotNavigation::Builder::getApproachingTurn() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotNavigation::Builder::setApproachingTurn(bool value) {
+inline void KoiPilotNavigation::Builder::setApproachingTurn(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotNavigation::Reader::getNavigationSpeedLimit() const {
+inline float KoiPilotNavigation::Reader::getNavigationSpeedLimit() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotNavigation::Builder::getNavigationSpeedLimit() {
+inline float KoiPilotNavigation::Builder::getNavigationSpeedLimit() {
   return _builder.getDataField<float>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotNavigation::Builder::setNavigationSpeedLimit(float value) {
+inline void KoiPilotNavigation::Builder::setNavigationSpeedLimit(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getAccelerationJerk() const {
+inline float KoiPilotPlan::Reader::getAccelerationJerk() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getAccelerationJerk() {
+inline float KoiPilotPlan::Builder::getAccelerationJerk() {
   return _builder.getDataField<float>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setAccelerationJerk(float value) {
+inline void KoiPilotPlan::Builder::setAccelerationJerk(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getAccelerationJerkStock() const {
+inline float KoiPilotPlan::Reader::getAccelerationJerkStock() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getAccelerationJerkStock() {
+inline float KoiPilotPlan::Builder::getAccelerationJerkStock() {
   return _builder.getDataField<float>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setAccelerationJerkStock(float value) {
+inline void KoiPilotPlan::Builder::setAccelerationJerkStock(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotPlan::Reader::getCscControllingSpeed() const {
+inline bool KoiPilotPlan::Reader::getCscControllingSpeed() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<64>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotPlan::Builder::getCscControllingSpeed() {
+inline bool KoiPilotPlan::Builder::getCscControllingSpeed() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<64>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setCscControllingSpeed(bool value) {
+inline void KoiPilotPlan::Builder::setCscControllingSpeed(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<64>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getCscSpeed() const {
+inline float KoiPilotPlan::Reader::getCscSpeed() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<3>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getCscSpeed() {
+inline float KoiPilotPlan::Builder::getCscSpeed() {
   return _builder.getDataField<float>(
       ::capnp::bounded<3>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setCscSpeed(float value) {
+inline void KoiPilotPlan::Builder::setCscSpeed(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<3>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotPlan::Reader::getCscTraining() const {
+inline bool KoiPilotPlan::Reader::getCscTraining() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<65>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotPlan::Builder::getCscTraining() {
+inline bool KoiPilotPlan::Builder::getCscTraining() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<65>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setCscTraining(bool value) {
+inline void KoiPilotPlan::Builder::setCscTraining(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<65>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getDangerJerk() const {
+inline float KoiPilotPlan::Reader::getDangerJerk() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<4>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getDangerJerk() {
+inline float KoiPilotPlan::Builder::getDangerJerk() {
   return _builder.getDataField<float>(
       ::capnp::bounded<4>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setDangerJerk(float value) {
+inline void KoiPilotPlan::Builder::setDangerJerk(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<4>() * ::capnp::ELEMENTS, value);
 }
 
-inline  ::int64_t FrogPilotPlan::Reader::getDesiredFollowDistance() const {
+inline  ::int64_t KoiPilotPlan::Reader::getDesiredFollowDistance() const {
   return _reader.getDataField< ::int64_t>(
       ::capnp::bounded<3>() * ::capnp::ELEMENTS);
 }
 
-inline  ::int64_t FrogPilotPlan::Builder::getDesiredFollowDistance() {
+inline  ::int64_t KoiPilotPlan::Builder::getDesiredFollowDistance() {
   return _builder.getDataField< ::int64_t>(
       ::capnp::bounded<3>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setDesiredFollowDistance( ::int64_t value) {
+inline void KoiPilotPlan::Builder::setDesiredFollowDistance( ::int64_t value) {
   _builder.setDataField< ::int64_t>(
       ::capnp::bounded<3>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotPlan::Reader::getExperimentalMode() const {
+inline bool KoiPilotPlan::Reader::getExperimentalMode() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<66>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotPlan::Builder::getExperimentalMode() {
+inline bool KoiPilotPlan::Builder::getExperimentalMode() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<66>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setExperimentalMode(bool value) {
+inline void KoiPilotPlan::Builder::setExperimentalMode(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<66>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotPlan::Reader::getForcingStop() const {
+inline bool KoiPilotPlan::Reader::getForcingStop() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<67>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotPlan::Builder::getForcingStop() {
+inline bool KoiPilotPlan::Builder::getForcingStop() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<67>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setForcingStop(bool value) {
+inline void KoiPilotPlan::Builder::setForcingStop(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<67>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getForcingStopLength() const {
+inline float KoiPilotPlan::Reader::getForcingStopLength() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<5>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getForcingStopLength() {
+inline float KoiPilotPlan::Builder::getForcingStopLength() {
   return _builder.getDataField<float>(
       ::capnp::bounded<5>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setForcingStopLength(float value) {
+inline void KoiPilotPlan::Builder::setForcingStopLength(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<5>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotPlan::Reader::hasFrogpilotEvents() const {
+inline bool KoiPilotPlan::Reader::hasKoipilotEvents() const {
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool FrogPilotPlan::Builder::hasFrogpilotEvents() {
+inline bool KoiPilotPlan::Builder::hasKoipilotEvents() {
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader FrogPilotPlan::Reader::getFrogpilotEvents() const {
-  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>::get(_reader.getPointerField(
+inline  ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader KoiPilotPlan::Reader::getKoipilotEvents() const {
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder FrogPilotPlan::Builder::getFrogpilotEvents() {
-  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>::get(_builder.getPointerField(
+inline  ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder KoiPilotPlan::Builder::getKoipilotEvents() {
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void FrogPilotPlan::Builder::setFrogpilotEvents( ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader value) {
-  ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>::set(_builder.getPointerField(
+inline void KoiPilotPlan::Builder::setKoipilotEvents( ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader value) {
+  ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder FrogPilotPlan::Builder::initFrogpilotEvents(unsigned int size) {
-  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>::init(_builder.getPointerField(
+inline  ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder KoiPilotPlan::Builder::initKoipilotEvents(unsigned int size) {
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), size);
 }
-inline void FrogPilotPlan::Builder::adoptFrogpilotEvents(
-    ::capnp::Orphan< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>&& value) {
-  ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>::adopt(_builder.getPointerField(
+inline void KoiPilotPlan::Builder::adoptKoipilotEvents(
+    ::capnp::Orphan< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>>&& value) {
+  ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>> FrogPilotPlan::Builder::disownFrogpilotEvents() {
-  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>::disown(_builder.getPointerField(
+inline ::capnp::Orphan< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>> KoiPilotPlan::Builder::disownKoipilotEvents() {
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::KoiPilotCarEvent,  ::capnp::Kind::STRUCT>>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline float FrogPilotPlan::Reader::getIncreasedStoppedDistance() const {
+inline float KoiPilotPlan::Reader::getIncreasedStoppedDistance() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<8>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getIncreasedStoppedDistance() {
+inline float KoiPilotPlan::Builder::getIncreasedStoppedDistance() {
   return _builder.getDataField<float>(
       ::capnp::bounded<8>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setIncreasedStoppedDistance(float value) {
+inline void KoiPilotPlan::Builder::setIncreasedStoppedDistance(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<8>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotPlan::Reader::getLateralCheck() const {
+inline bool KoiPilotPlan::Reader::getLateralCheck() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<68>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotPlan::Builder::getLateralCheck() {
+inline bool KoiPilotPlan::Builder::getLateralCheck() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<68>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setLateralCheck(bool value) {
+inline void KoiPilotPlan::Builder::setLateralCheck(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<68>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getLaneWidthLeft() const {
+inline float KoiPilotPlan::Reader::getLaneWidthLeft() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<9>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getLaneWidthLeft() {
+inline float KoiPilotPlan::Builder::getLaneWidthLeft() {
   return _builder.getDataField<float>(
       ::capnp::bounded<9>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setLaneWidthLeft(float value) {
+inline void KoiPilotPlan::Builder::setLaneWidthLeft(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<9>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getLaneWidthRight() const {
+inline float KoiPilotPlan::Reader::getLaneWidthRight() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<10>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getLaneWidthRight() {
+inline float KoiPilotPlan::Builder::getLaneWidthRight() {
   return _builder.getDataField<float>(
       ::capnp::bounded<10>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setLaneWidthRight(float value) {
+inline void KoiPilotPlan::Builder::setLaneWidthRight(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<10>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getMaxAcceleration() const {
+inline float KoiPilotPlan::Reader::getMaxAcceleration() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<11>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getMaxAcceleration() {
+inline float KoiPilotPlan::Builder::getMaxAcceleration() {
   return _builder.getDataField<float>(
       ::capnp::bounded<11>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setMaxAcceleration(float value) {
+inline void KoiPilotPlan::Builder::setMaxAcceleration(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<11>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getMinAcceleration() const {
+inline float KoiPilotPlan::Reader::getMinAcceleration() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<12>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getMinAcceleration() {
+inline float KoiPilotPlan::Builder::getMinAcceleration() {
   return _builder.getDataField<float>(
       ::capnp::bounded<12>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setMinAcceleration(float value) {
+inline void KoiPilotPlan::Builder::setMinAcceleration(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<12>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotPlan::Reader::getRedLight() const {
+inline bool KoiPilotPlan::Reader::getRedLight() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<69>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotPlan::Builder::getRedLight() {
+inline bool KoiPilotPlan::Builder::getRedLight() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<69>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setRedLight(bool value) {
+inline void KoiPilotPlan::Builder::setRedLight(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<69>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getRoadCurvature() const {
+inline float KoiPilotPlan::Reader::getRoadCurvature() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<13>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getRoadCurvature() {
+inline float KoiPilotPlan::Builder::getRoadCurvature() {
   return _builder.getDataField<float>(
       ::capnp::bounded<13>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setRoadCurvature(float value) {
+inline void KoiPilotPlan::Builder::setRoadCurvature(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<13>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getSlcMapSpeedLimit() const {
+inline float KoiPilotPlan::Reader::getSlcMapSpeedLimit() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<14>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getSlcMapSpeedLimit() {
+inline float KoiPilotPlan::Builder::getSlcMapSpeedLimit() {
   return _builder.getDataField<float>(
       ::capnp::bounded<14>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setSlcMapSpeedLimit(float value) {
+inline void KoiPilotPlan::Builder::setSlcMapSpeedLimit(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<14>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getSlcMapboxSpeedLimit() const {
+inline float KoiPilotPlan::Reader::getSlcMapboxSpeedLimit() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<15>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getSlcMapboxSpeedLimit() {
+inline float KoiPilotPlan::Builder::getSlcMapboxSpeedLimit() {
   return _builder.getDataField<float>(
       ::capnp::bounded<15>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setSlcMapboxSpeedLimit(float value) {
+inline void KoiPilotPlan::Builder::setSlcMapboxSpeedLimit(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<15>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getSlcNextSpeedLimit() const {
+inline float KoiPilotPlan::Reader::getSlcNextSpeedLimit() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<16>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getSlcNextSpeedLimit() {
+inline float KoiPilotPlan::Builder::getSlcNextSpeedLimit() {
   return _builder.getDataField<float>(
       ::capnp::bounded<16>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setSlcNextSpeedLimit(float value) {
+inline void KoiPilotPlan::Builder::setSlcNextSpeedLimit(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<16>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getSlcOverriddenSpeed() const {
+inline float KoiPilotPlan::Reader::getSlcOverriddenSpeed() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<17>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getSlcOverriddenSpeed() {
+inline float KoiPilotPlan::Builder::getSlcOverriddenSpeed() {
   return _builder.getDataField<float>(
       ::capnp::bounded<17>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setSlcOverriddenSpeed(float value) {
+inline void KoiPilotPlan::Builder::setSlcOverriddenSpeed(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<17>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getSlcSpeedLimit() const {
+inline float KoiPilotPlan::Reader::getSlcSpeedLimit() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<18>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getSlcSpeedLimit() {
+inline float KoiPilotPlan::Builder::getSlcSpeedLimit() {
   return _builder.getDataField<float>(
       ::capnp::bounded<18>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setSlcSpeedLimit(float value) {
+inline void KoiPilotPlan::Builder::setSlcSpeedLimit(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<18>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getSlcSpeedLimitOffset() const {
+inline float KoiPilotPlan::Reader::getSlcSpeedLimitOffset() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<19>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getSlcSpeedLimitOffset() {
+inline float KoiPilotPlan::Builder::getSlcSpeedLimitOffset() {
   return _builder.getDataField<float>(
       ::capnp::bounded<19>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setSlcSpeedLimitOffset(float value) {
+inline void KoiPilotPlan::Builder::setSlcSpeedLimitOffset(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<19>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotPlan::Reader::hasSlcSpeedLimitSource() const {
+inline bool KoiPilotPlan::Reader::hasSlcSpeedLimitSource() const {
   return !_reader.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS).isNull();
 }
-inline bool FrogPilotPlan::Builder::hasSlcSpeedLimitSource() {
+inline bool KoiPilotPlan::Builder::hasSlcSpeedLimitSource() {
   return !_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS).isNull();
 }
-inline  ::capnp::Text::Reader FrogPilotPlan::Reader::getSlcSpeedLimitSource() const {
+inline  ::capnp::Text::Reader KoiPilotPlan::Reader::getSlcSpeedLimitSource() const {
   return ::capnp::_::PointerHelpers< ::capnp::Text>::get(_reader.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS));
 }
-inline  ::capnp::Text::Builder FrogPilotPlan::Builder::getSlcSpeedLimitSource() {
+inline  ::capnp::Text::Builder KoiPilotPlan::Builder::getSlcSpeedLimitSource() {
   return ::capnp::_::PointerHelpers< ::capnp::Text>::get(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS));
 }
-inline void FrogPilotPlan::Builder::setSlcSpeedLimitSource( ::capnp::Text::Reader value) {
+inline void KoiPilotPlan::Builder::setSlcSpeedLimitSource( ::capnp::Text::Reader value) {
   ::capnp::_::PointerHelpers< ::capnp::Text>::set(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS), value);
 }
-inline  ::capnp::Text::Builder FrogPilotPlan::Builder::initSlcSpeedLimitSource(unsigned int size) {
+inline  ::capnp::Text::Builder KoiPilotPlan::Builder::initSlcSpeedLimitSource(unsigned int size) {
   return ::capnp::_::PointerHelpers< ::capnp::Text>::init(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS), size);
 }
-inline void FrogPilotPlan::Builder::adoptSlcSpeedLimitSource(
+inline void KoiPilotPlan::Builder::adoptSlcSpeedLimitSource(
     ::capnp::Orphan< ::capnp::Text>&& value) {
   ::capnp::_::PointerHelpers< ::capnp::Text>::adopt(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::capnp::Text> FrogPilotPlan::Builder::disownSlcSpeedLimitSource() {
+inline ::capnp::Orphan< ::capnp::Text> KoiPilotPlan::Builder::disownSlcSpeedLimitSource() {
   return ::capnp::_::PointerHelpers< ::capnp::Text>::disown(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS));
 }
 
-inline float FrogPilotPlan::Reader::getSpeedJerk() const {
+inline float KoiPilotPlan::Reader::getSpeedJerk() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<20>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getSpeedJerk() {
+inline float KoiPilotPlan::Builder::getSpeedJerk() {
   return _builder.getDataField<float>(
       ::capnp::bounded<20>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setSpeedJerk(float value) {
+inline void KoiPilotPlan::Builder::setSpeedJerk(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<20>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getSpeedJerkStock() const {
+inline float KoiPilotPlan::Reader::getSpeedJerkStock() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<21>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getSpeedJerkStock() {
+inline float KoiPilotPlan::Builder::getSpeedJerkStock() {
   return _builder.getDataField<float>(
       ::capnp::bounded<21>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setSpeedJerkStock(float value) {
+inline void KoiPilotPlan::Builder::setSpeedJerkStock(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<21>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotPlan::Reader::getSpeedLimitChanged() const {
+inline bool KoiPilotPlan::Reader::getSpeedLimitChanged() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<70>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotPlan::Builder::getSpeedLimitChanged() {
+inline bool KoiPilotPlan::Builder::getSpeedLimitChanged() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<70>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setSpeedLimitChanged(bool value) {
+inline void KoiPilotPlan::Builder::setSpeedLimitChanged(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<70>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getTFollow() const {
+inline float KoiPilotPlan::Reader::getTFollow() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<22>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getTFollow() {
+inline float KoiPilotPlan::Builder::getTFollow() {
   return _builder.getDataField<float>(
       ::capnp::bounded<22>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setTFollow(float value) {
+inline void KoiPilotPlan::Builder::setTFollow(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<22>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotPlan::Reader::getThemeUpdated() const {
+inline bool KoiPilotPlan::Reader::getThemeUpdated() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<71>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotPlan::Builder::getThemeUpdated() {
+inline bool KoiPilotPlan::Builder::getThemeUpdated() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<71>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setThemeUpdated(bool value) {
+inline void KoiPilotPlan::Builder::setThemeUpdated(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<71>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotPlan::Reader::getTogglesUpdated() const {
+inline bool KoiPilotPlan::Reader::getTogglesUpdated() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<72>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotPlan::Builder::getTogglesUpdated() {
+inline bool KoiPilotPlan::Builder::getTogglesUpdated() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<72>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setTogglesUpdated(bool value) {
+inline void KoiPilotPlan::Builder::setTogglesUpdated(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<72>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotPlan::Reader::getTrackingLead() const {
+inline bool KoiPilotPlan::Reader::getTrackingLead() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<73>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotPlan::Builder::getTrackingLead() {
+inline bool KoiPilotPlan::Builder::getTrackingLead() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<73>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setTrackingLead(bool value) {
+inline void KoiPilotPlan::Builder::setTrackingLead(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<73>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getUnconfirmedSlcSpeedLimit() const {
+inline float KoiPilotPlan::Reader::getUnconfirmedSlcSpeedLimit() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<23>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getUnconfirmedSlcSpeedLimit() {
+inline float KoiPilotPlan::Builder::getUnconfirmedSlcSpeedLimit() {
   return _builder.getDataField<float>(
       ::capnp::bounded<23>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setUnconfirmedSlcSpeedLimit(float value) {
+inline void KoiPilotPlan::Builder::setUnconfirmedSlcSpeedLimit(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<23>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotPlan::Reader::getVCruise() const {
+inline float KoiPilotPlan::Reader::getVCruise() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<24>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotPlan::Builder::getVCruise() {
+inline float KoiPilotPlan::Builder::getVCruise() {
   return _builder.getDataField<float>(
       ::capnp::bounded<24>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setVCruise(float value) {
+inline void KoiPilotPlan::Builder::setVCruise(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<24>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotPlan::Reader::getWeatherDaytime() const {
+inline bool KoiPilotPlan::Reader::getWeatherDaytime() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<74>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotPlan::Builder::getWeatherDaytime() {
+inline bool KoiPilotPlan::Builder::getWeatherDaytime() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<74>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setWeatherDaytime(bool value) {
+inline void KoiPilotPlan::Builder::setWeatherDaytime(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<74>() * ::capnp::ELEMENTS, value);
 }
 
-inline  ::int16_t FrogPilotPlan::Reader::getWeatherId() const {
+inline  ::int16_t KoiPilotPlan::Reader::getWeatherId() const {
   return _reader.getDataField< ::int16_t>(
       ::capnp::bounded<5>() * ::capnp::ELEMENTS);
 }
 
-inline  ::int16_t FrogPilotPlan::Builder::getWeatherId() {
+inline  ::int16_t KoiPilotPlan::Builder::getWeatherId() {
   return _builder.getDataField< ::int16_t>(
       ::capnp::bounded<5>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotPlan::Builder::setWeatherId( ::int16_t value) {
+inline void KoiPilotPlan::Builder::setWeatherId( ::int16_t value) {
   _builder.setDataField< ::int16_t>(
       ::capnp::bounded<5>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotRadarState::Reader::hasLeadLeft() const {
+inline bool KoiPilotRadarState::Reader::hasLeadLeft() const {
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool FrogPilotRadarState::Builder::hasLeadLeft() {
+inline bool KoiPilotRadarState::Builder::hasLeadLeft() {
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::FrogPilotRadarState::LeadData::Reader FrogPilotRadarState::Reader::getLeadLeft() const {
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState::LeadData>::get(_reader.getPointerField(
+inline  ::cereal::KoiPilotRadarState::LeadData::Reader KoiPilotRadarState::Reader::getLeadLeft() const {
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotRadarState::LeadData>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::FrogPilotRadarState::LeadData::Builder FrogPilotRadarState::Builder::getLeadLeft() {
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState::LeadData>::get(_builder.getPointerField(
+inline  ::cereal::KoiPilotRadarState::LeadData::Builder KoiPilotRadarState::Builder::getLeadLeft() {
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotRadarState::LeadData>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 #if !CAPNP_LITE
-inline  ::cereal::FrogPilotRadarState::LeadData::Pipeline FrogPilotRadarState::Pipeline::getLeadLeft() {
-  return  ::cereal::FrogPilotRadarState::LeadData::Pipeline(_typeless.getPointerField(0));
+inline  ::cereal::KoiPilotRadarState::LeadData::Pipeline KoiPilotRadarState::Pipeline::getLeadLeft() {
+  return  ::cereal::KoiPilotRadarState::LeadData::Pipeline(_typeless.getPointerField(0));
 }
 #endif  // !CAPNP_LITE
-inline void FrogPilotRadarState::Builder::setLeadLeft( ::cereal::FrogPilotRadarState::LeadData::Reader value) {
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState::LeadData>::set(_builder.getPointerField(
+inline void KoiPilotRadarState::Builder::setLeadLeft( ::cereal::KoiPilotRadarState::LeadData::Reader value) {
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotRadarState::LeadData>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::FrogPilotRadarState::LeadData::Builder FrogPilotRadarState::Builder::initLeadLeft() {
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState::LeadData>::init(_builder.getPointerField(
+inline  ::cereal::KoiPilotRadarState::LeadData::Builder KoiPilotRadarState::Builder::initLeadLeft() {
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotRadarState::LeadData>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void FrogPilotRadarState::Builder::adoptLeadLeft(
-    ::capnp::Orphan< ::cereal::FrogPilotRadarState::LeadData>&& value) {
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState::LeadData>::adopt(_builder.getPointerField(
+inline void KoiPilotRadarState::Builder::adoptLeadLeft(
+    ::capnp::Orphan< ::cereal::KoiPilotRadarState::LeadData>&& value) {
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotRadarState::LeadData>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::FrogPilotRadarState::LeadData> FrogPilotRadarState::Builder::disownLeadLeft() {
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState::LeadData>::disown(_builder.getPointerField(
+inline ::capnp::Orphan< ::cereal::KoiPilotRadarState::LeadData> KoiPilotRadarState::Builder::disownLeadLeft() {
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotRadarState::LeadData>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool FrogPilotRadarState::Reader::hasLeadRight() const {
+inline bool KoiPilotRadarState::Reader::hasLeadRight() const {
   return !_reader.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS).isNull();
 }
-inline bool FrogPilotRadarState::Builder::hasLeadRight() {
+inline bool KoiPilotRadarState::Builder::hasLeadRight() {
   return !_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::FrogPilotRadarState::LeadData::Reader FrogPilotRadarState::Reader::getLeadRight() const {
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState::LeadData>::get(_reader.getPointerField(
+inline  ::cereal::KoiPilotRadarState::LeadData::Reader KoiPilotRadarState::Reader::getLeadRight() const {
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotRadarState::LeadData>::get(_reader.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS));
 }
-inline  ::cereal::FrogPilotRadarState::LeadData::Builder FrogPilotRadarState::Builder::getLeadRight() {
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState::LeadData>::get(_builder.getPointerField(
+inline  ::cereal::KoiPilotRadarState::LeadData::Builder KoiPilotRadarState::Builder::getLeadRight() {
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotRadarState::LeadData>::get(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS));
 }
 #if !CAPNP_LITE
-inline  ::cereal::FrogPilotRadarState::LeadData::Pipeline FrogPilotRadarState::Pipeline::getLeadRight() {
-  return  ::cereal::FrogPilotRadarState::LeadData::Pipeline(_typeless.getPointerField(1));
+inline  ::cereal::KoiPilotRadarState::LeadData::Pipeline KoiPilotRadarState::Pipeline::getLeadRight() {
+  return  ::cereal::KoiPilotRadarState::LeadData::Pipeline(_typeless.getPointerField(1));
 }
 #endif  // !CAPNP_LITE
-inline void FrogPilotRadarState::Builder::setLeadRight( ::cereal::FrogPilotRadarState::LeadData::Reader value) {
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState::LeadData>::set(_builder.getPointerField(
+inline void KoiPilotRadarState::Builder::setLeadRight( ::cereal::KoiPilotRadarState::LeadData::Reader value) {
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotRadarState::LeadData>::set(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::FrogPilotRadarState::LeadData::Builder FrogPilotRadarState::Builder::initLeadRight() {
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState::LeadData>::init(_builder.getPointerField(
+inline  ::cereal::KoiPilotRadarState::LeadData::Builder KoiPilotRadarState::Builder::initLeadRight() {
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotRadarState::LeadData>::init(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS));
 }
-inline void FrogPilotRadarState::Builder::adoptLeadRight(
-    ::capnp::Orphan< ::cereal::FrogPilotRadarState::LeadData>&& value) {
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState::LeadData>::adopt(_builder.getPointerField(
+inline void KoiPilotRadarState::Builder::adoptLeadRight(
+    ::capnp::Orphan< ::cereal::KoiPilotRadarState::LeadData>&& value) {
+  ::capnp::_::PointerHelpers< ::cereal::KoiPilotRadarState::LeadData>::adopt(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::FrogPilotRadarState::LeadData> FrogPilotRadarState::Builder::disownLeadRight() {
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState::LeadData>::disown(_builder.getPointerField(
+inline ::capnp::Orphan< ::cereal::KoiPilotRadarState::LeadData> KoiPilotRadarState::Builder::disownLeadRight() {
+  return ::capnp::_::PointerHelpers< ::cereal::KoiPilotRadarState::LeadData>::disown(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS));
 }
 
-inline float FrogPilotRadarState::LeadData::Reader::getDRel() const {
+inline float KoiPilotRadarState::LeadData::Reader::getDRel() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotRadarState::LeadData::Builder::getDRel() {
+inline float KoiPilotRadarState::LeadData::Builder::getDRel() {
   return _builder.getDataField<float>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotRadarState::LeadData::Builder::setDRel(float value) {
+inline void KoiPilotRadarState::LeadData::Builder::setDRel(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotRadarState::LeadData::Reader::getYRel() const {
+inline float KoiPilotRadarState::LeadData::Reader::getYRel() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotRadarState::LeadData::Builder::getYRel() {
+inline float KoiPilotRadarState::LeadData::Builder::getYRel() {
   return _builder.getDataField<float>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotRadarState::LeadData::Builder::setYRel(float value) {
+inline void KoiPilotRadarState::LeadData::Builder::setYRel(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotRadarState::LeadData::Reader::getVRel() const {
+inline float KoiPilotRadarState::LeadData::Reader::getVRel() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<2>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotRadarState::LeadData::Builder::getVRel() {
+inline float KoiPilotRadarState::LeadData::Builder::getVRel() {
   return _builder.getDataField<float>(
       ::capnp::bounded<2>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotRadarState::LeadData::Builder::setVRel(float value) {
+inline void KoiPilotRadarState::LeadData::Builder::setVRel(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<2>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotRadarState::LeadData::Reader::getARel() const {
+inline float KoiPilotRadarState::LeadData::Reader::getARel() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<3>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotRadarState::LeadData::Builder::getARel() {
+inline float KoiPilotRadarState::LeadData::Builder::getARel() {
   return _builder.getDataField<float>(
       ::capnp::bounded<3>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotRadarState::LeadData::Builder::setARel(float value) {
+inline void KoiPilotRadarState::LeadData::Builder::setARel(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<3>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotRadarState::LeadData::Reader::getVLead() const {
+inline float KoiPilotRadarState::LeadData::Reader::getVLead() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<4>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotRadarState::LeadData::Builder::getVLead() {
+inline float KoiPilotRadarState::LeadData::Builder::getVLead() {
   return _builder.getDataField<float>(
       ::capnp::bounded<4>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotRadarState::LeadData::Builder::setVLead(float value) {
+inline void KoiPilotRadarState::LeadData::Builder::setVLead(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<4>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotRadarState::LeadData::Reader::getALeadDEPRECATED() const {
+inline float KoiPilotRadarState::LeadData::Reader::getALeadDEPRECATED() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<5>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotRadarState::LeadData::Builder::getALeadDEPRECATED() {
+inline float KoiPilotRadarState::LeadData::Builder::getALeadDEPRECATED() {
   return _builder.getDataField<float>(
       ::capnp::bounded<5>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotRadarState::LeadData::Builder::setALeadDEPRECATED(float value) {
+inline void KoiPilotRadarState::LeadData::Builder::setALeadDEPRECATED(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<5>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotRadarState::LeadData::Reader::getDPath() const {
+inline float KoiPilotRadarState::LeadData::Reader::getDPath() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<6>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotRadarState::LeadData::Builder::getDPath() {
+inline float KoiPilotRadarState::LeadData::Builder::getDPath() {
   return _builder.getDataField<float>(
       ::capnp::bounded<6>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotRadarState::LeadData::Builder::setDPath(float value) {
+inline void KoiPilotRadarState::LeadData::Builder::setDPath(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<6>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotRadarState::LeadData::Reader::getVLat() const {
+inline float KoiPilotRadarState::LeadData::Reader::getVLat() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<7>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotRadarState::LeadData::Builder::getVLat() {
+inline float KoiPilotRadarState::LeadData::Builder::getVLat() {
   return _builder.getDataField<float>(
       ::capnp::bounded<7>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotRadarState::LeadData::Builder::setVLat(float value) {
+inline void KoiPilotRadarState::LeadData::Builder::setVLat(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<7>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotRadarState::LeadData::Reader::getVLeadK() const {
+inline float KoiPilotRadarState::LeadData::Reader::getVLeadK() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<8>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotRadarState::LeadData::Builder::getVLeadK() {
+inline float KoiPilotRadarState::LeadData::Builder::getVLeadK() {
   return _builder.getDataField<float>(
       ::capnp::bounded<8>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotRadarState::LeadData::Builder::setVLeadK(float value) {
+inline void KoiPilotRadarState::LeadData::Builder::setVLeadK(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<8>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotRadarState::LeadData::Reader::getALeadK() const {
+inline float KoiPilotRadarState::LeadData::Reader::getALeadK() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<9>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotRadarState::LeadData::Builder::getALeadK() {
+inline float KoiPilotRadarState::LeadData::Builder::getALeadK() {
   return _builder.getDataField<float>(
       ::capnp::bounded<9>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotRadarState::LeadData::Builder::setALeadK(float value) {
+inline void KoiPilotRadarState::LeadData::Builder::setALeadK(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<9>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotRadarState::LeadData::Reader::getFcw() const {
+inline bool KoiPilotRadarState::LeadData::Reader::getFcw() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<320>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotRadarState::LeadData::Builder::getFcw() {
+inline bool KoiPilotRadarState::LeadData::Builder::getFcw() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<320>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotRadarState::LeadData::Builder::setFcw(bool value) {
+inline void KoiPilotRadarState::LeadData::Builder::setFcw(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<320>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotRadarState::LeadData::Reader::getStatus() const {
+inline bool KoiPilotRadarState::LeadData::Reader::getStatus() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<321>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotRadarState::LeadData::Builder::getStatus() {
+inline bool KoiPilotRadarState::LeadData::Builder::getStatus() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<321>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotRadarState::LeadData::Builder::setStatus(bool value) {
+inline void KoiPilotRadarState::LeadData::Builder::setStatus(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<321>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotRadarState::LeadData::Reader::getALeadTau() const {
+inline float KoiPilotRadarState::LeadData::Reader::getALeadTau() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<11>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotRadarState::LeadData::Builder::getALeadTau() {
+inline float KoiPilotRadarState::LeadData::Builder::getALeadTau() {
   return _builder.getDataField<float>(
       ::capnp::bounded<11>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotRadarState::LeadData::Builder::setALeadTau(float value) {
+inline void KoiPilotRadarState::LeadData::Builder::setALeadTau(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<11>() * ::capnp::ELEMENTS, value);
 }
 
-inline float FrogPilotRadarState::LeadData::Reader::getModelProb() const {
+inline float KoiPilotRadarState::LeadData::Reader::getModelProb() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<12>() * ::capnp::ELEMENTS);
 }
 
-inline float FrogPilotRadarState::LeadData::Builder::getModelProb() {
+inline float KoiPilotRadarState::LeadData::Builder::getModelProb() {
   return _builder.getDataField<float>(
       ::capnp::bounded<12>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotRadarState::LeadData::Builder::setModelProb(float value) {
+inline void KoiPilotRadarState::LeadData::Builder::setModelProb(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<12>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool FrogPilotRadarState::LeadData::Reader::getRadar() const {
+inline bool KoiPilotRadarState::LeadData::Reader::getRadar() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<322>() * ::capnp::ELEMENTS);
 }
 
-inline bool FrogPilotRadarState::LeadData::Builder::getRadar() {
+inline bool KoiPilotRadarState::LeadData::Builder::getRadar() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<322>() * ::capnp::ELEMENTS);
 }
-inline void FrogPilotRadarState::LeadData::Builder::setRadar(bool value) {
+inline void KoiPilotRadarState::LeadData::Builder::setRadar(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<322>() * ::capnp::ELEMENTS, value);
 }
 
-inline  ::int32_t FrogPilotRadarState::LeadData::Reader::getRadarTrackId() const {
+inline  ::int32_t KoiPilotRadarState::LeadData::Reader::getRadarTrackId() const {
   return _reader.getDataField< ::int32_t>(
       ::capnp::bounded<13>() * ::capnp::ELEMENTS, -1);
 }
 
-inline  ::int32_t FrogPilotRadarState::LeadData::Builder::getRadarTrackId() {
+inline  ::int32_t KoiPilotRadarState::LeadData::Builder::getRadarTrackId() {
   return _builder.getDataField< ::int32_t>(
       ::capnp::bounded<13>() * ::capnp::ELEMENTS, -1);
 }
-inline void FrogPilotRadarState::LeadData::Builder::setRadarTrackId( ::int32_t value) {
+inline void KoiPilotRadarState::LeadData::Builder::setRadarTrackId( ::int32_t value) {
   _builder.setDataField< ::int32_t>(
       ::capnp::bounded<13>() * ::capnp::ELEMENTS, value, -1);
 }

@@ -25,9 +25,9 @@ AnnotatedCameraWidget::AnnotatedCameraWidget(VisionStreamType type, QWidget* par
 
   dm_img = loadPixmap("../assets/img_driver_face.png", {img_size + 5, img_size + 5});
 
-  // FrogPilot variables
-  frogpilot_nvg = new FrogPilotAnnotatedCameraWidget(this);
-  frogpilot_nvg->setAttribute(Qt::WA_TransparentForMouseEvents, true);
+  // KoiPilot variables
+  koipilot_nvg = new KoiPilotAnnotatedCameraWidget(this);
+  koipilot_nvg->setAttribute(Qt::WA_TransparentForMouseEvents, true);
 
   distance_btn = new DistanceButton(this);
   screen_recorder = new ScreenRecorder(this);
@@ -38,16 +38,16 @@ AnnotatedCameraWidget::AnnotatedCameraWidget(VisionStreamType type, QWidget* par
 void AnnotatedCameraWidget::resizeEvent(QResizeEvent *event) {
   CameraWidget::resizeEvent(event);
 
-  frogpilot_nvg->setGeometry(rect());
+  koipilot_nvg->setGeometry(rect());
 
   screen_recorder->move(experimental_btn->x() - UI_BORDER_SIZE - btn_size, experimental_btn->y());
 }
 
-void AnnotatedCameraWidget::updateState(const UIState &s, const FrogPilotUIState &fs) {
+void AnnotatedCameraWidget::updateState(const UIState &s, const KoiPilotUIState &fs) {
   const int SET_SPEED_NA = 255;
   const SubMaster &sm = *(s.sm);
   const SubMaster &fpsm = *(fs.sm);
-  const QJsonObject &frogpilot_toggles = fs.frogpilot_toggles;
+  const QJsonObject &koipilot_toggles = fs.koipilot_toggles;
 
   const bool cs_alive = sm.alive("controlsState");
   const bool nav_alive = sm.alive("navInstruction") && sm["navInstruction"].getValid();
@@ -55,7 +55,7 @@ void AnnotatedCameraWidget::updateState(const UIState &s, const FrogPilotUIState
   const auto car_state = sm["carState"].getCarState();
   const auto nav_instruction = sm["navInstruction"].getNavInstruction();
 
-  const cereal::FrogPilotPlan::Reader &frogpilotPlan = fpsm["frogpilotPlan"].getFrogpilotPlan();
+  const cereal::KoiPilotPlan::Reader &koipilotPlan = fpsm["koipilotPlan"].getKoipilotPlan();
 
   // Handle older routes where vCruiseCluster is not set
   float v_cruise = cs.getVCruiseCluster() == 0.0 ? cs.getVCruise() : cs.getVCruiseCluster();
@@ -67,15 +67,15 @@ void AnnotatedCameraWidget::updateState(const UIState &s, const FrogPilotUIState
 
   // Handle older routes where vEgoCluster is not set
   v_ego_cluster_seen = v_ego_cluster_seen || car_state.getVEgoCluster() != 0.0;
-  float v_ego = v_ego_cluster_seen && !frogpilot_toggles.value("use_wheel_speed").toBool() ? car_state.getVEgoCluster() : car_state.getVEgo();
+  float v_ego = v_ego_cluster_seen && !koipilot_toggles.value("use_wheel_speed").toBool() ? car_state.getVEgoCluster() : car_state.getVEgo();
   speed = cs_alive ? std::max<float>(0.0, v_ego) : 0.0;
   speed *= s.scene.is_metric ? MS_TO_KPH : MS_TO_MPH;
 
   auto speed_limit_sign = nav_instruction.getSpeedLimitSign();
-  if (frogpilot_toggles.value("show_speed_limits").toBool() || frogpilot_toggles.value("speed_limit_controller").toBool()) {
-    speedLimit = frogpilotPlan.getSlcOverriddenSpeed() != 0 ? frogpilotPlan.getSlcOverriddenSpeed() : frogpilotPlan.getSlcSpeedLimit();
-    if (frogpilotPlan.getSlcOverriddenSpeed() == 0 && !frogpilot_toggles.value("show_speed_limit_offset").toBool()) {
-      speedLimit += frogpilotPlan.getSlcSpeedLimitOffset();
+  if (koipilot_toggles.value("show_speed_limits").toBool() || koipilot_toggles.value("speed_limit_controller").toBool()) {
+    speedLimit = koipilotPlan.getSlcOverriddenSpeed() != 0 ? koipilotPlan.getSlcOverriddenSpeed() : koipilotPlan.getSlcSpeedLimit();
+    if (koipilotPlan.getSlcOverriddenSpeed() == 0 && !koipilot_toggles.value("show_speed_limit_offset").toBool()) {
+      speedLimit += koipilotPlan.getSlcSpeedLimitOffset();
     }
   } else {
     speedLimit = nav_alive ? nav_instruction.getSpeedLimit() : 0.0;
@@ -83,20 +83,20 @@ void AnnotatedCameraWidget::updateState(const UIState &s, const FrogPilotUIState
   speedLimit *= (s.scene.is_metric ? MS_TO_KPH : MS_TO_MPH);
 
   has_us_speed_limit = (nav_alive && speed_limit_sign == cereal::NavInstruction::SpeedLimitSign::MUTCD);
-  has_us_speed_limit |= frogpilot_toggles.value("show_speed_limits").toBool() || frogpilot_toggles.value("speed_limit_controller").toBool();
-  has_us_speed_limit &= !frogpilot_toggles.value("speed_limit_vienna").toBool();
-  has_us_speed_limit &= !frogpilot_toggles.value("hide_speed_limit").toBool() || frogpilotPlan.getSpeedLimitChanged();
+  has_us_speed_limit |= koipilot_toggles.value("show_speed_limits").toBool() || koipilot_toggles.value("speed_limit_controller").toBool();
+  has_us_speed_limit &= !koipilot_toggles.value("speed_limit_vienna").toBool();
+  has_us_speed_limit &= !koipilot_toggles.value("hide_speed_limit").toBool() || koipilotPlan.getSpeedLimitChanged();
   has_eu_speed_limit = (nav_alive && speed_limit_sign == cereal::NavInstruction::SpeedLimitSign::VIENNA);
-  has_eu_speed_limit |= (frogpilot_toggles.value("show_speed_limits").toBool() || frogpilot_toggles.value("speed_limit_controller").toBool()) && frogpilot_toggles.value("speed_limit_vienna").toBool();
-  has_eu_speed_limit &= !frogpilot_toggles.value("hide_speed_limit").toBool() || frogpilotPlan.getSpeedLimitChanged();
+  has_eu_speed_limit |= (koipilot_toggles.value("show_speed_limits").toBool() || koipilot_toggles.value("speed_limit_controller").toBool()) && koipilot_toggles.value("speed_limit_vienna").toBool();
+  has_eu_speed_limit &= !koipilot_toggles.value("hide_speed_limit").toBool() || koipilotPlan.getSpeedLimitChanged();
   is_metric = s.scene.is_metric;
   speedUnit =  s.scene.is_metric ? tr("km/h") : tr("mph");
   hideBottomIcons = (cs.getAlertSize() != cereal::ControlsState::AlertSize::NONE);
-  hideBottomIcons |= (frogpilot_nvg->signalStyle == "traditional" || frogpilot_nvg->signalStyle == "traditional_gif") && (car_state.getLeftBlinker() || car_state.getRightBlinker());
+  hideBottomIcons |= (koipilot_nvg->signalStyle == "traditional" || koipilot_nvg->signalStyle == "traditional_gif") && (car_state.getLeftBlinker() || car_state.getRightBlinker());
   status = s.status;
 
   // update engageability/experimental mode button
-  experimental_btn->updateState(s, fs, frogpilot_toggles);
+  experimental_btn->updateState(s, fs, koipilot_toggles);
 
   // update DM icon
   auto dm_state = sm["driverMonitoringState"].getDriverMonitoringState();
@@ -106,26 +106,26 @@ void AnnotatedCameraWidget::updateState(const UIState &s, const FrogPilotUIState
   dm_fade_state = std::clamp(dm_fade_state+0.2*(0.5-dmActive), 0.0, 1.0);
 
   // hide map settings button for alerts and flip for right hand DM
-  map_settings_btn->road_name_ui = frogpilot_toggles.value("road_name_ui").toBool();
+  map_settings_btn->road_name_ui = koipilot_toggles.value("road_name_ui").toBool();
   if (map_settings_btn->isEnabled()) {
-    map_settings_btn->setVisible(!hideBottomIcons && !frogpilot_toggles.value("hide_map_icon").toBool());
+    map_settings_btn->setVisible(!hideBottomIcons && !koipilot_toggles.value("hide_map_icon").toBool());
     main_layout->setAlignment(map_settings_btn, (rightHandDM ? Qt::AlignLeft : Qt::AlignRight) | Qt::AlignBottom);
   }
 
-  // FrogPilot variables
-  distance_btn->setEnabled(frogpilot_nvg->dmIconPosition != QPoint(0, 0) && !hideBottomIcons && frogpilot_toggles.value("onroad_distance_button").toBool());
+  // KoiPilot variables
+  distance_btn->setEnabled(koipilot_nvg->dmIconPosition != QPoint(0, 0) && !hideBottomIcons && koipilot_toggles.value("onroad_distance_button").toBool());
   distance_btn->setVisible(distance_btn->isEnabled());
   if (distance_btn->isEnabled()) {
-    distance_btn->move(rightHandDM ? width() - UI_BORDER_SIZE - distance_btn->width() - (UI_BORDER_SIZE / 2) : UI_BORDER_SIZE, frogpilot_nvg->dmIconPosition.y() - distance_btn->height() / 2);
-    distance_btn->updateState(s.scene, fs.frogpilot_scene);
+    distance_btn->move(rightHandDM ? width() - UI_BORDER_SIZE - distance_btn->width() - (UI_BORDER_SIZE / 2) : UI_BORDER_SIZE, koipilot_nvg->dmIconPosition.y() - distance_btn->height() / 2);
+    distance_btn->updateState(s.scene, fs.koipilot_scene);
   }
-  experimental_btn->setVisible(!frogpilot_nvg->bigMapOpen);
-  screen_recorder->setVisible(frogpilot_nvg->standstillDuration == 0 && !fs.frogpilot_scene.map_open && !(frogpilot_nvg->signalStyle == "static" && car_state.getRightBlinker()) && frogpilot_toggles.value("screen_recorder").toBool());
+  experimental_btn->setVisible(!koipilot_nvg->bigMapOpen);
+  screen_recorder->setVisible(koipilot_nvg->standstillDuration == 0 && !fs.koipilot_scene.map_open && !(koipilot_nvg->signalStyle == "static" && car_state.getRightBlinker()) && koipilot_toggles.value("screen_recorder").toBool());
 
-  frogpilot_nvg->updateState(fs, frogpilot_toggles);
+  koipilot_nvg->updateState(fs, koipilot_toggles);
 }
 
-void AnnotatedCameraWidget::drawHud(QPainter &p, const cereal::FrogPilotPlan::Reader &frogpilotPlan, const FrogPilotUIState &fs, const QJsonObject &frogpilot_toggles) {
+void AnnotatedCameraWidget::drawHud(QPainter &p, const cereal::KoiPilotPlan::Reader &koipilotPlan, const KoiPilotUIState &fs, const QJsonObject &koipilot_toggles) {
   p.save();
 
   // Header gradient
@@ -155,8 +155,8 @@ void AnnotatedCameraWidget::drawHud(QPainter &p, const cereal::FrogPilotPlan::Re
   int bottom_radius = has_eu_speed_limit ? 100 : 32;
 
   QRect set_speed_rect(QPoint(60 + (default_size.width() - set_speed_size.width()) / 2, 45), set_speed_size);
-  if (!frogpilot_toggles.value("hide_max_speed").toBool()) {
-    if (fs.frogpilot_scene.traffic_mode_enabled) {
+  if (!koipilot_toggles.value("hide_max_speed").toBool()) {
+    if (fs.koipilot_scene.traffic_mode_enabled) {
       p.setPen(QPen(redColor(), 10));
     } else {
       p.setPen(QPen(whiteColor(75), 6));
@@ -201,14 +201,14 @@ void AnnotatedCameraWidget::drawHud(QPainter &p, const cereal::FrogPilotPlan::Re
     p.drawRoundedRect(sign_rect.adjusted(9, 9, -9, -9), 16, 16);
 
     p.save();
-    p.setOpacity(frogpilotPlan.getSlcOverriddenSpeed() == 0 ? 1.0 : 0.25);
-    if (frogpilotPlan.getSlcOverriddenSpeed() == 0 && frogpilot_toggles.value("show_speed_limit_offset").toBool()) {
+    p.setOpacity(koipilotPlan.getSlcOverriddenSpeed() == 0 ? 1.0 : 0.25);
+    if (koipilotPlan.getSlcOverriddenSpeed() == 0 && koipilot_toggles.value("show_speed_limit_offset").toBool()) {
       p.setFont(InterFont(28, QFont::DemiBold));
       p.drawText(sign_rect.adjusted(0, 22, 0, 0), Qt::AlignTop | Qt::AlignHCenter, tr("LIMIT"));
       p.setFont(InterFont(70, QFont::Bold));
       p.drawText(sign_rect.adjusted(0, 51, 0, 0), Qt::AlignTop | Qt::AlignHCenter, speedLimitStr);
       p.setFont(InterFont(50, QFont::DemiBold));
-      p.drawText(sign_rect.adjusted(0, 120, 0, 0), Qt::AlignTop | Qt::AlignHCenter, frogpilot_nvg->speedLimitOffsetStr);
+      p.drawText(sign_rect.adjusted(0, 120, 0, 0), Qt::AlignTop | Qt::AlignHCenter, koipilot_nvg->speedLimitOffsetStr);
     } else {
       p.setFont(InterFont(28, QFont::DemiBold));
       p.drawText(sign_rect.adjusted(0, 22, 0, 0), Qt::AlignTop | Qt::AlignHCenter, tr("SPEED"));
@@ -228,13 +228,13 @@ void AnnotatedCameraWidget::drawHud(QPainter &p, const cereal::FrogPilotPlan::Re
     p.drawEllipse(sign_rect.adjusted(16, 16, -16, -16));
 
     p.save();
-    p.setOpacity(frogpilotPlan.getSlcOverriddenSpeed() == 0 ? 1.0 : 0.25);
+    p.setOpacity(koipilotPlan.getSlcOverriddenSpeed() == 0 ? 1.0 : 0.25);
     p.setPen(blackColor());
-    if (frogpilot_toggles.value("show_speed_limit_offset").toBool()) {
+    if (koipilot_toggles.value("show_speed_limit_offset").toBool()) {
       p.setFont(InterFont((speedLimitStr.size() >= 3) ? 60 : 70, QFont::Bold));
       p.drawText(sign_rect.adjusted(0, -25, 0, 0), Qt::AlignCenter, speedLimitStr);
       p.setFont(InterFont(40, QFont::DemiBold));
-      p.drawText(sign_rect.adjusted(0, 100, 0, 0), Qt::AlignTop | Qt::AlignHCenter, frogpilot_nvg->speedLimitOffsetStr);
+      p.drawText(sign_rect.adjusted(0, 100, 0, 0), Qt::AlignTop | Qt::AlignHCenter, koipilot_nvg->speedLimitOffsetStr);
     } else {
       p.setFont(InterFont((speedLimitStr.size() >= 3) ? 60 : 70, QFont::Bold));
       p.drawText(sign_rect, Qt::AlignCenter, speedLimitStr);
@@ -243,7 +243,7 @@ void AnnotatedCameraWidget::drawHud(QPainter &p, const cereal::FrogPilotPlan::Re
   }
 
   // current speed
-  if (!frogpilot_nvg->bigMapOpen && frogpilot_nvg->standstillDuration == 0 && !frogpilot_toggles.value("hide_speed").toBool()) {
+  if (!koipilot_nvg->bigMapOpen && koipilot_nvg->standstillDuration == 0 && !koipilot_toggles.value("hide_speed").toBool()) {
     p.setFont(InterFont(176, QFont::Bold));
     drawText(p, rect().center().x(), 210, speedStr);
     p.setFont(InterFont(66));
@@ -252,21 +252,21 @@ void AnnotatedCameraWidget::drawHud(QPainter &p, const cereal::FrogPilotPlan::Re
 
   p.restore();
 
-  // FrogPilot variables
-  frogpilot_nvg->defaultSize = default_size;
-  frogpilot_nvg->experimentalButtonPosition = QPoint(experimental_btn->x(), experimental_btn->y());
-  frogpilot_nvg->hideBottomIcons = hideBottomIcons;
-  frogpilot_nvg->isCruiseSet = is_cruise_set;
-  frogpilot_nvg->mapButtonVisible = map_settings_btn->isVisible();
-  frogpilot_nvg->mutcdSpeedLimit = has_us_speed_limit;
-  frogpilot_nvg->rightHandDM = rightHandDM;
-  frogpilot_nvg->setSpeed = setSpeed / (is_metric ? MS_TO_KPH : MS_TO_MPH);
-  frogpilot_nvg->setSpeedRect = set_speed_rect;
-  frogpilot_nvg->signMargin = sign_margin;
-  frogpilot_nvg->speed = speed;
-  frogpilot_nvg->speedLimitRect = sign_rect;
-  frogpilot_nvg->speedUnit = speedUnit;
-  frogpilot_nvg->viennaSpeedLimit = has_eu_speed_limit;
+  // KoiPilot variables
+  koipilot_nvg->defaultSize = default_size;
+  koipilot_nvg->experimentalButtonPosition = QPoint(experimental_btn->x(), experimental_btn->y());
+  koipilot_nvg->hideBottomIcons = hideBottomIcons;
+  koipilot_nvg->isCruiseSet = is_cruise_set;
+  koipilot_nvg->mapButtonVisible = map_settings_btn->isVisible();
+  koipilot_nvg->mutcdSpeedLimit = has_us_speed_limit;
+  koipilot_nvg->rightHandDM = rightHandDM;
+  koipilot_nvg->setSpeed = setSpeed / (is_metric ? MS_TO_KPH : MS_TO_MPH);
+  koipilot_nvg->setSpeedRect = set_speed_rect;
+  koipilot_nvg->signMargin = sign_margin;
+  koipilot_nvg->speed = speed;
+  koipilot_nvg->speedLimitRect = sign_rect;
+  koipilot_nvg->speedUnit = speedUnit;
+  koipilot_nvg->viennaSpeedLimit = has_eu_speed_limit;
 }
 
 void AnnotatedCameraWidget::drawText(QPainter &p, int x, int y, const QString &text, int alpha) {
@@ -306,21 +306,21 @@ void AnnotatedCameraWidget::updateFrameMat() {
       .translate(-intrinsic_matrix.v[2], -intrinsic_matrix.v[5]);
 }
 
-void AnnotatedCameraWidget::drawLaneLines(QPainter &painter, const UIState *s, const FrogPilotUIState *fs) {
+void AnnotatedCameraWidget::drawLaneLines(QPainter &painter, const UIState *s, const KoiPilotUIState *fs) {
   painter.save();
 
   const UIScene &scene = s->scene;
-  const FrogPilotUIScene &frogpilot_scene = fs->frogpilot_scene;
-  const QJsonObject &frogpilot_toggles = fs->frogpilot_toggles;
+  const KoiPilotUIScene &koipilot_scene = fs->koipilot_scene;
+  const QJsonObject &koipilot_toggles = fs->koipilot_toggles;
   SubMaster &sm = *(s->sm);
   SubMaster &fpsm = *(fs->sm);
 
   // lanelines
   for (int i = 0; i < std::size(scene.lane_line_vertices); ++i) {
-    if (frogpilot_scene.use_stock_colors) {
+    if (koipilot_scene.use_stock_colors) {
       painter.setBrush(QColor::fromRgbF(1.0, 1.0, 1.0, std::clamp<float>(scene.lane_line_probs[i], 0.0, 0.7)));
     } else {
-      QColor lane_color = QColor(frogpilot_scene.lane_lines_color);
+      QColor lane_color = QColor(koipilot_scene.lane_lines_color);
       lane_color.setAlphaF(lane_color.alphaF() * std::clamp(scene.lane_line_probs[i], 0.0f, 1.0f));
       painter.setBrush(lane_color);
     }
@@ -335,7 +335,7 @@ void AnnotatedCameraWidget::drawLaneLines(QPainter &painter, const UIState *s, c
 
   // paint path
   QLinearGradient bg(0, height(), 0, 0);
-  if (sm["controlsState"].getControlsState().getExperimentalMode() || frogpilot_toggles.value("acceleration_path").toBool() || frogpilot_toggles.value("rainbow_path").toBool()) {
+  if (sm["controlsState"].getControlsState().getExperimentalMode() || koipilot_toggles.value("acceleration_path").toBool() || koipilot_toggles.value("rainbow_path").toBool()) {
     // The first half of track_vertices are the points for the right side of the path
     // and the indices match the positions of accel from uiPlan
     const auto &acceleration = sm["uiPlan"].getUiPlan().getAccel();
@@ -349,10 +349,10 @@ void AnnotatedCameraWidget::drawLaneLines(QPainter &painter, const UIState *s, c
       // Flip so 0 is bottom of frame
       float lin_grad_point = (height() - scene.track_vertices[track_idx].y()) / height();
 
-      if ((fabs(acceleration[i]) < 0.25 || !frogpilot_toggles.value("acceleration_path").toBool()) && frogpilot_toggles.value("rainbow_path").toBool()) {
-        frogpilot_nvg->paintRainbowPath(painter, bg, lin_grad_point, sm);
-      } else if (fabs(acceleration[i]) < 0.25 && !frogpilot_scene.use_stock_colors) {
-        QColor color = frogpilot_scene.path_color;
+      if ((fabs(acceleration[i]) < 0.25 || !koipilot_toggles.value("acceleration_path").toBool()) && koipilot_toggles.value("rainbow_path").toBool()) {
+        koipilot_nvg->paintRainbowPath(painter, bg, lin_grad_point, sm);
+      } else if (fabs(acceleration[i]) < 0.25 && !koipilot_scene.use_stock_colors) {
+        QColor color = koipilot_scene.path_color;
         color.setAlphaF(util::map_val(lin_grad_point, 0.0f, 1.0f, 1.0f, 0.1f));
         bg.setColorAt(lin_grad_point, color);
       } else {
@@ -371,8 +371,8 @@ void AnnotatedCameraWidget::drawLaneLines(QPainter &painter, const UIState *s, c
       }
     }
 
-  } else if (!frogpilot_scene.use_stock_colors) {
-    QColor color = frogpilot_scene.path_color;
+  } else if (!koipilot_scene.use_stock_colors) {
+    QColor color = koipilot_scene.path_color;
     bg.setColorAt(0.0f, color);
     color.setAlphaF(1.0f);
     bg.setColorAt(0.5f, color);
@@ -389,17 +389,17 @@ void AnnotatedCameraWidget::drawLaneLines(QPainter &painter, const UIState *s, c
   painter.drawPolygon(scene.track_vertices);
 
   // paint path edges
-  if (frogpilot_toggles.value("adjacent_path_metrics").toBool() || frogpilot_toggles.value("adjacent_paths").toBool()) {
-    frogpilot_nvg->paintAdjacentPaths(painter, sm["carState"].getCarState(), frogpilot_scene, frogpilot_toggles);
-  } else if ((sm["carState"].getCarState().getLeftBlindspot() || sm["carState"].getCarState().getRightBlindspot()) && frogpilot_toggles.value("blind_spot_path").toBool()) {
-    frogpilot_nvg->paintBlindSpotPath(painter, sm["carState"].getCarState(), frogpilot_scene);
+  if (koipilot_toggles.value("adjacent_path_metrics").toBool() || koipilot_toggles.value("adjacent_paths").toBool()) {
+    koipilot_nvg->paintAdjacentPaths(painter, sm["carState"].getCarState(), koipilot_scene, koipilot_toggles);
+  } else if ((sm["carState"].getCarState().getLeftBlindspot() || sm["carState"].getCarState().getRightBlindspot()) && koipilot_toggles.value("blind_spot_path").toBool()) {
+    koipilot_nvg->paintBlindSpotPath(painter, sm["carState"].getCarState(), koipilot_scene);
   }
-  frogpilot_nvg->paintPathEdges(painter, fpsm["navInstruction"].getNavInstruction(), scene, frogpilot_scene, sm);
+  koipilot_nvg->paintPathEdges(painter, fpsm["navInstruction"].getNavInstruction(), scene, koipilot_scene, sm);
 
   painter.restore();
 }
 
-void AnnotatedCameraWidget::drawDriverState(QPainter &painter, const UIState *s, const QJsonObject &frogpilot_toggles) {
+void AnnotatedCameraWidget::drawDriverState(QPainter &painter, const UIState *s, const QJsonObject &koipilot_toggles) {
   const UIScene &scene = s->scene;
 
   painter.save();
@@ -414,12 +414,12 @@ void AnnotatedCameraWidget::drawDriverState(QPainter &painter, const UIState *s,
       x += UI_BORDER_SIZE + distance_btn->width() + UI_BORDER_SIZE;
     }
   }
-  if (frogpilot_toggles.value("road_name_ui").toBool()) {
+  if (koipilot_toggles.value("road_name_ui").toBool()) {
     offset += UI_BORDER_SIZE;
   }
   int y = height() - offset;
-  frogpilot_nvg->dmIconPosition.setX(x);
-  frogpilot_nvg->dmIconPosition.setY(y);
+  koipilot_nvg->dmIconPosition.setX(x);
+  koipilot_nvg->dmIconPosition.setY(y);
   float opacity = dmActive ? 0.65 : 0.2;
   drawIcon(painter, QPoint(x, y), dm_img, blackColor(70), opacity);
 
@@ -452,11 +452,11 @@ void AnnotatedCameraWidget::drawDriverState(QPainter &painter, const UIState *s,
   painter.restore();
 }
 
-void AnnotatedCameraWidget::drawLead(QPainter &painter, const cereal::RadarState::LeadData::Reader &lead_data, const cereal::FrogPilotPlan::Reader &frogpilotPlan, const QPointF &vd, const QColor &marker_color, const FrogPilotUIState *fs, bool adjacent) {
+void AnnotatedCameraWidget::drawLead(QPainter &painter, const cereal::RadarState::LeadData::Reader &lead_data, const cereal::KoiPilotPlan::Reader &koipilotPlan, const QPointF &vd, const QColor &marker_color, const KoiPilotUIState *fs, bool adjacent) {
   painter.save();
 
   const float speedBuff = 10.;
-  const float leadBuff = std::max((speed / frogpilot_nvg->speedConversion) * 10.0f, 40.0f);
+  const float leadBuff = std::max((speed / koipilot_nvg->speedConversion) * 10.0f, 40.0f);
   const float d_rel = lead_data.getDRel() + (adjacent ? fabs(lead_data.getYRel()) : 0);
   const float v_rel = lead_data.getVRel();
 
@@ -480,15 +480,15 @@ void AnnotatedCameraWidget::drawLead(QPainter &painter, const cereal::RadarState
 
   // chevron
   QPointF chevron[] = {{x + (sz * 1.25), y + sz}, {x, y}, {x - (sz * 1.25), y + sz}};
-  if (!adjacent && fs->frogpilot_scene.use_stock_colors) {
+  if (!adjacent && fs->koipilot_scene.use_stock_colors) {
     painter.setBrush(redColor(fillAlpha));
   } else {
     painter.setBrush(QColor(marker_color.red(), marker_color.green(), marker_color.blue(), fillAlpha));
   }
   painter.drawPolygon(chevron, std::size(chevron));
 
-  if (fs->frogpilot_toggles.value("lead_metrics").toBool()) {
-    frogpilot_nvg->paintLeadMetrics(painter, adjacent, chevron, frogpilotPlan, lead_data);
+  if (fs->koipilot_toggles.value("lead_metrics").toBool()) {
+    koipilot_nvg->paintLeadMetrics(painter, adjacent, chevron, koipilotPlan, lead_data);
   }
 
   painter.restore();
@@ -499,14 +499,14 @@ void AnnotatedCameraWidget::paintGL() {
 
 void AnnotatedCameraWidget::paintEvent(QPaintEvent *event) {
   UIState *s = uiState();
-  FrogPilotUIState *fs = frogpilotUIState();
-  QJsonObject &frogpilot_toggles = fs->frogpilot_toggles;
+  KoiPilotUIState *fs = koipilotUIState();
+  QJsonObject &koipilot_toggles = fs->koipilot_toggles;
   QPainter painter(this);
   SubMaster &sm = *(s->sm);
   SubMaster &fpsm = *(fs->sm);
   const double start_draw_t = millis_since_boot();
   const cereal::ModelDataV2::Reader &model = sm["modelV2"].getModelV2();
-  const cereal::FrogPilotPlan::Reader &frogpilotPlan = fpsm["frogpilotPlan"].getFrogpilotPlan();
+  const cereal::KoiPilotPlan::Reader &koipilotPlan = fpsm["koipilotPlan"].getKoipilotPlan();
 
   // draw camera frame
   {
@@ -527,7 +527,7 @@ void AnnotatedCameraWidget::paintEvent(QPaintEvent *event) {
 
     // Wide or narrow cam dependent on speed
     bool has_wide_cam = available_streams.count(VISION_STREAM_WIDE_ROAD);
-    if (has_wide_cam && frogpilot_toggles.value("camera_view").toInt() == 0) {
+    if (has_wide_cam && koipilot_toggles.value("camera_view").toInt() == 0) {
       float v_ego = sm["carState"].getCarState().getVEgo();
       if ((v_ego < 10) || available_streams.size() == 1) {
         wide_cam_requested = true;
@@ -538,8 +538,8 @@ void AnnotatedCameraWidget::paintEvent(QPaintEvent *event) {
       // for replay of old routes, never go to widecam
       wide_cam_requested = wide_cam_requested && s->scene.calibration_wide_valid;
     }
-    CameraWidget::setStreamType(frogpilot_toggles.value("camera_view").toInt() == 1 ? VISION_STREAM_DRIVER :
-                                frogpilot_toggles.value("camera_view").toInt() == 3 || wide_cam_requested ? VISION_STREAM_WIDE_ROAD :
+    CameraWidget::setStreamType(koipilot_toggles.value("camera_view").toInt() == 1 ? VISION_STREAM_DRIVER :
+                                koipilot_toggles.value("camera_view").toInt() == 3 || wide_cam_requested ? VISION_STREAM_WIDE_ROAD :
                                 VISION_STREAM_ROAD);
 
     s->scene.wide_cam = CameraWidget::getStreamType() == VISION_STREAM_WIDE_ROAD;
@@ -559,31 +559,31 @@ void AnnotatedCameraWidget::paintEvent(QPaintEvent *event) {
   painter.setPen(Qt::NoPen);
 
   if (s->scene.world_objects_visible) {
-    update_model(s, fs, model, sm["uiPlan"].getUiPlan(), frogpilot_toggles);
+    update_model(s, fs, model, sm["uiPlan"].getUiPlan(), koipilot_toggles);
     drawLaneLines(painter, s, fs);
 
-    if (s->scene.longitudinal_control && sm.rcv_frame("radarState") > s->scene.started_frame && !frogpilot_toggles.value("hide_lead_marker").toBool()) {
+    if (s->scene.longitudinal_control && sm.rcv_frame("radarState") > s->scene.started_frame && !koipilot_toggles.value("hide_lead_marker").toBool()) {
       auto radar_state = sm["radarState"].getRadarState();
-      auto frogpilot_radar_state = fpsm["frogpilotRadarState"].getFrogpilotRadarState();
+      auto koipilot_radar_state = fpsm["koipilotRadarState"].getKoipilotRadarState();
       update_leads(s, radar_state, model.getPosition());
-      update_leads_frogpilot(s, fs, frogpilot_radar_state, model.getPosition());
+      update_leads_koipilot(s, fs, koipilot_radar_state, model.getPosition());
       auto lead_one = radar_state.getLeadOne();
       auto lead_two = radar_state.getLeadTwo();
-      auto lead_left = frogpilot_radar_state.getLeadLeft();
-      auto lead_right = frogpilot_radar_state.getLeadRight();
+      auto lead_left = koipilot_radar_state.getLeadLeft();
+      auto lead_right = koipilot_radar_state.getLeadRight();
       if (lead_left.getStatus()) {
-        drawLead(painter, reinterpret_cast<const cereal::RadarState::LeadData::Reader &>(lead_left), frogpilotPlan, fs->frogpilot_scene.lead_vertices[0], frogpilot_nvg->blueColor(), fs, true);
+        drawLead(painter, reinterpret_cast<const cereal::RadarState::LeadData::Reader &>(lead_left), koipilotPlan, fs->koipilot_scene.lead_vertices[0], koipilot_nvg->blueColor(), fs, true);
       }
       if (lead_right.getStatus()) {
-        drawLead(painter, reinterpret_cast<const cereal::RadarState::LeadData::Reader &>(lead_right), frogpilotPlan, fs->frogpilot_scene.lead_vertices[1], frogpilot_nvg->purpleColor(), fs, true);
+        drawLead(painter, reinterpret_cast<const cereal::RadarState::LeadData::Reader &>(lead_right), koipilotPlan, fs->koipilot_scene.lead_vertices[1], koipilot_nvg->purpleColor(), fs, true);
       }
       if (lead_one.getStatus()) {
-        drawLead(painter, lead_one, frogpilotPlan, s->scene.lead_vertices[0], lead_one.getModelProb() >= frogpilot_toggles.value("lead_detection_probability").toDouble() ? fs->frogpilot_scene.lead_marker_color : whiteColor(), fs);
+        drawLead(painter, lead_one, koipilotPlan, s->scene.lead_vertices[0], lead_one.getModelProb() >= koipilot_toggles.value("lead_detection_probability").toDouble() ? fs->koipilot_scene.lead_marker_color : whiteColor(), fs);
       } else {
-        frogpilot_nvg->leadTextRect = QRect();
+        koipilot_nvg->leadTextRect = QRect();
       }
       if (lead_two.getStatus() && (std::abs(lead_one.getDRel() - lead_two.getDRel()) > 3.0)) {
-        drawLead(painter, lead_two, frogpilotPlan, s->scene.lead_vertices[1], fs->frogpilot_scene.lead_marker_color, fs);
+        drawLead(painter, lead_two, koipilotPlan, s->scene.lead_vertices[1], fs->koipilot_scene.lead_marker_color, fs);
       }
     }
   }
@@ -591,10 +591,10 @@ void AnnotatedCameraWidget::paintEvent(QPaintEvent *event) {
   // DMoji
   if (!hideBottomIcons && (sm.rcv_frame("driverStateV2") > s->scene.started_frame)) {
     update_dmonitoring(s, sm["driverStateV2"].getDriverStateV2(), dm_fade_state, rightHandDM);
-    drawDriverState(painter, s, frogpilot_toggles);
+    drawDriverState(painter, s, koipilot_toggles);
   }
 
-  drawHud(painter, frogpilotPlan, *fs, frogpilot_toggles);
+  drawHud(painter, koipilotPlan, *fs, koipilot_toggles);
 
   double cur_draw_t = millis_since_boot();
   double dt = cur_draw_t - prev_draw_t;
@@ -610,9 +610,9 @@ void AnnotatedCameraWidget::paintEvent(QPaintEvent *event) {
   m.setDrawTimeMillis(cur_draw_t - start_draw_t);
   pm->send("uiDebug", msg);
 
-  // FrogPilot variables
+  // KoiPilot variables
   if (s->scene.world_objects_visible) {
-    frogpilot_nvg->paintFrogPilotWidgets(painter, *s, *fs, sm, fpsm, frogpilot_toggles);
+    koipilot_nvg->paintKoiPilotWidgets(painter, *s, *fs, sm, fpsm, koipilot_toggles);
   }
 }
 

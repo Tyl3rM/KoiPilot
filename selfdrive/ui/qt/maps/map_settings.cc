@@ -66,7 +66,7 @@ MapSettings::MapSettings(bool closeable, QWidget *parent) : QFrame(parent) {
       title->setStyleSheet("color: #FFFFFF; font-size: 54px; font-weight: 600;");
       heading->addWidget(title);
 
-      subtitle = new QLabel(tr("Manage at %1").arg(pondAddress(frogpilotUIState()->wifi->getIp4Address())), this);
+      subtitle = new QLabel(tr("Manage at %1").arg(pondAddress(koipilotUIState()->wifi->getIp4Address())), this);
       subtitle->setStyleSheet("color: #A0A0A0; font-size: 40px; font-weight: 300;");
       heading->addWidget(subtitle);
     }
@@ -211,7 +211,7 @@ void MapSettings::refresh() {
 
   setUpdatesEnabled(true);
 
-  subtitle->setText(tr("Manage at %1").arg(pondAddress(frogpilotUIState()->wifi->getIp4Address())));
+  subtitle->setText(tr("Manage at %1").arg(pondAddress(koipilotUIState()->wifi->getIp4Address())));
 }
 
 void MapSettings::navigateTo(const QJsonObject &place) {

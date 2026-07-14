@@ -43,9 +43,9 @@ void MapPanel::toggleMapSettings() {
 }
 
 void MapPanel::showEvent(QShowEvent *event) {
-  frogpilotUIState()->frogpilot_scene.map_open = true;
+  koipilotUIState()->koipilot_scene.map_open = true;
 }
 
 void MapPanel::hideEvent(QHideEvent *event) {
-  frogpilotUIState()->frogpilot_scene.map_open = false;
+  koipilotUIState()->koipilot_scene.map_open = false;
 }

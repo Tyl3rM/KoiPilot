@@ -65,7 +65,7 @@ class ToyotaFlags(IntFlag):
   RAISED_ACCEL_LIMIT = 2048
   SECOC = 4096
 
-class ToyotaFrogPilotFlags(IntFlag):
+class ToyotaKoiPilotFlags(IntFlag):
   DSU_BYPASS = 1
   RADAR_CAN_FILTER = 2
   SMART_DSU = 4

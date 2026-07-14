@@ -10,7 +10,7 @@ from openpilot.system.hardware import HARDWARE, PC
 from openpilot.common.swaglog import cloudlog
 from openpilot.system.version import get_build_metadata, get_version
 
-from openpilot.frogpilot.common.frogpilot_variables import ERROR_LOGS_PATH, params
+from openpilot.koipilot.common.koipilot_variables import ERROR_LOGS_PATH, params
 
 class SentryProject(Enum):
   # python project
@@ -77,21 +77,21 @@ def save_exception(exc_text: str, crash_log) -> None:
 def init(project: SentryProject) -> bool:
   build_metadata = get_build_metadata()
   # forks like to mess with this, so double check
-  frogpilot_remote = "frogai" in build_metadata.openpilot.git_origin.lower()
-  if not frogpilot_remote or build_metadata.openpilot.is_dirty or PC:
+  koipilot_remote = "frogai" in build_metadata.openpilot.git_origin.lower()
+  if not koipilot_remote or build_metadata.openpilot.is_dirty or PC:
     return False
 
   short_branch = build_metadata.channel
 
   if short_branch in ["COMMA", "HEAD"]:
     return False
-  elif short_branch == "FrogPilot-Development":
+  elif short_branch == "KoiPilot-Development":
     env = "Development"
   elif build_metadata.release_channel:
     env = "Release"
-  elif short_branch == "FrogPilot-Testing":
+  elif short_branch == "KoiPilot-Testing":
     env = "Testing"
-  elif short_branch == "FrogPilot-Staging":
+  elif short_branch == "KoiPilot-Staging":
     env = "Staging"
   else:
     env = short_branch

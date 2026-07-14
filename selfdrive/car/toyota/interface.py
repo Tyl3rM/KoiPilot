@@ -8,7 +8,7 @@ from openpilot.selfdrive.car.disable_ecu import disable_ecu
 from openpilot.selfdrive.car.interfaces import CarInterfaceBase
 
 ButtonType = car.CarState.ButtonEvent.Type
-FrogPilotButtonType = custom.FrogPilotCarState.ButtonEvent.Type
+KoiPilotButtonType = custom.KoiPilotCarState.ButtonEvent.Type
 EventName = car.CarEvent.EventName
 SteerControlType = car.CarParams.SteerControlType
 
@@ -19,7 +19,7 @@ class CarInterface(CarInterfaceBase):
     return CarControllerParams(CP).ACCEL_MIN, CarControllerParams(CP).ACCEL_MAX
 
   @staticmethod
-  def _get_params(ret, candidate, fingerprint, car_fw, experimental_long, docs, frogpilot_toggles):
+  def _get_params(ret, candidate, fingerprint, car_fw, experimental_long, docs, koipilot_toggles):
     ret.carName = "toyota"
     ret.safetyConfigs = [get_safety_config(car.CarParams.SafetyModel.toyota)]
     ret.safetyConfigs[0].safetyParam = EPS_SCALE[candidate]
@@ -122,10 +122,10 @@ class CarInterface(CarInterfaceBase):
     #  - TSS2 radar ACC cars w/o smartDSU installed (disables radar)
     #  - TSS-P DSU-less cars w/ CAN filter installed (no radar parser yet)
 
-    dsu_bypass = frogpilot_toggles.toyota_dsu_bypass and not use_sdsu and not ret.enableDsu and candidate not in (TSS2_CAR | UNSUPPORTED_DSU_CAR)
+    dsu_bypass = koipilot_toggles.toyota_dsu_bypass and not use_sdsu and not ret.enableDsu and candidate not in (TSS2_CAR | UNSUPPORTED_DSU_CAR)
 
     ret.openpilotLongitudinalControl = use_sdsu or ret.enableDsu or candidate in (TSS2_CAR - RADAR_ACC_CAR) or bool(ret.flags & ToyotaFlags.DISABLE_RADAR.value) or dsu_bypass
-    ret.openpilotLongitudinalControl &= not frogpilot_toggles.disable_openpilot_long
+    ret.openpilotLongitudinalControl &= not koipilot_toggles.disable_openpilot_long
 
     ret.autoResumeSng = ret.openpilotLongitudinalControl and candidate in NO_STOP_TIMER_CAR
     ret.enableGasInterceptor = 0x201 in fingerprint[0] and ret.openpilotLongitudinalControl
@@ -157,15 +157,15 @@ class CarInterface(CarInterfaceBase):
       disable_ecu(logcan, sendcan, bus=0, addr=0x750, sub_addr=0xf, com_cont_req=communication_control)
 
   # returns a car.CarState
-  def _update(self, c, frogpilot_toggles):
-    ret, fp_ret = self.CS.update(self.cp, self.cp_cam, c, frogpilot_toggles)
+  def _update(self, c, koipilot_toggles):
+    ret, fp_ret = self.CS.update(self.cp, self.cp_cam, c, koipilot_toggles)
 
     if self.CP.carFingerprint in (TSS2_CAR - RADAR_ACC_CAR) or (self.CP.flags & ToyotaFlags.SMART_DSU and not self.CP.flags & ToyotaFlags.RADAR_CAN_FILTER):
       ret.buttonEvents = [
         *create_button_events(self.CS.cruise_decreased, False, {1: ButtonType.decelCruise}),
         *create_button_events(self.CS.cruise_increased, False, {1: ButtonType.accelCruise}),
         *create_button_events(self.CS.distance_button, self.CS.prev_distance_button, {1: ButtonType.gapAdjustCruise}),
-        *create_button_events(self.CS.lkas_enabled, self.CS.lkas_previously_enabled, {1: FrogPilotButtonType.lkas}),
+        *create_button_events(self.CS.lkas_enabled, self.CS.lkas_previously_enabled, {1: KoiPilotButtonType.lkas}),
       ]
 
     # events
@@ -181,7 +181,7 @@ class CarInterface(CarInterfaceBase):
         events.add(EventName.resumeRequired)
       if self.CS.low_speed_lockout:
         events.add(EventName.lowSpeedLockout)
-      if ret.vEgo < self.CP.minEnableSpeed and not frogpilot_toggles.sng_hack:
+      if ret.vEgo < self.CP.minEnableSpeed and not koipilot_toggles.sng_hack:
         events.add(EventName.belowEngageSpeed)
         if c.actuators.accel > 0.3:
           # some margin on the actuator to not false trigger cancellation while stopping

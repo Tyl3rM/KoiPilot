@@ -79,7 +79,7 @@ private:
   void updateDestinationMarker();
   uint64_t route_rcv_frame = 0;
 
-  // FrogPilot variables
+  // KoiPilot variables
   void updateFavoritesMarkers();
 
   uint64_t model_rcv_frame = 0;

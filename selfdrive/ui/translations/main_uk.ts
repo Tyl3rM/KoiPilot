@@ -412,7 +412,7 @@
 <context>
     <name>DriveStats</name>
     <message>
-        <source>FROGPILOT</source>
+        <source>KOIPILOT</source>
         <translation>ЖАБОПІЛОТ</translation>
     </message>
     <message>
@@ -467,7 +467,7 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotAnnotatedCameraWidget</name>
+    <name>KoiPilotAnnotatedCameraWidget</name>
     <message>
         <source> m/s²</source>
         <translation type="vanished"> м/с²</translation>
@@ -534,7 +534,7 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotConfirmationDialog</name>
+    <name>KoiPilotConfirmationDialog</name>
     <message>
         <source>Reboot required to take effect.</source>
         <translation>Треба перезавантажити для змін</translation>
@@ -557,7 +557,7 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotDataPanel</name>
+    <name>KoiPilotDataPanel</name>
     <message>
         <source>DELETE</source>
         <translation>ВИДАЛ.</translation>
@@ -607,8 +607,8 @@
         <translation>Перейменовано!</translation>
     </message>
     <message>
-        <source>FrogPilot Backups</source>
-        <translation>Бєкапи FrogPilot</translation>
+        <source>KoiPilot Backups</source>
+        <translation>Бєкапи KoiPilot</translation>
     </message>
     <message>
         <source>BACKUP</source>
@@ -703,8 +703,8 @@
         <translation>Імʼя вже використовується. Виберіть інше імʼя.</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Create, delete, or restore FrogPilot backups.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Створити, видалити чи відновити резервні копії FrogPilot.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;Create, delete, or restore KoiPilot backups.&lt;/b&gt;</source>
+        <translation>&lt;b&gt;Створити, видалити чи відновити резервні копії KoiPilot.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Enter a name for this backup</source>
@@ -715,8 +715,8 @@
         <translation>Стиснути цю резервну копію? Це збереже місце і буде працювати в фоновому режиму але займе трохи більше часу.</translation>
     </message>
     <message>
-        <source>Choose a FrogPilot backup to delete</source>
-        <translation>Виберіть резервну копію FrogPilot для видалення</translation>
+        <source>Choose a KoiPilot backup to delete</source>
+        <translation>Виберіть резервну копію KoiPilot для видалення</translation>
     </message>
     <message>
         <source>Delete this backup?</source>
@@ -743,12 +743,12 @@
         <translation>Виберіть резервну копію для видалення</translation>
     </message>
     <message>
-        <source>FrogPilot Stats</source>
-        <translation type="gpt-5-generated">Статистика FrogPilot</translation>
+        <source>KoiPilot Stats</source>
+        <translation type="gpt-5-generated">Статистика KoiPilot</translation>
     </message>
     <message>
-        <source>&lt;b&gt;View your collected FrogPilot stats.&lt;/b&gt;</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Перегляньте зібрану статистику FrogPilot.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;View your collected KoiPilot stats.&lt;/b&gt;</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Перегляньте зібрану статистику KoiPilot.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>RESET</source>
@@ -759,8 +759,8 @@
         <translation type="gpt-5-generated">ПЕРЕГЛЯД</translation>
     </message>
     <message>
-        <source>Are you sure you want to reset all of your FrogPilot stats?</source>
-        <translation type="gpt-5-generated">Ви впевнені, що хочете скинути всі ваші статистики FrogPilot?</translation>
+        <source>Are you sure you want to reset all of your KoiPilot stats?</source>
+        <translation type="gpt-5-generated">Ви впевнені, що хочете скинути всі ваші статистики KoiPilot?</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1000,7 +1000,7 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotDevicePanel</name>
+    <name>KoiPilotDevicePanel</name>
     <message>
         <source>Device Settings</source>
         <translation>Налаштування пристрою</translation>
@@ -1182,12 +1182,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically share anonymized driving data with FrogPilot to help improve it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only driving signals are shared: no video, no GPS or location, no VIN, and no identifiers. Turn this off to opt out.</source>
+        <source>&lt;b&gt;Automatically share anonymized driving data with KoiPilot to help improve it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only driving signals are shared: no video, no GPS or location, no VIN, and no identifiers. Turn this off to opt out.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
-    <name>FrogPilotDriveSummary</name>
+    <name>KoiPilotDriveSummary</name>
     <message>
         <source>Random Events Summary</source>
         <translation type="gpt-5-generated">Підсумок випадкових подій</translation>
@@ -1306,7 +1306,7 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotLateralPanel</name>
+    <name>KoiPilotLateralPanel</name>
     <message>
         <source>Advanced Lateral Tuning</source>
         <translation>Розш. тюнінг кермування</translation>
@@ -1597,7 +1597,7 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotLongitudinalPanel</name>
+    <name>KoiPilotLongitudinalPanel</name>
     <message>
         <source>Advanced Longitudinal Tuning</source>
         <translation>Розш. поздовжній тюнінг</translation>
@@ -2664,14 +2664,14 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotManageControl</name>
+    <name>KoiPilotManageControl</name>
     <message>
         <source>MANAGE</source>
         <translation>КЕРУВАТИ</translation>
     </message>
 </context>
 <context>
-    <name>FrogPilotMapsPanel</name>
+    <name>KoiPilotMapsPanel</name>
     <message>
         <source>Manually</source>
         <translation>Уручну</translation>
@@ -2862,7 +2862,7 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotModelPanel</name>
+    <name>KoiPilotModelPanel</name>
     <message>
         <source>Automatically Download New Models</source>
         <translation>Автоматично завантажувати нові моделі</translation>
@@ -3105,7 +3105,7 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotModelReview</name>
+    <name>KoiPilotModelReview</name>
     <message>
         <source>Drive Rating Selection</source>
         <translation>Вибір рейтингу поїздки</translation>
@@ -3172,7 +3172,7 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotNavigationPanel</name>
+    <name>KoiPilotNavigationPanel</name>
     <message>
         <source>ADD</source>
         <translation>ДОДАТ</translation>
@@ -3258,8 +3258,8 @@
         <translation>&lt;b&gt;Інструкції щодо налаштування Mapbox&lt;/b&gt; для «Навігації без Prime підписки від comma».</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked and connected to Wi-Fi, FrogPilot will automatically processes this data into a file to be used with the tool located at "SpeedLimitFiller.frogpilot.download".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the FrogPilot Discord!</source>
-        <translation type="vanished">&lt;b&gt;Автоматично збирайте відсутні або неправильні обмеження швидкості під час руху&lt;/b&gt; за допомогою обмежень швидкості, отриманих з вашої приладової панелі (якщо це підтримується), Mapbox та «Navigate on openpilot».&lt;br&gt;&lt;br&gt;Коли ви припаркувалися і підключилися до Wi-Fi, FrogPilot автоматично обробляє ці дані у файл, який можна використовувати за допомогою інструменту, розташованого за адресою «SpeedLimitFiller.frogpilot.download». &lt;br&gt;&lt;br&gt;Ви можете завантажити цей файл з «The Pond» у меню «Завантажити обмеження швидкості».&lt;br&gt;&lt;br&gt;Потрібна покрокова інструкція? Відвідайте &lt;b&gt;#speed-limit-filler&lt;/b&gt; у FrogPilot Discord!</translation>
+        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked and connected to Wi-Fi, KoiPilot will automatically processes this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
+        <translation type="vanished">&lt;b&gt;Автоматично збирайте відсутні або неправильні обмеження швидкості під час руху&lt;/b&gt; за допомогою обмежень швидкості, отриманих з вашої приладової панелі (якщо це підтримується), Mapbox та «Navigate on openpilot».&lt;br&gt;&lt;br&gt;Коли ви припаркувалися і підключилися до Wi-Fi, KoiPilot автоматично обробляє ці дані у файл, який можна використовувати за допомогою інструменту, розташованого за адресою «SpeedLimitFiller.koipilot.download». &lt;br&gt;&lt;br&gt;Ви можете завантажити цей файл з «The Pond» у меню «Завантажити обмеження швидкості».&lt;br&gt;&lt;br&gt;Потрібна покрокова інструкція? Відвідайте &lt;b&gt;#speed-limit-filler&lt;/b&gt; у KoiPilot Discord!</translation>
     </message>
     <message>
         <source>Cancel the speed-limit update?</source>
@@ -3330,19 +3330,19 @@ It will reset in %1 hours and %2 minutes.</source>
         <translation type="gpt-5-generated">Введіть свій секретний ключ Mapbox</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked, FrogPilot will automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.frogpilot.com".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the FrogPilot Discord!</source>
+        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked, KoiPilot will automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.com".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
-    <name>FrogPilotOnroadWindow</name>
+    <name>KoiPilotOnroadWindow</name>
     <message>
         <source>FPS: %1 | Min: %2 | Max: %3 | Avg: %4</source>
         <translation>КНС: %1 | Мін: %2 | Макс: %3 | Сер.: %4</translation>
     </message>
 </context>
 <context>
-    <name>FrogPilotSettingsWindow</name>
+    <name>KoiPilotSettingsWindow</name>
     <message>
         <source>MANAGE</source>
         <translation>КЕРУВАТИ</translation>
@@ -3436,8 +3436,8 @@ It will reset in %1 hours and %2 minutes.</source>
         <translation>&lt;b&gt;Налаштуйте гучність сповіщень та увімкніть персоналізовані сповіщення.&lt;/b&gt;</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Fine-tune custom FrogPilot acceleration, braking, and steering controls.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Точне налаштування користувацьких елементів керування прискоренням, гальмуванням та рульовим керуванням FrogPilot.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;Fine-tune custom KoiPilot acceleration, braking, and steering controls.&lt;/b&gt;</source>
+        <translation>&lt;b&gt;Точне налаштування користувацьких елементів керування прискоренням, гальмуванням та рульовим керуванням KoiPilot.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>&lt;b&gt;Download map data for the "Speed Limit Controller" and configure "Navigate on openpilot" (NOO).&lt;/b&gt;</source>
@@ -3448,8 +3448,8 @@ It will reset in %1 hours and %2 minutes.</source>
         <translation>Налаштування системи</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Manage backups, device settings, screen options, storage, and tools to keep FrogPilot running smoothly.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Керуйте резервними копіями, налаштуваннями пристрою, параметрами екрана, сховищем та інструментами, щоб забезпечити безперебійну роботу FrogPilot.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;Manage backups, device settings, screen options, storage, and tools to keep KoiPilot running smoothly.&lt;/b&gt;</source>
+        <translation>&lt;b&gt;Керуйте резервними копіями, налаштуваннями пристрою, параметрами екрана, сховищем та інструментами, щоб забезпечити безперебійну роботу KoiPilot.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>&lt;b&gt;Customize the look of the driving screen and interface, including themes!&lt;/b&gt;</source>
@@ -3487,7 +3487,7 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
     </message>
 </context>
 <context>
-    <name>FrogPilotSoundsPanel</name>
+    <name>KoiPilotSoundsPanel</name>
     <message>
         <source>Disengage Volume</source>
         <translation>Гучність деактивації</translation>
@@ -3517,8 +3517,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation>Гучність негайн. сповіщ.</translation>
     </message>
     <message>
-        <source>FrogPilot Alerts</source>
-        <translation>Сповіщення FrogPilot</translation>
+        <source>KoiPilot Alerts</source>
+        <translation>Сповіщення KoiPilot</translation>
     </message>
     <message>
         <source>Green Light Alert</source>
@@ -3585,8 +3585,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation>&lt;b&gt;Встановіть гучність для найгучніших попереджень, які вимагають негайної уваги.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Приклади: «НЕГАЙНА ДЕАКТИВАЦІЯ — Водій відволікся», «НЕГАЙНА ДЕАКТИВАЦІЯ — Водій не реагує».</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Optional FrogPilot alerts&lt;/b&gt; that highlight driving events in a more noticeable way.</source>
-        <translation>&lt;b&gt;Додаткові сповіщення FrogPilot&lt;/b&gt;, які більш помітно підкреслюють події під час руху.</translation>
+        <source>&lt;b&gt;Optional KoiPilot alerts&lt;/b&gt; that highlight driving events in a more noticeable way.</source>
+        <translation>&lt;b&gt;Додаткові сповіщення KoiPilot&lt;/b&gt;, які більш помітно підкреслюють події під час руху.</translation>
     </message>
     <message>
         <source>Goat Scream</source>
@@ -3614,7 +3614,7 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
     </message>
 </context>
 <context>
-    <name>FrogPilotThemesPanel</name>
+    <name>KoiPilotThemesPanel</name>
     <message>
         <source>Color Scheme</source>
         <translation>Колірна гамма</translation>
@@ -3752,8 +3752,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation>ШТАТН.</translation>
     </message>
     <message>
-        <source>FROGPILOT</source>
-        <translation>FROGPILOT</translation>
+        <source>KOIPILOT</source>
+        <translation>KOIPILOT</translation>
     </message>
     <message>
         <source>CUSTOM</source>
@@ -3901,7 +3901,7 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
     </message>
 </context>
 <context>
-    <name>FrogPilotUtilitiesPanel</name>
+    <name>KoiPilotUtilitiesPanel</name>
     <message>
         <source>Debug Mode</source>
         <translation>Режим зневадження</translation>
@@ -4023,8 +4023,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation>Ви впевнені, що хочете скинути всі налаштування, щоб вони відповідали стандартним налаштуванням openpilot?</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Use FrogPilot's developer metrics on your next drive&lt;/b&gt; to diagnose issues and improve bug reports.</source>
-        <translation>&lt;b&gt;Використовуйте показники розробника FrogPilot під час наступної поїздки&lt;/b&gt;, щоб діагностувати проблеми та поліпшити звіти про помилки.</translation>
+        <source>&lt;b&gt;Use KoiPilot's developer metrics on your next drive&lt;/b&gt; to diagnose issues and improve bug reports.</source>
+        <translation>&lt;b&gt;Використовуйте показники розробника KoiPilot під час наступної поїздки&lt;/b&gt;, щоб діагностувати проблеми та поліпшити звіти про помилки.</translation>
     </message>
     <message>
         <source>&lt;b&gt;Reinstall the Panda firmware&lt;/b&gt; to fix connection or reliability issues.</source>
@@ -4100,7 +4100,7 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
     </message>
 </context>
 <context>
-    <name>FrogPilotVehiclesPanel</name>
+    <name>KoiPilotVehiclesPanel</name>
     <message>
         <source>SELECT</source>
         <translation>ВИБІР</translation>
@@ -4202,8 +4202,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation>&lt;b&gt;Вимкніть поздовжне керування openpilot&lt;/b&gt; і замість цього використовуйте стандартну систему ACC автомобіля.</translation>
     </message>
     <message>
-        <source>&lt;b&gt;FrogPilot features for General Motors vehicles.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Функції FrogPilot для автомобілів General Motors.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;KoiPilot features for General Motors vehicles.&lt;/b&gt;</source>
+        <translation>&lt;b&gt;Функції KoiPilot для автомобілів General Motors.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>&lt;b&gt;Experimental GM tune by FrogsGoMoo&lt;/b&gt; that attempts to smoothen stopping and takeoff control. Use at your own risk!</source>
@@ -4222,8 +4222,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation>&lt;b&gt;Примусове зупинення та рушання&lt;/b&gt; на автомобілі Chevy Volt 2017 року.</translation>
     </message>
     <message>
-        <source>&lt;b&gt;FrogPilot features for Genesis, Hyundai, and Kia vehicles.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Функції FrogPilot для авто Genesis, Hyundai та Kia.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;KoiPilot features for Genesis, Hyundai, and Kia vehicles.&lt;/b&gt;</source>
+        <translation>&lt;b&gt;Функції KoiPilot для авто Genesis, Hyundai та Kia.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>&lt;b&gt;comma's new gas and brake control system&lt;/b&gt; that improves acceleration and braking but may cause issues on some Genesis/Hyundai/Kia vehicles.</source>
@@ -4234,8 +4234,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation>&lt;b&gt;Хак для підвищення крутного моменту рульового управління з «Taco Bell Run» від comma 2022 року.&lt;/b&gt; Призначений для підвищення крутного моменту рульового управління на низьких швидкостях при поворотах вліво і вправо.</translation>
     </message>
     <message>
-        <source>&lt;b&gt;FrogPilot features for Lexus and Toyota vehicles.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Функції FrogPilot для авто Lexus і Toyota.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;KoiPilot features for Lexus and Toyota vehicles.&lt;/b&gt;</source>
+        <translation>&lt;b&gt;Функції KoiPilot для авто Lexus і Toyota.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>&lt;b&gt;Automatically lock/unlock doors&lt;/b&gt; when shifting in and out of drive.</source>
@@ -4346,8 +4346,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">Налаштування Acura/Honda</translation>
     </message>
     <message>
-        <source>&lt;b&gt;FrogPilot features for Acura and Honda vehicles.&lt;/b&gt;</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Функції FrogPilot для автомобілів Acura та Honda.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;KoiPilot features for Acura and Honda vehicles.&lt;/b&gt;</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Функції KoiPilot для автомобілів Acura та Honda.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Gentle Following</source>
@@ -4378,8 +4378,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">Налаштування Subaru</translation>
     </message>
     <message>
-        <source>&lt;b&gt;FrogPilot features for Subaru vehicles.&lt;/b&gt;</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Функції FrogPilot для автомобілів Subaru.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;KoiPilot features for Subaru vehicles.&lt;/b&gt;</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Функції KoiPilot для автомобілів Subaru.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Stop and Go</source>
@@ -4399,7 +4399,7 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
     </message>
 </context>
 <context>
-    <name>FrogPilotVisualsPanel</name>
+    <name>KoiPilotVisualsPanel</name>
     <message>
         <source>Advanced UI Controls</source>
         <translation>Розш. параметри інтерфейсу</translation>
@@ -4965,8 +4965,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation>&lt;b&gt;Відобразити всі точки радара&lt;/b&gt;, згенеровані радаром автомобіля.</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Custom FrogPilot widgets&lt;/b&gt; for the driving screen.</source>
-        <translation>&lt;b&gt;Спеціальні віджети FrogPilot&lt;/b&gt; для екрану водіння.</translation>
+        <source>&lt;b&gt;Custom KoiPilot widgets&lt;/b&gt; for the driving screen.</source>
+        <translation>&lt;b&gt;Спеціальні віджети KoiPilot&lt;/b&gt; для екрану водіння.</translation>
     </message>
     <message>
         <source>&lt;b&gt;Color the driving path by planned acceleration and braking.&lt;/b&gt;</source>
@@ -5033,8 +5033,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation>&lt;b&gt;Збільште розмір карти&lt;/b&gt; для зручнішого читання навігації.</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Select the map style&lt;/b&gt; for "Navigate on openpilot" (NOO):&lt;br&gt;&lt;br&gt;&lt;b&gt;Stock openpilot&lt;/b&gt;: Default comma.ai style&lt;br&gt;&lt;b&gt;FrogPilot&lt;/b&gt;: Official FrogPilot map style&lt;br&gt;&lt;b&gt;Mapbox Streets&lt;/b&gt;: Standard street-focused view&lt;br&gt;&lt;b&gt;Mapbox Outdoors&lt;/b&gt;: Emphasizes outdoor and terrain features&lt;br&gt;&lt;b&gt;Mapbox Light&lt;/b&gt;: Minimalist, bright theme&lt;br&gt;&lt;b&gt;Mapbox Dark&lt;/b&gt;: Minimalist, dark theme&lt;br&gt;&lt;b&gt;Mapbox Navigation Day&lt;/b&gt;: Optimized for daytime navigation&lt;br&gt;&lt;b&gt;Mapbox Navigation Night&lt;/b&gt;: Optimized for nighttime navigation&lt;br&gt;&lt;b&gt;Mapbox Satellite&lt;/b&gt;: Satellite imagery only&lt;br&gt;&lt;b&gt;Mapbox Satellite Streets&lt;/b&gt;: Hybrid satellite imagery with street labels&lt;br&gt;&lt;b&gt;Mapbox Traffic Night&lt;/b&gt;: Dark theme emphasizing traffic conditions&lt;br&gt;&lt;b&gt;Mike's Personalized Style&lt;/b&gt;: Customized hybrid satellite view</source>
-        <translation>&lt;b&gt;Виберіть стиль карти&lt;/b&gt; для «Навігація на openpilot» (NOO):&lt;br&gt;&lt;br&gt;&lt;b&gt;Стандартний openpilot&lt;/b&gt;: Стиль comma.ai за замовчуванням&lt;br&gt;&lt;b&gt;FrogPilot&lt;/b&gt;: Офіційний стиль карти FrogPilot&lt;br&gt;&lt;b&gt;Mapbox Streets&lt;/b&gt;: Стандартний вигляд з акцентом на вулицях&lt;br&gt;&lt;b&gt;Mapbox Outdoors&lt;/b&gt;: Акцент на особливостях місцевості та ландшафту&lt;br&gt;&lt;b&gt;Mapbox Light&lt;/b&gt;: Мінімалістична, світла тема&lt;br&gt;&lt;b&gt;Mapbox Dark&lt;/b&gt;: Мінімалістична, темна тема&lt;br&gt;&lt;b&gt;Mapbox Navigation Day&lt;/b&gt;: Оптимізовано для денної навігації&lt;br&gt;&lt;b&gt;Mapbox Navigation Night&lt;/b&gt;: Оптимізовано для нічної навігації&lt;br&gt;&lt;b&gt;Mapbox Satellite&lt;/b&gt;: Тільки супутникові знімки&lt;br&gt;&lt;b&gt;Mapbox Satellite Streets&lt;/b&gt;: Гібридні супутникові знімки з позначками вулиць&lt;br&gt;&lt;b&gt;Mapbox Traffic Night&lt;/b&gt;: Темна тема, що підкреслює дорожні умови&lt;br&gt;&lt;b&gt;Mike's Personalized Style&lt;/b&gt;: Індивідуальний гібридний супутниковий вигляд</translation>
+        <source>&lt;b&gt;Select the map style&lt;/b&gt; for "Navigate on openpilot" (NOO):&lt;br&gt;&lt;br&gt;&lt;b&gt;Stock openpilot&lt;/b&gt;: Default comma.ai style&lt;br&gt;&lt;b&gt;KoiPilot&lt;/b&gt;: Official KoiPilot map style&lt;br&gt;&lt;b&gt;Mapbox Streets&lt;/b&gt;: Standard street-focused view&lt;br&gt;&lt;b&gt;Mapbox Outdoors&lt;/b&gt;: Emphasizes outdoor and terrain features&lt;br&gt;&lt;b&gt;Mapbox Light&lt;/b&gt;: Minimalist, bright theme&lt;br&gt;&lt;b&gt;Mapbox Dark&lt;/b&gt;: Minimalist, dark theme&lt;br&gt;&lt;b&gt;Mapbox Navigation Day&lt;/b&gt;: Optimized for daytime navigation&lt;br&gt;&lt;b&gt;Mapbox Navigation Night&lt;/b&gt;: Optimized for nighttime navigation&lt;br&gt;&lt;b&gt;Mapbox Satellite&lt;/b&gt;: Satellite imagery only&lt;br&gt;&lt;b&gt;Mapbox Satellite Streets&lt;/b&gt;: Hybrid satellite imagery with street labels&lt;br&gt;&lt;b&gt;Mapbox Traffic Night&lt;/b&gt;: Dark theme emphasizing traffic conditions&lt;br&gt;&lt;b&gt;Mike's Personalized Style&lt;/b&gt;: Customized hybrid satellite view</source>
+        <translation>&lt;b&gt;Виберіть стиль карти&lt;/b&gt; для «Навігація на openpilot» (NOO):&lt;br&gt;&lt;br&gt;&lt;b&gt;Стандартний openpilot&lt;/b&gt;: Стиль comma.ai за замовчуванням&lt;br&gt;&lt;b&gt;KoiPilot&lt;/b&gt;: Офіційний стиль карти KoiPilot&lt;br&gt;&lt;b&gt;Mapbox Streets&lt;/b&gt;: Стандартний вигляд з акцентом на вулицях&lt;br&gt;&lt;b&gt;Mapbox Outdoors&lt;/b&gt;: Акцент на особливостях місцевості та ландшафту&lt;br&gt;&lt;b&gt;Mapbox Light&lt;/b&gt;: Мінімалістична, світла тема&lt;br&gt;&lt;b&gt;Mapbox Dark&lt;/b&gt;: Мінімалістична, темна тема&lt;br&gt;&lt;b&gt;Mapbox Navigation Day&lt;/b&gt;: Оптимізовано для денної навігації&lt;br&gt;&lt;b&gt;Mapbox Navigation Night&lt;/b&gt;: Оптимізовано для нічної навігації&lt;br&gt;&lt;b&gt;Mapbox Satellite&lt;/b&gt;: Тільки супутникові знімки&lt;br&gt;&lt;b&gt;Mapbox Satellite Streets&lt;/b&gt;: Гібридні супутникові знімки з позначками вулиць&lt;br&gt;&lt;b&gt;Mapbox Traffic Night&lt;/b&gt;: Темна тема, що підкреслює дорожні умови&lt;br&gt;&lt;b&gt;Mike's Personalized Style&lt;/b&gt;: Індивідуальний гібридний супутниковий вигляд</translation>
     </message>
     <message>
         <source>&lt;b&gt;Display the road name at the bottom of the driving screen&lt;/b&gt; using data from "OpenStreetMap (OSM)".</source>
@@ -5073,7 +5073,7 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation>Сховай мапу</translation>
     </message>
     <message>
-        <source>FrogPilot</source>
+        <source>KoiPilot</source>
         <translation>ЖабоПілот</translation>
     </message>
     <message>
@@ -5094,7 +5094,7 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
     </message>
 </context>
 <context>
-    <name>FrogPilotWheelPanel</name>
+    <name>KoiPilotWheelPanel</name>
     <message>
         <source>Distance Button</source>
         <translation>Кнопка відстані</translation>
@@ -5336,8 +5336,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation>openpilot завис 💩</translation>
     </message>
     <message>
-        <source>Please post the "Error Log" in the FrogPilot Discord!</source>
-        <translation>Будь ласка, відправте «Журнал помилок» у FrogPilot Discord!</translation>
+        <source>Please post the "Error Log" in the KoiPilot Discord!</source>
+        <translation>Будь ласка, відправте «Журнал помилок» у KoiPilot Discord!</translation>
     </message>
     <message>
         <source>openpilot crashed</source>
@@ -5463,7 +5463,7 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation>Вихід</translation>
     </message>
     <message>
-        <source>FrogPilot</source>
+        <source>KoiPilot</source>
         <translation>ЖабоПілот</translation>
     </message>
     <message>
@@ -5606,32 +5606,32 @@ This may take up to a minute.</source>
         <translation>Програма</translation>
     </message>
     <message>
-        <source>FrogPilot</source>
+        <source>KoiPilot</source>
         <translation>ЖабоПілот</translation>
     </message>
     <message>
-        <source>Welcome to FrogPilot! Since you're new to openpilot, the "Minimal" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation>Ласкаво просимо до FrogPilot! Оскільки ви новачок в openpilot, було застосовано попереднє налаштування «Мінімальне», але ви можете змінити його в будь-який час за допомогою кнопки «Рівень налаштування»!</translation>
+        <source>Welcome to KoiPilot! Since you're new to openpilot, the "Minimal" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
+        <translation>Ласкаво просимо до KoiPilot! Оскільки ви новачок в openpilot, було застосовано попереднє налаштування «Мінімальне», але ви можете змінити його в будь-який час за допомогою кнопки «Рівень налаштування»!</translation>
     </message>
     <message>
-        <source>Welcome to FrogPilot! Since you're new to FrogPilot, the "Minimal" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation>Ласкаво просимо до FrogPilot! Оскільки ви новачок у FrogPilot, було застосовано попереднє налаштування «Мінімальне», але ви можете змінити його в будь-який час за допомогою кнопки «Рівень налаштування»!</translation>
+        <source>Welcome to KoiPilot! Since you're new to KoiPilot, the "Minimal" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
+        <translation>Ласкаво просимо до KoiPilot! Оскільки ви новачок у KoiPilot, було застосовано попереднє налаштування «Мінімальне», але ви можете змінити його в будь-який час за допомогою кнопки «Рівень налаштування»!</translation>
     </message>
     <message>
-        <source>Since you're fairly new to FrogPilot, the "Minimal" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation>Оскільки ви ще не дуже добре знайомі з FrogPilot, було застосовано попереднє налаштування «Мінімальне», але ви можете змінити його в будь-який час за допомогою кнопки «Рівень налаштування»!</translation>
+        <source>Since you're fairly new to KoiPilot, the "Minimal" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
+        <translation>Оскільки ви ще не дуже добре знайомі з KoiPilot, було застосовано попереднє налаштування «Мінімальне», але ви можете змінити його в будь-який час за допомогою кнопки «Рівень налаштування»!</translation>
     </message>
     <message>
         <source>Since you're experienced with openpilot, the "Standard" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
         <translation>Оскільки ви маєте досвід роботи з openpilot, було застосовано попереднє налаштування «Стандарт», але ви можете змінити його в будь-який час за допомогою кнопки «Рівень налаштування»!</translation>
     </message>
     <message>
-        <source>Since you're experienced with FrogPilot, the "Standard" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation>Оскільки ви маєте досвід роботи з FrogPilot, було застосовано стандартне попереднє налаштування «Standard», але ви можете змінити його в будь-який час за допомогою кнопки «Tuning Level»!</translation>
+        <source>Since you're experienced with KoiPilot, the "Standard" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
+        <translation>Оскільки ви маєте досвід роботи з KoiPilot, було застосовано стандартне попереднє налаштування «Standard», але ви можете змінити його в будь-який час за допомогою кнопки «Tuning Level»!</translation>
     </message>
     <message>
-        <source>Since you're very experienced with FrogPilot, the "Advanced" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation>Оскільки ви маєте великий досвід роботи з FrogPilot, було застосовано попереднє налаштування «Advanced», але ви можете змінити його в будь-який час за допомогою кнопки «Tuning Level»!</translation>
+        <source>Since you're very experienced with KoiPilot, the "Advanced" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
+        <translation>Оскільки ви маєте великий досвід роботи з KoiPilot, було застосовано попереднє налаштування «Advanced», але ви можете змінити його в будь-який час за допомогою кнопки «Tuning Level»!</translation>
     </message>
 </context>
 <context>
@@ -5866,12 +5866,12 @@ This may take up to a minute.</source>
         <translation>Поточна версія</translation>
     </message>
     <message>
-        <source>Automatically Update FrogPilot</source>
-        <translation>Автоматично оновлювати FrogPilot</translation>
+        <source>Automatically Update KoiPilot</source>
+        <translation>Автоматично оновлювати KoiPilot</translation>
     </message>
     <message>
-        <source>FrogPilot will automatically update itself and it's assets when you're offroad and have an active internet connection.</source>
-        <translation>FrogPilot автоматично оновлюватиме себе та свої ресурси, коли ви не в дорозі та маєте активне підключення до Інтернету.</translation>
+        <source>KoiPilot will automatically update itself and it's assets when you're offroad and have an active internet connection.</source>
+        <translation>KoiPilot автоматично оновлюватиме себе та свої ресурси, коли ви не в дорозі та маєте активне підключення до Інтернету.</translation>
     </message>
     <message>
         <source>Download</source>

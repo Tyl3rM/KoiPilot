@@ -3,7 +3,7 @@ name: "Update PR Target Branch"
 on:
   push:
     branches:
-      - FrogPilot-Testing
+      - KoiPilot-Testing
   workflow_dispatch:
 
 permissions:
@@ -13,7 +13,7 @@ env:
   BRANCH_PR_TARGET: ${{ vars.BRANCH_PR_TARGET }}
   GIT_EMAIL: ${{ vars.GIT_EMAIL }}
   GIT_NAME: ${{ vars.GIT_NAME }}
-  SOURCE_BRANCH: FrogPilot-Testing
+  SOURCE_BRANCH: KoiPilot-Testing
 
 concurrency:
   group: update-pr-branch
@@ -45,7 +45,7 @@ jobs:
 
           git switch --detach "$source_ref"
 
-          compile_commit="$(git log --first-parent --format='%H%x09%s' HEAD | awk -F'\t' '$2 == "Compile FrogPilot" { print $1; exit }')"
+          compile_commit="$(git log --first-parent --format='%H%x09%s' HEAD | awk -F'\t' '$2 == "Compile KoiPilot" { print $1; exit }')"
           if [ -n "$compile_commit" ]; then
             git revert --no-commit "$compile_commit"
           fi

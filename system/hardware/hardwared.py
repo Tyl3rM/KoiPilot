@@ -25,7 +25,7 @@ from openpilot.system.hardware.power_monitoring import PowerMonitoring
 from openpilot.system.hardware.fan_controller import TiciFanController
 from openpilot.system.version import terms_version, training_version
 
-from openpilot.frogpilot.common.frogpilot_variables import get_frogpilot_toggles
+from openpilot.koipilot.common.koipilot_variables import get_koipilot_toggles
 
 ThermalStatus = log.DeviceState.ThermalStatus
 NetworkType = log.DeviceState.NetworkType
@@ -165,8 +165,8 @@ def hw_state_thread(end_event, hw_queue):
 
 
 def hardware_thread(end_event, hw_queue) -> None:
-  pm = messaging.PubMaster(['deviceState', 'frogpilotDeviceState'])
-  sm = messaging.SubMaster(["peripheralState", "gpsLocationExternal", "controlsState", "pandaStates", "frogpilotPlan"], poll="pandaStates")
+  pm = messaging.PubMaster(['deviceState', 'koipilotDeviceState'])
+  sm = messaging.SubMaster(["peripheralState", "gpsLocationExternal", "controlsState", "pandaStates", "koipilotPlan"], poll="pandaStates")
 
   count = 0
 
@@ -206,8 +206,8 @@ def hardware_thread(end_event, hw_queue) -> None:
 
   fan_controller = None
 
-  # FrogPilot variables
-  frogpilot_toggles = get_frogpilot_toggles()
+  # KoiPilot variables
+  koipilot_toggles = get_koipilot_toggles()
 
   while not end_event.is_set():
     sm.update(PANDA_STATES_TIMEOUT)
@@ -283,7 +283,7 @@ def hardware_thread(end_event, hw_queue) -> None:
     if fan_controller is not None:
       msg.deviceState.fanSpeedPercentDesired = fan_controller.update(all_comp_temp, onroad_conditions["ignition"])
 
-    if frogpilot_toggles.increase_thermal_limits:
+    if koipilot_toggles.increase_thermal_limits:
       all_comp_temp -= (THERMAL_BANDS[ThermalStatus.danger].min_temp - THERMAL_BANDS[ThermalStatus.red].min_temp)
 
     is_offroad_for_5_min = (started_ts is None) and ((not started_seen) or (off_ts is None) or (time.monotonic() - off_ts > 60 * 5))
@@ -345,8 +345,8 @@ def hardware_thread(end_event, hw_queue) -> None:
       should_start = should_start and all(startup_conditions.values())
 
     # Handle force offroad/onroad
-    should_start |= frogpilot_toggles.force_onroad
-    should_start &= not frogpilot_toggles.force_offroad
+    should_start |= koipilot_toggles.force_onroad
+    should_start &= not koipilot_toggles.force_offroad
 
     if should_start != should_start_prev or (count == 0):
       params.put_bool("IsEngaged", False)
@@ -399,7 +399,7 @@ def hardware_thread(end_event, hw_queue) -> None:
     msg.deviceState.somPowerDrawW = som_power_draw
 
     # Check if we need to shut down
-    if power_monitor.should_shutdown(onroad_conditions["ignition"], in_car, off_ts, started_seen, frogpilot_toggles):
+    if power_monitor.should_shutdown(onroad_conditions["ignition"], in_car, off_ts, started_seen, koipilot_toggles):
       cloudlog.warning(f"shutting device down, offroad since {off_ts}")
       params.put_bool("DoShutdown", True)
 
@@ -413,12 +413,12 @@ def hardware_thread(end_event, hw_queue) -> None:
     msg.deviceState.thermalStatus = thermal_status
     pm.send("deviceState", msg)
 
-    fpmsg = messaging.new_message('frogpilotDeviceState')
+    fpmsg = messaging.new_message('koipilotDeviceState')
 
-    fpmsg.frogpilotDeviceState.freeSpace = round(get_available_bytes(default=32.0 * (2 ** 30)) / (2 ** 30))
-    fpmsg.frogpilotDeviceState.usedSpace = round(get_used_bytes(default=0.0) / (2 ** 30))
+    fpmsg.koipilotDeviceState.freeSpace = round(get_available_bytes(default=32.0 * (2 ** 30)) / (2 ** 30))
+    fpmsg.koipilotDeviceState.usedSpace = round(get_used_bytes(default=0.0) / (2 ** 30))
 
-    pm.send("frogpilotDeviceState", fpmsg)
+    pm.send("koipilotDeviceState", fpmsg)
 
     # Log to statsd
     statlog.gauge("free_space_percent", msg.deviceState.freeSpacePercent)
@@ -464,9 +464,9 @@ def hardware_thread(end_event, hw_queue) -> None:
     count += 1
     should_start_prev = should_start
 
-    # Update FrogPilot variables
-    if sm['frogpilotPlan'].togglesUpdated:
-      frogpilot_toggles = get_frogpilot_toggles()
+    # Update KoiPilot variables
+    if sm['koipilotPlan'].togglesUpdated:
+      koipilot_toggles = get_koipilot_toggles()
 
 def main():
   hw_queue = queue.Queue(maxsize=1)

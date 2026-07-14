@@ -16,9 +16,9 @@ class CarState(CarStateBase):
 
     self.angle_rate_calulator = CanSignalRateCalculator(50)
 
-  def update(self, cp, cp_cam, cp_body, frogpilot_toggles):
+  def update(self, cp, cp_cam, cp_body, koipilot_toggles):
     ret = car.CarState.new_message()
-    fp_ret = custom.FrogPilotCarState.new_message()
+    fp_ret = custom.KoiPilotCarState.new_message()
 
     throttle_msg = cp.vl["Throttle"] if not (self.CP.flags & SubaruFlags.HYBRID) else cp_body.vl["Throttle_Hybrid"]
     ret.gas = throttle_msg["Throttle_Pedal"] / 255.
@@ -119,14 +119,14 @@ class CarState(CarStateBase):
         self.es_status_msg = copy.copy(cp_es_status.vl["ES_Status"])
         self.cruise_control_msg = copy.copy(cp_cruise.vl["CruiseControl"])
 
-      if frogpilot_toggles.subaru_sng:
+      if koipilot_toggles.subaru_sng:
         self.brake_pedal_msg = copy.copy(cp.vl["Brake_Pedal"])
         self.cruise_state = cp_cam.vl["ES_DashStatus"]["Cruise_State"]
 
     if not (self.CP.flags & SubaruFlags.HYBRID):
       self.es_distance_msg = copy.copy(cp_es_distance.vl["ES_Distance"])
 
-      if frogpilot_toggles.subaru_sng:
+      if koipilot_toggles.subaru_sng:
         self.car_follow = cp_es_distance.vl["ES_Distance"]["Car_Follow"]
         self.close_distance = cp_es_distance.vl["ES_Distance"]["Close_Distance"]
         self.throttle_msg = copy.copy(cp.vl["Throttle"])
@@ -135,7 +135,7 @@ class CarState(CarStateBase):
     if self.CP.flags & SubaruFlags.SEND_INFOTAINMENT:
       self.es_infotainment_msg = copy.copy(cp_cam.vl["ES_Infotainment"])
 
-    # FrogPilot CarState functions
+    # KoiPilot CarState functions
     self.lkas_previously_enabled = self.lkas_enabled
     if self.CP.flags & SubaruFlags.PREGLOBAL:
       fp_ret.brakeLights = bool(cp_cam.vl["ES_Brake"]["Cruise_Brake_Lights"])

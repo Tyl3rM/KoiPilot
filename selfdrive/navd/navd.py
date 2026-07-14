@@ -19,7 +19,7 @@ from openpilot.selfdrive.navd.helpers import (Coordinate, coordinate_from_param,
                                     parse_banner_instructions)
 from openpilot.common.swaglog import cloudlog
 
-from openpilot.frogpilot.common.frogpilot_variables import get_frogpilot_toggles
+from openpilot.koipilot.common.koipilot_variables import get_koipilot_toggles
 
 REROUTE_DISTANCE = 25
 MANEUVER_TRANSITION_THRESHOLD = 10
@@ -62,7 +62,7 @@ class RouteEngine:
       self.mapbox_token = self.params.get("MapboxSecretKey", encoding='utf8')
       self.mapbox_host = "https://api.mapbox.com"
 
-    # FrogPilot variables
+    # KoiPilot variables
     self.approaching_intersection = False
     self.approaching_turn = False
 
@@ -71,7 +71,7 @@ class RouteEngine:
     self.stop_coord = []
     self.stop_signal = []
 
-    self.frogpilot_toggles = get_frogpilot_toggles()
+    self.koipilot_toggles = get_koipilot_toggles()
 
   def update(self):
     self.sm.update(0)
@@ -91,9 +91,9 @@ class RouteEngine:
     except Exception:
       cloudlog.exception("navd.failed_to_compute")
 
-    # Update FrogPilot variables
-    if self.sm['frogpilotPlan'].togglesUpdated:
-      self.frogpilot_toggles = get_frogpilot_toggles()
+    # Update KoiPilot variables
+    if self.sm['koipilotPlan'].togglesUpdated:
+      self.koipilot_toggles = get_koipilot_toggles()
 
   def update_location(self):
     location = self.sm['liveLocationKalman']
@@ -233,7 +233,7 @@ class RouteEngine:
         self.route_geometry = []
 
         # Iterate through the steps in self.route to find "stop_sign" and "traffic_light"
-        if self.frogpilot_toggles.conditional_navigation_intersections:
+        if self.koipilot_toggles.conditional_navigation_intersections:
           self.stop_signal = []
           self.stop_coord = []
 
@@ -282,14 +282,14 @@ class RouteEngine:
 
   def send_instruction(self):
     msg = messaging.new_message('navInstruction', valid=True)
-    fp_msg = messaging.new_message('frogpilotNavigation', valid=True)
+    fp_msg = messaging.new_message('koipilotNavigation', valid=True)
 
     if self.step_idx is None:
       msg.valid = False
       self.pm.send('navInstruction', msg)
 
-      fp_msg.frogpilotNavigation.navigationSpeedLimit = 0
-      self.pm.send('frogpilotNavigation', fp_msg)
+      fp_msg.koipilotNavigation.navigationSpeedLimit = 0
+      self.pm.send('koipilotNavigation', fp_msg)
       return
 
     step = self.route[self.step_idx]
@@ -397,7 +397,7 @@ class RouteEngine:
           self.params.remove("NavDestination")
           self.clear_route()
 
-    if self.frogpilot_toggles.conditional_navigation:
+    if self.koipilot_toggles.conditional_navigation:
       v_ego = self.sm['carState'].vEgo
       seconds_to_stop = interp(v_ego, [0, 22.5, 45], [5, 10, 10])
 
@@ -407,20 +407,20 @@ class RouteEngine:
         index = self.stop_signal.index(closest_condition_index)
 
         distance_to_condition = self.last_position.distance_to(self.stop_coord[index])
-        self.approaching_intersection = self.frogpilot_toggles.conditional_navigation_intersections and distance_to_condition < max((seconds_to_stop * v_ego), 25)
+        self.approaching_intersection = self.koipilot_toggles.conditional_navigation_intersections and distance_to_condition < max((seconds_to_stop * v_ego), 25)
       else:
         self.approaching_intersection = False
 
-      self.approaching_turn = self.frogpilot_toggles.conditional_navigation_turns and distance_to_maneuver_along_geometry < max((seconds_to_stop * v_ego), 25)
+      self.approaching_turn = self.koipilot_toggles.conditional_navigation_turns and distance_to_maneuver_along_geometry < max((seconds_to_stop * v_ego), 25)
     else:
       self.approaching_intersection = False
       self.approaching_turn = False
 
-    fp_msg.frogpilotNavigation.approachingIntersection = self.approaching_intersection
-    fp_msg.frogpilotNavigation.approachingTurn = self.approaching_turn
-    fp_msg.frogpilotNavigation.navigationSpeedLimit = self.nav_speed_limit
+    fp_msg.koipilotNavigation.approachingIntersection = self.approaching_intersection
+    fp_msg.koipilotNavigation.approachingTurn = self.approaching_turn
+    fp_msg.koipilotNavigation.navigationSpeedLimit = self.nav_speed_limit
 
-    self.pm.send('frogpilotNavigation', fp_msg)
+    self.pm.send('koipilotNavigation', fp_msg)
 
   def send_route(self):
     coords = []
@@ -472,8 +472,8 @@ class RouteEngine:
 
 
 def main():
-  pm = messaging.PubMaster(['navInstruction', 'navRoute', 'frogpilotNavigation'])
-  sm = messaging.SubMaster(['carState', 'liveLocationKalman', 'managerState', 'frogpilotPlan'])
+  pm = messaging.PubMaster(['navInstruction', 'navRoute', 'koipilotNavigation'])
+  sm = messaging.SubMaster(['carState', 'liveLocationKalman', 'managerState', 'koipilotPlan'])
 
   rk = Ratekeeper(1.0)
   route_engine = RouteEngine(sm, pm)

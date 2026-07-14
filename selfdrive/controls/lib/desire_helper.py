@@ -46,17 +46,17 @@ class DesireHelper:
     self.prev_one_blinker = False
     self.desire = log.Desire.none
 
-    # FrogPilot variables
+    # KoiPilot variables
     self.lane_change_completed = False
 
     self.lane_change_wait_timer = 0
 
-  def update(self, carstate, lateral_active, lane_change_prob, frogpilotPlan, frogpilot_toggles):
+  def update(self, carstate, lateral_active, lane_change_prob, koipilotPlan, koipilot_toggles):
     v_ego = carstate.vEgo
     one_blinker = carstate.leftBlinker != carstate.rightBlinker
-    below_lane_change_speed = v_ego < frogpilot_toggles.minimum_lane_change_speed
+    below_lane_change_speed = v_ego < koipilot_toggles.minimum_lane_change_speed
 
-    if not lateral_active or self.lane_change_timer > LANE_CHANGE_TIME_MAX or not frogpilot_toggles.lane_changes:
+    if not lateral_active or self.lane_change_timer > LANE_CHANGE_TIME_MAX or not koipilot_toggles.lane_changes:
       self.lane_change_state = LaneChangeState.off
       self.lane_change_direction = LaneChangeDirection.none
     else:
@@ -79,11 +79,11 @@ class DesireHelper:
                           (carstate.steeringTorque < 0 and self.lane_change_direction == LaneChangeDirection.right))
 
         if torque_applied:
-          self.lane_change_wait_timer = frogpilot_toggles.lane_change_delay
+          self.lane_change_wait_timer = koipilot_toggles.lane_change_delay
         else:
-          desired_lane_width = frogpilotPlan.laneWidthLeft if carstate.leftBlinker else frogpilotPlan.laneWidthRight
-          lane_available = desired_lane_width >= frogpilot_toggles.lane_detection_width or not frogpilot_toggles.lane_detection
-          torque_applied = lane_available and self.lane_change_wait_timer >= frogpilot_toggles.lane_change_delay and frogpilot_toggles.nudgeless
+          desired_lane_width = koipilotPlan.laneWidthLeft if carstate.leftBlinker else koipilotPlan.laneWidthRight
+          lane_available = desired_lane_width >= koipilot_toggles.lane_detection_width or not koipilot_toggles.lane_detection
+          torque_applied = lane_available and self.lane_change_wait_timer >= koipilot_toggles.lane_change_delay and koipilot_toggles.nudgeless
 
         blindspot_detected = ((carstate.leftBlindspot and self.lane_change_direction == LaneChangeDirection.left) or
                               (carstate.rightBlindspot and self.lane_change_direction == LaneChangeDirection.right))
@@ -93,7 +93,7 @@ class DesireHelper:
           self.lane_change_direction = LaneChangeDirection.none
         elif torque_applied and not blindspot_detected:
           self.lane_change_state = LaneChangeState.laneChangeStarting
-          self.lane_change_completed = frogpilot_toggles.one_lane_change
+          self.lane_change_completed = koipilot_toggles.one_lane_change
           self.lane_change_wait_timer = 0.0
 
       # LaneChangeState.laneChangeStarting
@@ -125,7 +125,7 @@ class DesireHelper:
     self.lane_change_completed &= one_blinker
     self.prev_one_blinker = one_blinker
 
-    if one_blinker and below_lane_change_speed and not carstate.standstill and frogpilot_toggles.use_turn_desires:
+    if one_blinker and below_lane_change_speed and not carstate.standstill and koipilot_toggles.use_turn_desires:
       self.turn_direction = TurnDirection.turnLeft if carstate.leftBlinker else TurnDirection.turnRight
       self.desire = TURN_DESIRES[self.turn_direction]
     else:

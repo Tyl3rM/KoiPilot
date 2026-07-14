@@ -11424,7 +11424,7 @@ static PyObject *__pyx_pf_6common_10params_pyx_6Params_36all_keys(struct __pyx_o
  *   def all_keys(self):
  *     return self.p.allKeys()             # <<<<<<<<<<<<<<
  * 
- *   # FrogPilot variables
+ *   # KoiPilot variables
  */
   __Pyx_XDECREF(__pyx_r);
   __pyx_t_1 = __pyx_convert_vector_to_py_std_3a__3a_string(__pyx_v_self->p->allKeys()); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 164, __pyx_L1_error)
@@ -11454,7 +11454,7 @@ static PyObject *__pyx_pf_6common_10params_pyx_6Params_36all_keys(struct __pyx_o
 
 /* "common/params_pyx.pyx":167
  * 
- *   # FrogPilot variables
+ *   # KoiPilot variables
  *   def get_key_flag(self, key):             # <<<<<<<<<<<<<<
  *     return self.p.getKeyType(self.check_key(key))
  */
@@ -11569,7 +11569,7 @@ static PyObject *__pyx_pf_6common_10params_pyx_6Params_38get_key_flag(struct __p
   __Pyx_RefNannySetupContext("get_key_flag", 1);
 
   /* "common/params_pyx.pyx":168
- *   # FrogPilot variables
+ *   # KoiPilot variables
  *   def get_key_flag(self, key):
  *     return self.p.getKeyType(self.check_key(key))             # <<<<<<<<<<<<<<
  */
@@ -11608,7 +11608,7 @@ static PyObject *__pyx_pf_6common_10params_pyx_6Params_38get_key_flag(struct __p
 
   /* "common/params_pyx.pyx":167
  * 
- *   # FrogPilot variables
+ *   # KoiPilot variables
  *   def get_key_flag(self, key):             # <<<<<<<<<<<<<<
  *     return self.p.getKeyType(self.check_key(key))
  */
@@ -12646,7 +12646,7 @@ static CYTHON_SMALL_CODE int __Pyx_InitCachedConstants(void) {
 
   /* "common/params_pyx.pyx":167
  * 
- *   # FrogPilot variables
+ *   # KoiPilot variables
  *   def get_key_flag(self, key):             # <<<<<<<<<<<<<<
  *     return self.p.getKeyType(self.check_key(key))
  */
@@ -14368,7 +14368,7 @@ if (!__Pyx_RefNanny) {
 
   /* "common/params_pyx.pyx":167
  * 
- *   # FrogPilot variables
+ *   # KoiPilot variables
  *   def get_key_flag(self, key):             # <<<<<<<<<<<<<<
  *     return self.p.getKeyType(self.check_key(key))
  */

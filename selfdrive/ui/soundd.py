@@ -15,7 +15,7 @@ from openpilot.common.swaglog import cloudlog
 
 from openpilot.system import micd
 
-from openpilot.frogpilot.common.frogpilot_variables import ACTIVE_THEME_PATH, ERROR_LOGS_PATH, RANDOM_EVENTS_PATH, get_frogpilot_toggles, params_memory
+from openpilot.koipilot.common.koipilot_variables import ACTIVE_THEME_PATH, ERROR_LOGS_PATH, RANDOM_EVENTS_PATH, get_koipilot_toggles, params_memory
 
 SAMPLE_RATE = 48000
 SAMPLE_BUFFER = 4096 # (approx 100ms)
@@ -28,7 +28,7 @@ AMBIENT_DB = 30 # DB where MIN_VOLUME is applied
 DB_SCALE = 30 # AMBIENT_DB + DB_SCALE is where MAX_VOLUME is applied
 
 AudibleAlert = car.CarControl.HUDControl.AudibleAlert
-FrogPilotAudibleAlert = custom.FrogPilotCarControl.HUDControl.AudibleAlert
+KoiPilotAudibleAlert = custom.KoiPilotCarControl.HUDControl.AudibleAlert
 
 
 sound_list: dict[Any, tuple[str, int | None, float]] = {
@@ -44,21 +44,21 @@ sound_list: dict[Any, tuple[str, int | None, float]] = {
   AudibleAlert.warningSoft: ("warning_soft.wav", None, MAX_VOLUME),
   AudibleAlert.warningImmediate: ("warning_immediate.wav", None, MAX_VOLUME),
 
-  # FrogPilot sounds
-  FrogPilotAudibleAlert.angry: ("angry.wav", 1, MAX_VOLUME),
-  FrogPilotAudibleAlert.continued: ("continued.wav", 1, MAX_VOLUME),
-  FrogPilotAudibleAlert.dejaVu: ("dejaVu.wav", 1, MAX_VOLUME),
-  FrogPilotAudibleAlert.doc: ("doc.wav", 1, MAX_VOLUME),
-  FrogPilotAudibleAlert.fart: ("fart.wav", 1, MAX_VOLUME),
-  FrogPilotAudibleAlert.firefox: ("firefox.wav", 1, MAX_VOLUME),
-  FrogPilotAudibleAlert.goat: ("goat.wav", None, MAX_VOLUME),
-  FrogPilotAudibleAlert.hal9000: ("hal9000.wav", 1, MAX_VOLUME),
-  FrogPilotAudibleAlert.mail: ("mail.wav", 1, MAX_VOLUME),
-  FrogPilotAudibleAlert.nessie: ("nessie.wav", 1, MAX_VOLUME),
-  FrogPilotAudibleAlert.noice: ("noice.wav", 1, MAX_VOLUME),
-  FrogPilotAudibleAlert.startup: ("startup.wav", 1, MAX_VOLUME),
-  FrogPilotAudibleAlert.thisIsFine: ("this_is_fine.wav", 1, MAX_VOLUME),
-  FrogPilotAudibleAlert.uwu: ("uwu.wav", 1, MAX_VOLUME),
+  # KoiPilot sounds
+  KoiPilotAudibleAlert.angry: ("angry.wav", 1, MAX_VOLUME),
+  KoiPilotAudibleAlert.continued: ("continued.wav", 1, MAX_VOLUME),
+  KoiPilotAudibleAlert.dejaVu: ("dejaVu.wav", 1, MAX_VOLUME),
+  KoiPilotAudibleAlert.doc: ("doc.wav", 1, MAX_VOLUME),
+  KoiPilotAudibleAlert.fart: ("fart.wav", 1, MAX_VOLUME),
+  KoiPilotAudibleAlert.firefox: ("firefox.wav", 1, MAX_VOLUME),
+  KoiPilotAudibleAlert.goat: ("goat.wav", None, MAX_VOLUME),
+  KoiPilotAudibleAlert.hal9000: ("hal9000.wav", 1, MAX_VOLUME),
+  KoiPilotAudibleAlert.mail: ("mail.wav", 1, MAX_VOLUME),
+  KoiPilotAudibleAlert.nessie: ("nessie.wav", 1, MAX_VOLUME),
+  KoiPilotAudibleAlert.noice: ("noice.wav", 1, MAX_VOLUME),
+  KoiPilotAudibleAlert.startup: ("startup.wav", 1, MAX_VOLUME),
+  KoiPilotAudibleAlert.thisIsFine: ("this_is_fine.wav", 1, MAX_VOLUME),
+  KoiPilotAudibleAlert.uwu: ("uwu.wav", 1, MAX_VOLUME),
 }
 
 def check_controls_timeout_alert(sm):
@@ -81,7 +81,7 @@ class Soundd:
 
     self.spl_filter_weighted = FirstOrderFilter(0, 2.5, FILTER_DT, initialized=False)
 
-    # FrogPilot variables
+    # KoiPilot variables
     self.openpilot_crashed_played = False
     self.restart_stream = False
 
@@ -92,9 +92,9 @@ class Soundd:
     self.error_log = ERROR_LOGS_PATH / "error.txt"
     self.random_events_directory = RANDOM_EVENTS_PATH / "sounds"
 
-    self.frogpilot_toggles = get_frogpilot_toggles()
+    self.koipilot_toggles = get_koipilot_toggles()
 
-    self.update_frogpilot_sounds()
+    self.update_koipilot_sounds()
 
   def load_sounds(self):
     self.loaded_sounds: dict[int, np.ndarray] = {}
@@ -160,18 +160,18 @@ class Soundd:
 
       params_memory.remove("TestAlert")
     elif not self.openpilot_crashed_played and self.error_log.is_file():
-      if self.frogpilot_toggles.random_events:
-        self.update_alert(FrogPilotAudibleAlert.fart)
+      if self.koipilot_toggles.random_events:
+        self.update_alert(KoiPilotAudibleAlert.fart)
       else:
         self.update_alert(AudibleAlert.prompt)
 
       self.openpilot_crashed_played = True
     elif sm.updated['controlsState']:
       new_alert = sm['controlsState'].alertSound.raw
-      new_frogpilot_alert = sm['frogpilotControlsState'].alertSound.raw
+      new_koipilot_alert = sm['koipilotControlsState'].alertSound.raw
 
-      if new_alert == AudibleAlert.none and new_frogpilot_alert != FrogPilotAudibleAlert.none:
-        new_alert = new_frogpilot_alert
+      if new_alert == AudibleAlert.none and new_koipilot_alert != KoiPilotAudibleAlert.none:
+        new_alert = new_koipilot_alert
 
       self.update_alert(new_alert)
     elif check_controls_timeout_alert(sm):
@@ -196,7 +196,7 @@ class Soundd:
     # sounddevice must be imported after forking processes
     import sounddevice as sd
 
-    sm = messaging.SubMaster(['controlsState', 'microphone', 'frogpilotControlsState', 'frogpilotPlan'])
+    sm = messaging.SubMaster(['controlsState', 'microphone', 'koipilotControlsState', 'koipilotPlan'])
 
     with self.get_stream(sd) as stream:
       rk = Ratekeeper(20)
@@ -208,13 +208,13 @@ class Soundd:
         if sm.updated['microphone'] and self.current_alert == AudibleAlert.none: # only update volume filter when not playing alert
           self.spl_filter_weighted.update(sm["microphone"].soundPressureWeightedDb)
 
-          if self.frogpilot_toggles.alert_volume_controller:
+          if self.koipilot_toggles.alert_volume_controller:
             self.auto_volume = self.calculate_volume(float(self.spl_filter_weighted.x))
             self.current_volume = 0.0
           else:
             self.current_volume = self.calculate_volume(float(self.spl_filter_weighted.x))
 
-        elif self.frogpilot_toggles.alert_volume_controller and self.current_alert in self.volume_map:
+        elif self.koipilot_toggles.alert_volume_controller and self.current_alert in self.volume_map:
           self.current_volume = self.volume_map[self.current_alert]
           if self.current_volume == 1.01:
             self.current_volume = self.auto_volume
@@ -225,11 +225,11 @@ class Soundd:
 
         assert stream.active
 
-        # Update FrogPilot variables
-        if sm['frogpilotPlan'].togglesUpdated or sm['frogpilotPlan'].themeUpdated:
-          self.frogpilot_toggles = get_frogpilot_toggles()
+        # Update KoiPilot variables
+        if sm['koipilotPlan'].togglesUpdated or sm['koipilotPlan'].themeUpdated:
+          self.koipilot_toggles = get_koipilot_toggles()
 
-          self.update_frogpilot_sounds(force_reload=sm['frogpilotPlan'].themeUpdated)
+          self.update_koipilot_sounds(force_reload=sm['koipilotPlan'].themeUpdated)
 
           if self.restart_stream:
             stream.close()
@@ -238,35 +238,35 @@ class Soundd:
 
             self.restart_stream = False
 
-  def update_frogpilot_sounds(self, force_reload=False):
+  def update_koipilot_sounds(self, force_reload=False):
     self.volume_map = {
-      AudibleAlert.engage: self.frogpilot_toggles.engage_volume / 100.0,
-      AudibleAlert.disengage: self.frogpilot_toggles.disengage_volume / 100.0,
-      AudibleAlert.refuse: self.frogpilot_toggles.refuse_volume / 100.0,
+      AudibleAlert.engage: self.koipilot_toggles.engage_volume / 100.0,
+      AudibleAlert.disengage: self.koipilot_toggles.disengage_volume / 100.0,
+      AudibleAlert.refuse: self.koipilot_toggles.refuse_volume / 100.0,
 
-      AudibleAlert.prompt: self.frogpilot_toggles.prompt_volume / 100.0,
-      AudibleAlert.promptRepeat: self.frogpilot_toggles.prompt_volume / 100.0,
-      AudibleAlert.promptDistracted: self.frogpilot_toggles.promptDistracted_volume / 100.0,
+      AudibleAlert.prompt: self.koipilot_toggles.prompt_volume / 100.0,
+      AudibleAlert.promptRepeat: self.koipilot_toggles.prompt_volume / 100.0,
+      AudibleAlert.promptDistracted: self.koipilot_toggles.promptDistracted_volume / 100.0,
 
-      AudibleAlert.warningSoft: self.frogpilot_toggles.warningSoft_volume / 100.0,
-      AudibleAlert.warningImmediate: self.frogpilot_toggles.warningImmediate_volume / 100.0,
+      AudibleAlert.warningSoft: self.koipilot_toggles.warningSoft_volume / 100.0,
+      AudibleAlert.warningImmediate: self.koipilot_toggles.warningImmediate_volume / 100.0,
 
-      FrogPilotAudibleAlert.goat: self.frogpilot_toggles.prompt_volume / 100.0,
-      FrogPilotAudibleAlert.startup: self.frogpilot_toggles.engage_volume / 100.0
+      KoiPilotAudibleAlert.goat: self.koipilot_toggles.prompt_volume / 100.0,
+      KoiPilotAudibleAlert.startup: self.koipilot_toggles.engage_volume / 100.0
     }
 
     for sound in sound_list:
       if sound not in self.volume_map:
         self.volume_map[sound] = 1.01
 
-    if self.frogpilot_toggles.sound_pack != "stock":
+    if self.koipilot_toggles.sound_pack != "stock":
       self.sound_directory = ACTIVE_THEME_PATH / "sounds"
     else:
       self.sound_directory = Path(BASEDIR) / "selfdrive" / "assets" / "sounds"
 
-    if force_reload or self.frogpilot_toggles.sound_pack != self.previous_sound_pack:
+    if force_reload or self.koipilot_toggles.sound_pack != self.previous_sound_pack:
       self.load_sounds()
-      self.previous_sound_pack = self.frogpilot_toggles.sound_pack
+      self.previous_sound_pack = self.koipilot_toggles.sound_pack
       self.restart_stream = True
 
 def main():

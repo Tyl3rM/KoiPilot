@@ -16,7 +16,7 @@
 #include "common/timing.h"
 #include "system/hardware/hw.h"
 
-#include "frogpilot/ui/frogpilot_ui.h"
+#include "koipilot/ui/koipilot_ui.h"
 
 const int UI_BORDER_SIZE = 30;
 const int UI_HEADER_HEIGHT = 420;
@@ -53,7 +53,7 @@ typedef enum UIStatus {
   STATUS_OVERRIDE,
   STATUS_ENGAGED,
 
-  // FrogPilot statuses
+  // KoiPilot statuses
   STATUS_ALWAYS_ON_LATERAL_ACTIVE,
   STATUS_CONDITIONAL_OVERRIDDEN,
   STATUS_EXPERIMENTAL_MODE_ENABLED,
@@ -77,7 +77,7 @@ const QColor bg_colors [] = {
   [STATUS_OVERRIDE] = QColor(0x91, 0x9b, 0x95, 0xf1),
   [STATUS_ENGAGED] = QColor(0x17, 0x86, 0x44, 0xf1),
 
-  // FrogPilot colors
+  // KoiPilot colors
   [STATUS_ALWAYS_ON_LATERAL_ACTIVE] = QColor(0x0a, 0xba, 0xb5, 0xf1),
   [STATUS_CONDITIONAL_OVERRIDDEN] = QColor(0xff, 0xff, 0x00, 0xf1),
   [STATUS_EXPERIMENTAL_MODE_ENABLED] = QColor(0xda, 0x6f, 0x25, 0xf1),
@@ -125,7 +125,7 @@ class UIState : public QObject {
 
 public:
   UIState(QObject* parent = 0);
-  void updateStatus(FrogPilotUIState *fs);
+  void updateStatus(KoiPilotUIState *fs);
   inline bool engaged() const {
     return scene.started && (*sm)["controlsState"].getControlsState().getEnabled();
   }
@@ -146,7 +146,7 @@ public:
   QTransform car_space_transform;
 
 signals:
-  void uiUpdate(const UIState &s, const FrogPilotUIState &fs);
+  void uiUpdate(const UIState &s, const KoiPilotUIState &fs);
   void offroadTransition(bool offroad);
   void primeChanged(bool prime);
   void primeTypeChanged(PrimeType prime_type);
@@ -183,8 +183,8 @@ private:
   FirstOrderFilter brightness_filter;
   QFuture<void> brightness_future;
 
-  void updateBrightness(const UIState &s, const FrogPilotUIState &fs);
-  void updateWakefulness(const UIState &s, const FrogPilotUIState &fs);
+  void updateBrightness(const UIState &s, const KoiPilotUIState &fs);
+  void updateWakefulness(const UIState &s, const KoiPilotUIState &fs);
   void setAwake(bool on);
 
 signals:
@@ -193,22 +193,22 @@ signals:
 
 public slots:
   void resetInteractiveTimeout(int timeout = -1, int timeout_onroad = -1);
-  void update(const UIState &s, const FrogPilotUIState &fs);
+  void update(const UIState &s, const KoiPilotUIState &fs);
 };
 
 Device *device();
 
 void ui_update_params(UIState *s);
 int get_path_length_idx(const cereal::XYZTData::Reader &line, const float path_height);
-void update_model(UIState *s, FrogPilotUIState *fs,
+void update_model(UIState *s, KoiPilotUIState *fs,
                   const cereal::ModelDataV2::Reader &model,
                   const cereal::UiPlan::Reader &plan,
-                  const QJsonObject &frogpilot_toggles);
+                  const QJsonObject &koipilot_toggles);
 void update_dmonitoring(UIState *s, const cereal::DriverStateV2::Reader &driverstate, float dm_fade_state, bool is_rhd);
 void update_leads(UIState *s, const cereal::RadarState::Reader &radar_state, const cereal::XYZTData::Reader &line);
 void update_line_data(const UIState *s, const cereal::XYZTData::Reader &line,
                       float y_off, float z_off, QPolygonF *pvd, int max_idx, bool allow_invert);
 
-// FrogPilot variables
-void update_leads_frogpilot(UIState *s, FrogPilotUIState *fs, const cereal::FrogPilotRadarState::Reader &frogpilot_radar_state, const cereal::XYZTData::Reader &line);
+// KoiPilot variables
+void update_leads_koipilot(UIState *s, KoiPilotUIState *fs, const cereal::KoiPilotRadarState::Reader &koipilot_radar_state, const cereal::XYZTData::Reader &line);
 void update_radar_tracks(capnp::List<cereal::LiveTracks>::Reader &tracks_msg, cereal::XYZTData::Reader line, const UIState &s, const SubMaster &sm);

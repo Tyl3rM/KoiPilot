@@ -14,7 +14,7 @@ from openpilot.common.realtime import config_realtime_process
 from openpilot.common.swaglog import cloudlog
 from openpilot.selfdrive.locationd.helpers import PoseCalibrator, Pose, fft_next_good_size, parabolic_peak_interp
 
-from openpilot.frogpilot.common.frogpilot_variables import get_frogpilot_toggles
+from openpilot.koipilot.common.koipilot_variables import get_koipilot_toggles
 
 BLOCK_SIZE = 100
 BLOCK_NUM = 50
@@ -201,7 +201,7 @@ class LateralLagEstimator:
     self.points = Points(window_len)
     self.block_avg = BlockAverage(self.block_count, self.block_size, valid_blocks, initial_lag)
 
-  def get_msg(self, valid: bool, debug: bool = False, frogpilot_toggles: SimpleNamespace = None) -> capnp._DynamicStructBuilder:
+  def get_msg(self, valid: bool, debug: bool = False, koipilot_toggles: SimpleNamespace = None) -> capnp._DynamicStructBuilder:
     msg = messaging.new_message('liveDelay')
 
     msg.valid = valid
@@ -217,8 +217,8 @@ class LateralLagEstimator:
     else:
       liveDelay.status = log.LiveDelayData.Status.unestimated
 
-    if frogpilot_toggles.use_custom_steerActuatorDelay:
-      liveDelay.lateralDelay = frogpilot_toggles.steerActuatorDelay
+    if koipilot_toggles.use_custom_steerActuatorDelay:
+      liveDelay.lateralDelay = koipilot_toggles.steerActuatorDelay
     elif liveDelay.status == log.LiveDelayData.Status.estimated:
       liveDelay.lateralDelay = valid_mean_lag
     else:
@@ -365,7 +365,7 @@ def main():
   DEBUG = bool(int(os.getenv("DEBUG", "0")))
 
   pm = messaging.PubMaster(['liveDelay'])
-  sm = messaging.SubMaster(['livePose', 'liveCalibration', 'carState', 'controlsState', 'carControl', 'frogpilotPlan'], poll='livePose')
+  sm = messaging.SubMaster(['livePose', 'liveCalibration', 'carState', 'controlsState', 'carControl', 'koipilotPlan'], poll='livePose')
 
   params_reader = Params()
   with car.CarParams.from_bytes(params_reader.get("CarParams", block=True)) as msg:
@@ -376,8 +376,8 @@ def main():
     lag, valid_blocks = initial_lag_params
     lag_learner.reset(lag, valid_blocks)
 
-  # FrogPilot variables
-  frogpilot_toggles = get_frogpilot_toggles()
+  # KoiPilot variables
+  koipilot_toggles = get_koipilot_toggles()
 
   while True:
     sm.update()
@@ -391,13 +391,13 @@ def main():
     # 4Hz driven by livePose
     if sm.frame % 5 == 0:
       lag_learner.update_estimate()
-      lag_msg = lag_learner.get_msg(sm.all_checks(), DEBUG, frogpilot_toggles)
+      lag_msg = lag_learner.get_msg(sm.all_checks(), DEBUG, koipilot_toggles)
       lag_msg_dat = lag_msg.to_bytes()
       pm.send('liveDelay', lag_msg_dat)
 
       if sm.frame % 1200 == 0: # cache every 60 seconds
         params_reader.put_nonblocking("LiveDelay", lag_msg_dat)
 
-    # Update FrogPilot variables
-    if sm['frogpilotPlan'].togglesUpdated:
-      frogpilot_toggles = get_frogpilot_toggles()
+    # Update KoiPilot variables
+    if sm['koipilotPlan'].togglesUpdated:
+      koipilot_toggles = get_koipilot_toggles()

@@ -176,7 +176,7 @@ void MapWindow::updateState(const UIState &s) {
   if (sm.updated("modelV2")) {
     // set path color on change, and show map on rising edge of navigate on openpilot
     bool nav_enabled = sm["modelV2"].getModelV2().getNavEnabled() &&
-                       (sm["controlsState"].getControlsState().getEnabled() || frogpilotUIState()->frogpilot_scene.always_on_lateral_active);
+                       (sm["controlsState"].getControlsState().getEnabled() || koipilotUIState()->koipilot_scene.always_on_lateral_active);
     if (nav_enabled != uiState()->scene.navigate_on_openpilot) {
       if (loaded_once) {
         m_map->setPaintProperty("navLayer", "line-color", getNavPathColor(nav_enabled));
@@ -296,7 +296,7 @@ void MapWindow::updateState(const UIState &s) {
     updateDestinationMarker();
   }
 
-  // FrogPilot variables
+  // KoiPilot variables
 
   // Credit to jakethesnake420
   if (loaded_once && (sm.rcv_frame("uiPlan") != model_rcv_frame)) {
@@ -340,7 +340,7 @@ void MapWindow::updateState(const UIState &s) {
   // Map Styling - Credit goes to OPKR!
   static int previous_map_style = 0;
 
-  int map_style = frogpilotUIState()->frogpilot_toggles.value("map_style").toInt();
+  int map_style = koipilotUIState()->koipilot_toggles.value("map_style").toInt();
   if (map_style != previous_map_style) {
     std::array<std::string, 12> styleUrls = {
       "mapbox://styles/commaai/clkqztk0f00ou01qyhsa5bzpj",     // Stock openpilot
@@ -516,7 +516,7 @@ void MapWindow::updateDestinationMarker() {
   }
 }
 
-// FrogPilot functions
+// KoiPilot functions
 void MapWindow::updateFavoritesMarkers() {
   std::string favorites_param = Params().get("FavoriteDestinations");
   if (favorites_param.empty()) {
