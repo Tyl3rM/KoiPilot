@@ -5,10 +5,10 @@
 
 #include "selfdrive/ui/qt/util.h"
 
-void OnroadAlerts::updateState(const UIState &s, const FrogPilotUIState &fs) {
-  Alert a = getAlert(*(s.sm), *(fs.sm), s.scene.started_frame, fs.frogpilot_toggles);
+void OnroadAlerts::updateState(const UIState &s, const KoiPilotUIState &fs) {
+  Alert a = getAlert(*(s.sm), *(fs.sm), s.scene.started_frame, fs.koipilot_toggles);
   if (!alert.equal(a)) {
-    if (alert.status == cereal::ControlsState::AlertStatus::NORMAL && fs.frogpilot_toggles.value("hide_alerts").toBool()) {
+    if (alert.status == cereal::ControlsState::AlertStatus::NORMAL && fs.koipilot_toggles.value("hide_alerts").toBool()) {
       clear();
     } else {
       alert = a;
@@ -17,8 +17,8 @@ void OnroadAlerts::updateState(const UIState &s, const FrogPilotUIState &fs) {
     }
   }
 
-  // FrogPilot variables
-  sidebarsOpen = fs.frogpilot_scene.sidebars_open;
+  // KoiPilot variables
+  sidebarsOpen = fs.koipilot_scene.sidebars_open;
 }
 
 void OnroadAlerts::clear() {
@@ -28,27 +28,27 @@ void OnroadAlerts::clear() {
   update();
 }
 
-OnroadAlerts::Alert OnroadAlerts::getAlert(const SubMaster &sm, const SubMaster &fpsm, uint64_t started_frame, QJsonObject &frogpilot_toggles) {
+OnroadAlerts::Alert OnroadAlerts::getAlert(const SubMaster &sm, const SubMaster &fpsm, uint64_t started_frame, QJsonObject &koipilot_toggles) {
   const cereal::ControlsState::Reader &cs = sm["controlsState"].getControlsState();
-  const cereal::FrogPilotControlsState::Reader &fpcs = fpsm["frogpilotControlsState"].getFrogpilotControlsState();
+  const cereal::KoiPilotControlsState::Reader &fpcs = fpsm["koipilotControlsState"].getKoipilotControlsState();
   const uint64_t controls_frame = sm.rcv_frame("controlsState");
 
   Alert a = {};
   static QString crash_log_path = "/data/error_logs/error.txt";
   if (QFile::exists(crash_log_path)) {
-    if (frogpilot_toggles.value("random_events").toBool()) {
+    if (koipilot_toggles.value("random_events").toBool()) {
       if (enableFerg) {
         displayFerg = true;
       } else {
         a = {tr("openpilot crashed 💩"),
-             tr("Please post the \"Error Log\" in the FrogPilot Discord!"),
+             tr("Please post the \"Error Log\" in the KoiPilot Discord!"),
              "openpilotCrashedRandomEvent",
              cereal::ControlsState::AlertSize::MID,
              cereal::ControlsState::AlertStatus::CRITICAL};
       }
     } else {
       a = {tr("openpilot crashed"),
-           tr("Please post the \"Error Log\" in the FrogPilot Discord!"),
+           tr("Please post the \"Error Log\" in the KoiPilot Discord!"),
            "openpilotCrashed",
            cereal::ControlsState::AlertSize::MID,
            cereal::ControlsState::AlertStatus::CRITICAL};
@@ -64,7 +64,7 @@ OnroadAlerts::Alert OnroadAlerts::getAlert(const SubMaster &sm, const SubMaster 
     }
   }
 
-  if (!sm.updated("controlsState") && (sm.frame - started_frame) > 5 * UI_FREQ && !frogpilot_toggles.value("force_onroad").toBool()) {
+  if (!sm.updated("controlsState") && (sm.frame - started_frame) > 5 * UI_FREQ && !koipilot_toggles.value("force_onroad").toBool()) {
     const int CONTROLS_TIMEOUT = 5;
     const int controls_missing = (nanos_since_boot() - sm.rcv_time("controlsState")) / 1e9;
 
@@ -122,7 +122,7 @@ void OnroadAlerts::paintEvent(QPaintEvent *event) {
   // draw background + gradient
   p.setPen(Qt::NoPen);
   p.setCompositionMode(QPainter::CompositionMode_SourceOver);
-  p.setBrush(QBrush(frogpilot_alert_colors[static_cast<cereal::FrogPilotControlsState::AlertStatus>(alert.status)]));
+  p.setBrush(QBrush(koipilot_alert_colors[static_cast<cereal::KoiPilotControlsState::AlertStatus>(alert.status)]));
   p.drawRoundedRect(r, radius, radius);
 
   QLinearGradient g(0, r.y(), 0, r.bottom());

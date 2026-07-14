@@ -17,8 +17,8 @@ from openpilot.selfdrive.car.car_helpers import get_car, get_one_can
 from openpilot.selfdrive.car.interfaces import CarInterfaceBase
 from openpilot.selfdrive.controls.lib.events import Events
 
-from openpilot.frogpilot.common.frogpilot_variables import get_frogpilot_toggles, update_frogpilot_toggles
-from openpilot.frogpilot.controls.frogpilot_card import FrogPilotCard
+from openpilot.koipilot.common.koipilot_variables import get_koipilot_toggles, update_koipilot_toggles
+from openpilot.koipilot.controls.koipilot_card import KoiPilotCard
 
 REPLAY = "REPLAY" in os.environ
 
@@ -30,8 +30,8 @@ class Car:
 
   def __init__(self, CI=None):
     self.can_sock = messaging.sub_sock('can', timeout=20)
-    self.sm = messaging.SubMaster(['pandaStates', 'carControl', 'controlsState', 'liveCalibration', 'onroadEvents', 'frogpilotControlsState', 'frogpilotOnroadEvents', 'frogpilotPlan'])
-    self.pm = messaging.PubMaster(['sendcan', 'carState', 'carParams', 'carOutput', 'frogpilotCarState'])
+    self.sm = messaging.SubMaster(['pandaStates', 'carControl', 'controlsState', 'liveCalibration', 'onroadEvents', 'koipilotControlsState', 'koipilotOnroadEvents', 'koipilotPlan'])
+    self.pm = messaging.PubMaster(['sendcan', 'carState', 'carParams', 'carOutput', 'koipilotCarState'])
 
     self.can_rcv_cum_timeout_counter = 0
 
@@ -50,7 +50,7 @@ class Car:
 
       num_pandas = len(messaging.recv_one_retry(self.sm.sock['pandaStates']).pandaStates)
       experimental_long_allowed = self.params.get_bool("ExperimentalLongitudinalEnabled")
-      self.CI, self.CP, FPCP = get_car(self.can_sock, self.pm.sock['sendcan'], experimental_long_allowed, self.params, num_pandas, get_frogpilot_toggles())
+      self.CI, self.CP, FPCP = get_car(self.can_sock, self.pm.sock['sendcan'], experimental_long_allowed, self.params, num_pandas, get_koipilot_toggles())
     else:
       self.CI, self.CP = CI, CI.CP
 
@@ -101,18 +101,18 @@ class Car:
     # card is driven by can recv, expected at 100Hz
     self.rk = Ratekeeper(100, print_delay_threshold=None)
 
-    # FrogPilot variables
-    self.frogpilot_card = FrogPilotCard(self)
+    # KoiPilot variables
+    self.koipilot_card = KoiPilotCard(self)
 
-    self.frogpilot_toggles = get_frogpilot_toggles()
+    self.koipilot_toggles = get_koipilot_toggles()
 
-    if self.frogpilot_toggles.always_on_lateral:
+    if self.koipilot_toggles.always_on_lateral:
       self.CP.alternativeExperience |= ALTERNATIVE_EXPERIENCE.ALWAYS_ON_LATERAL
       self.CP.alternativeExperience |= ALTERNATIVE_EXPERIENCE.DISABLE_DISENGAGE_ON_GAS
 
     fpcp_bytes = FPCP.to_bytes()
-    self.params.put("FrogPilotCarParams", fpcp_bytes)
-    self.params.put_nonblocking("FrogPilotCarParamsPersistent", fpcp_bytes)
+    self.params.put("KoiPilotCarParams", fpcp_bytes)
+    self.params.put_nonblocking("KoiPilotCarParamsPersistent", fpcp_bytes)
 
     # Write CarParams for controls and radard
     cp_bytes = self.CP.to_bytes()
@@ -120,14 +120,14 @@ class Car:
     self.params.put_nonblocking("CarParamsCache", cp_bytes)
     self.params.put_nonblocking("CarParamsPersistent", cp_bytes)
 
-    update_frogpilot_toggles()
+    update_koipilot_toggles()
 
   def state_update(self) -> car.CarState:
     """carState update loop, driven by can"""
 
     # Update carState from CAN
     can_strs = messaging.drain_sock_raw(self.can_sock, wait_for_one=True)
-    CS, FPCS = self.CI.update(self.CC_prev, can_strs, self.frogpilot_toggles)
+    CS, FPCS = self.CI.update(self.CC_prev, can_strs, self.koipilot_toggles)
 
     self.sm.update(0)
 
@@ -140,8 +140,8 @@ class Car:
     if can_rcv_valid and REPLAY:
       self.can_log_mono_time = messaging.log_from_bytes(can_strs[0]).logMonoTime
 
-    # FrogPilot variables
-    FPCS = self.frogpilot_card.update(CS, FPCS, self.sm)
+    # KoiPilot variables
+    FPCS = self.koipilot_card.update(CS, FPCS, self.sm)
 
     return CS, FPCS
 
@@ -158,7 +158,7 @@ class Car:
 
     CS.events = self.events.to_msg()
 
-  def state_publish(self, CS: car.CarState, FPCS: custom.FrogPilotCarState):
+  def state_publish(self, CS: car.CarState, FPCS: custom.KoiPilotCarState):
     """carState and carParams publish loop"""
 
     # carParams - logged every 50 seconds (> 1 per segment)
@@ -182,11 +182,11 @@ class Car:
     cs_send.carState.cumLagMs = -self.rk.remaining * 1000.
     self.pm.send('carState', cs_send)
 
-    # frogpilotCarState
-    fpcs_send = messaging.new_message('frogpilotCarState')
+    # koipilotCarState
+    fpcs_send = messaging.new_message('koipilotCarState')
     fpcs_send.valid = CS.canValid
-    fpcs_send.frogpilotCarState = FPCS
-    self.pm.send('frogpilotCarState', fpcs_send)
+    fpcs_send.koipilotCarState = FPCS
+    self.pm.send('koipilotCarState', fpcs_send)
 
   def controls_update(self, CS: car.CarState, CC: car.CarControl):
     """control update loop, driven by carControl"""
@@ -201,7 +201,7 @@ class Car:
     if self.sm.all_alive(['carControl']):
       # send car controls over can
       now_nanos = self.can_log_mono_time if REPLAY else int(time.monotonic() * 1e9)
-      self.last_actuators_output, can_sends = self.CI.apply(CC, now_nanos, self.frogpilot_toggles)
+      self.last_actuators_output, can_sends = self.CI.apply(CC, now_nanos, self.koipilot_toggles)
       self.pm.send('sendcan', can_list_to_can_capnp(can_sends, msgtype='sendcan', valid=CS.canValid))
 
       self.CC_prev = CC
@@ -226,9 +226,9 @@ class Car:
       self.step()
       self.rk.monitor_time()
 
-      # Update FrogPilot variables
-      if self.sm['frogpilotPlan'].togglesUpdated:
-        self.frogpilot_toggles = get_frogpilot_toggles()
+      # Update KoiPilot variables
+      if self.sm['koipilotPlan'].togglesUpdated:
+        self.koipilot_toggles = get_koipilot_toggles()
 
 def main():
   config_realtime_process(4, Priority.CTRL_HIGH)

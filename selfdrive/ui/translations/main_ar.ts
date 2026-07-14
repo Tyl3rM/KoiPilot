@@ -412,8 +412,8 @@
 <context>
     <name>DriveStats</name>
     <message>
-        <source>FROGPILOT</source>
-        <translation type="gpt-5-generated">FROGPILOT</translation>
+        <source>KOIPILOT</source>
+        <translation type="gpt-5-generated">KOIPILOT</translation>
     </message>
     <message>
         <source>Drives</source>
@@ -467,7 +467,7 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotAnnotatedCameraWidget</name>
+    <name>KoiPilotAnnotatedCameraWidget</name>
     <message>
         <source> m/s²</source>
         <translation type="gpt-5-generated">م/ث²</translation>
@@ -534,7 +534,7 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotConfirmationDialog</name>
+    <name>KoiPilotConfirmationDialog</name>
     <message>
         <source>Reboot required to take effect.</source>
         <translation type="gpt-5-generated">إعادة التشغيل مطلوبة لتصبح التغييرات سارية المفعول.</translation>
@@ -557,7 +557,7 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotDataPanel</name>
+    <name>KoiPilotDataPanel</name>
     <message>
         <source>Delete Driving Data</source>
         <translation type="gpt-5-generated">حذف بيانات القيادة</translation>
@@ -655,12 +655,12 @@
         <translation type="gpt-5-generated">تمت إعادة التسمية!</translation>
     </message>
     <message>
-        <source>FrogPilot Backups</source>
-        <translation type="gpt-5-generated">نسخ FrogPilot الاحتياطية</translation>
+        <source>KoiPilot Backups</source>
+        <translation type="gpt-5-generated">نسخ KoiPilot الاحتياطية</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Create, delete, or restore FrogPilot backups.&lt;/b&gt;</source>
-        <translation type="gpt-5-generated">&lt;b&gt;إنشاء نسخ احتياطية لـ FrogPilot أو حذفها أو استعادتها.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;Create, delete, or restore KoiPilot backups.&lt;/b&gt;</source>
+        <translation type="gpt-5-generated">&lt;b&gt;إنشاء نسخ احتياطية لـ KoiPilot أو حذفها أو استعادتها.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>BACKUP</source>
@@ -691,8 +691,8 @@
         <translation type="gpt-5-generated">تم إنشاء النسخة الاحتياطية!</translation>
     </message>
     <message>
-        <source>Choose a FrogPilot backup to delete</source>
-        <translation type="gpt-5-generated">اختر نسخة احتياطية من FrogPilot لحذفها</translation>
+        <source>Choose a KoiPilot backup to delete</source>
+        <translation type="gpt-5-generated">اختر نسخة احتياطية من KoiPilot لحذفها</translation>
     </message>
     <message>
         <source>Delete this backup?</source>
@@ -743,12 +743,12 @@
         <translation type="gpt-5-generated">اختر نسخة احتياطية لحذفها</translation>
     </message>
     <message>
-        <source>FrogPilot Stats</source>
-        <translation type="gpt-5-generated">إحصائيات FrogPilot</translation>
+        <source>KoiPilot Stats</source>
+        <translation type="gpt-5-generated">إحصائيات KoiPilot</translation>
     </message>
     <message>
-        <source>&lt;b&gt;View your collected FrogPilot stats.&lt;/b&gt;</source>
-        <translation type="gpt-5-generated">&lt;b&gt;عرض إحصاءات FrogPilot التي جُمعت.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;View your collected KoiPilot stats.&lt;/b&gt;</source>
+        <translation type="gpt-5-generated">&lt;b&gt;عرض إحصاءات KoiPilot التي جُمعت.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>RESET</source>
@@ -759,8 +759,8 @@
         <translation type="gpt-5-generated">عرض</translation>
     </message>
     <message>
-        <source>Are you sure you want to reset all of your FrogPilot stats?</source>
-        <translation type="gpt-5-generated">هل أنت متأكد أنك تريد إعادة ضبط جميع إحصاءات FrogPilot الخاصة بك؟</translation>
+        <source>Are you sure you want to reset all of your KoiPilot stats?</source>
+        <translation type="gpt-5-generated">هل أنت متأكد أنك تريد إعادة ضبط جميع إحصاءات KoiPilot الخاصة بك؟</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1000,7 +1000,7 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotDevicePanel</name>
+    <name>KoiPilotDevicePanel</name>
     <message>
         <source>Device Settings</source>
         <translation type="gpt-5-generated">إعدادات الجهاز</translation>
@@ -1182,12 +1182,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically share anonymized driving data with FrogPilot to help improve it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only driving signals are shared: no video, no GPS or location, no VIN, and no identifiers. Turn this off to opt out.</source>
+        <source>&lt;b&gt;Automatically share anonymized driving data with KoiPilot to help improve it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only driving signals are shared: no video, no GPS or location, no VIN, and no identifiers. Turn this off to opt out.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
-    <name>FrogPilotDriveSummary</name>
+    <name>KoiPilotDriveSummary</name>
     <message>
         <source>Random Events Summary</source>
         <translation type="gpt-5-generated">ملخص الأحداث العشوائية</translation>
@@ -1306,7 +1306,7 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotLateralPanel</name>
+    <name>KoiPilotLateralPanel</name>
     <message>
         <source>Advanced Lateral Tuning</source>
         <translation type="gpt-5-generated">الضبط الجانبي المتقدم</translation>
@@ -1597,7 +1597,7 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotLongitudinalPanel</name>
+    <name>KoiPilotLongitudinalPanel</name>
     <message>
         <source>Advanced Longitudinal Tuning</source>
         <translation type="gpt-5-generated">الضبط الطولي المتقدم</translation>
@@ -2664,14 +2664,14 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotManageControl</name>
+    <name>KoiPilotManageControl</name>
     <message>
         <source>MANAGE</source>
         <translation type="gpt-5-generated">إدارة</translation>
     </message>
 </context>
 <context>
-    <name>FrogPilotMapsPanel</name>
+    <name>KoiPilotMapsPanel</name>
     <message>
         <source>Manually</source>
         <translation type="gpt-5-generated">يدويًا</translation>
@@ -2862,7 +2862,7 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotModelPanel</name>
+    <name>KoiPilotModelPanel</name>
     <message>
         <source>Automatically Download New Models</source>
         <translation type="gpt-5-generated">تنزيل النماذج الجديدة تلقائيًا</translation>
@@ -3105,7 +3105,7 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotModelReview</name>
+    <name>KoiPilotModelReview</name>
     <message>
         <source>How would you rate that drive?</source>
         <translation type="gpt-5-generated">كيف تقيم تلك القيادة؟</translation>
@@ -3172,7 +3172,7 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotNavigationPanel</name>
+    <name>KoiPilotNavigationPanel</name>
     <message>
         <source>Manage Your Settings At</source>
         <translation type="gpt-5-generated">إدارة إعداداتك في</translation>
@@ -3238,8 +3238,8 @@
         <translation type="gpt-5-generated">مُكمِّل حدّ السرعة</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked and connected to Wi-Fi, FrogPilot will automatically processes this data into a file to be used with the tool located at "SpeedLimitFiller.frogpilot.download".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the FrogPilot Discord!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;اجمع تلقائيًا حدود السرعة المفقودة أو غير الصحيحة أثناء القيادة&lt;/b&gt; باستخدام حدود السرعة المأخوذة من لوحة العدادات لديك (إذا كانت مدعومة)، وMapbox، و"Navigate on openpilot".&lt;br&gt;&lt;br&gt;عند إيقاف السيارة والاتصال بشبكة Wi‑Fi، سيقوم FrogPilot تلقائيًا بمعالجة هذه البيانات في ملف لاستخدامه مع الأداة الموجودة في "SpeedLimitFiller.frogpilot.download".&lt;br&gt;&lt;br&gt;يمكنك تنزيل هذا الملف من "The Pond" ضمن قائمة "Download Speed Limits".&lt;br&gt;&lt;br&gt;تحتاج إلى دليل خطوة بخطوة؟ زر &lt;b&gt;#speed-limit-filler&lt;/b&gt; في خادم FrogPilot على Discord!</translation>
+        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked and connected to Wi-Fi, KoiPilot will automatically processes this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;اجمع تلقائيًا حدود السرعة المفقودة أو غير الصحيحة أثناء القيادة&lt;/b&gt; باستخدام حدود السرعة المأخوذة من لوحة العدادات لديك (إذا كانت مدعومة)، وMapbox، و"Navigate on openpilot".&lt;br&gt;&lt;br&gt;عند إيقاف السيارة والاتصال بشبكة Wi‑Fi، سيقوم KoiPilot تلقائيًا بمعالجة هذه البيانات في ملف لاستخدامه مع الأداة الموجودة في "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;يمكنك تنزيل هذا الملف من "The Pond" ضمن قائمة "Download Speed Limits".&lt;br&gt;&lt;br&gt;تحتاج إلى دليل خطوة بخطوة؟ زر &lt;b&gt;#speed-limit-filler&lt;/b&gt; في خادم KoiPilot على Discord!</translation>
     </message>
     <message>
         <source>Cancel the speed-limit update?</source>
@@ -3330,19 +3330,19 @@ It will reset in %1 hours and %2 minutes.</source>
         <translation type="gpt-5-generated">أدخل مفتاح Mapbox السري الخاص بك</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked, FrogPilot will automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.frogpilot.com".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the FrogPilot Discord!</source>
+        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked, KoiPilot will automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.com".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
-    <name>FrogPilotOnroadWindow</name>
+    <name>KoiPilotOnroadWindow</name>
     <message>
         <source>FPS: %1 | Min: %2 | Max: %3 | Avg: %4</source>
         <translation type="gpt-5-generated">الإطارات في الثانية: %1 | الأدنى: %2 | الأقصى: %3 | المتوسط: %4</translation>
     </message>
 </context>
 <context>
-    <name>FrogPilotSettingsWindow</name>
+    <name>KoiPilotSettingsWindow</name>
     <message>
         <source>MANAGE</source>
         <translation type="gpt-5-generated">إدارة</translation>
@@ -3408,8 +3408,8 @@ It will reset in %1 hours and %2 minutes.</source>
         <translation type="gpt-5-generated">عناصر التحكم بالقيادة</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Fine-tune custom FrogPilot acceleration, braking, and steering controls.&lt;/b&gt;</source>
-        <translation type="gpt-5-generated">&lt;b&gt;اضبط بدقة عناصر تحكم FrogPilot المخصصة للتسارع والكبح والتوجيه.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;Fine-tune custom KoiPilot acceleration, braking, and steering controls.&lt;/b&gt;</source>
+        <translation type="gpt-5-generated">&lt;b&gt;اضبط بدقة عناصر تحكم KoiPilot المخصصة للتسارع والكبح والتوجيه.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Navigation</source>
@@ -3424,8 +3424,8 @@ It will reset in %1 hours and %2 minutes.</source>
         <translation type="gpt-5-generated">إعدادات النظام</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Manage backups, device settings, screen options, storage, and tools to keep FrogPilot running smoothly.&lt;/b&gt;</source>
-        <translation type="gpt-5-generated">&lt;b&gt;إدارة النسخ الاحتياطية، إعدادات الجهاز، خيارات الشاشة، التخزين، والأدوات للحفاظ على تشغيل FrogPilot بسلاسة.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;Manage backups, device settings, screen options, storage, and tools to keep KoiPilot running smoothly.&lt;/b&gt;</source>
+        <translation type="gpt-5-generated">&lt;b&gt;إدارة النسخ الاحتياطية، إعدادات الجهاز، خيارات الشاشة، التخزين، والأدوات للحفاظ على تشغيل KoiPilot بسلاسة.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Theme and Appearance</source>
@@ -3487,7 +3487,7 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
     </message>
 </context>
 <context>
-    <name>FrogPilotSoundsPanel</name>
+    <name>KoiPilotSoundsPanel</name>
     <message>
         <source>Alert Volume Controller</source>
         <translation type="gpt-5-generated">متحكم مستوى تنبيهات</translation>
@@ -3553,12 +3553,12 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">&lt;b&gt;اضبط مستوى الصوت لأعلى التحذيرات التي تتطلب انتباهًا عاجلًا.&lt;/b&gt;&lt;br&gt;&lt;br&gt;تشمل أمثلة: "افصل فورًا — السائق مشتت"، "افصل فورًا — السائق لا يستجيب".</translation>
     </message>
     <message>
-        <source>FrogPilot Alerts</source>
-        <translation type="gpt-5-generated">تنبيهات FrogPilot</translation>
+        <source>KoiPilot Alerts</source>
+        <translation type="gpt-5-generated">تنبيهات KoiPilot</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Optional FrogPilot alerts&lt;/b&gt; that highlight driving events in a more noticeable way.</source>
-        <translation type="gpt-5-generated">&lt;b&gt;تنبيهات FrogPilot اختيارية&lt;/b&gt; تُبرز أحداث القيادة بطريقة أكثر لفتًا للانتباه.</translation>
+        <source>&lt;b&gt;Optional KoiPilot alerts&lt;/b&gt; that highlight driving events in a more noticeable way.</source>
+        <translation type="gpt-5-generated">&lt;b&gt;تنبيهات KoiPilot اختيارية&lt;/b&gt; تُبرز أحداث القيادة بطريقة أكثر لفتًا للانتباه.</translation>
     </message>
     <message>
         <source>Goat Scream</source>
@@ -3614,7 +3614,7 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
     </message>
 </context>
 <context>
-    <name>FrogPilotThemesPanel</name>
+    <name>KoiPilotThemesPanel</name>
     <message>
         <source>Custom Themes</source>
         <translation type="gpt-5-generated">السمات المخصصة</translation>
@@ -3832,8 +3832,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">المخزون</translation>
     </message>
     <message>
-        <source>FROGPILOT</source>
-        <translation type="gpt-5-generated">FROGPILOT</translation>
+        <source>KOIPILOT</source>
+        <translation type="gpt-5-generated">KOIPILOT</translation>
     </message>
     <message>
         <source>CUSTOM</source>
@@ -3901,14 +3901,14 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
     </message>
 </context>
 <context>
-    <name>FrogPilotUtilitiesPanel</name>
+    <name>KoiPilotUtilitiesPanel</name>
     <message>
         <source>Debug Mode</source>
         <translation type="gpt-5-generated">وضع التصحيح</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Use FrogPilot's developer metrics on your next drive&lt;/b&gt; to diagnose issues and improve bug reports.</source>
-        <translation type="gpt-5-generated">&lt;b&gt;استخدم مقاييس المطوّر في FrogPilot في قيادتك القادمة&lt;/b&gt; لتشخيص المشكلات وتحسين تقارير الأخطاء.</translation>
+        <source>&lt;b&gt;Use KoiPilot's developer metrics on your next drive&lt;/b&gt; to diagnose issues and improve bug reports.</source>
+        <translation type="gpt-5-generated">&lt;b&gt;استخدم مقاييس المطوّر في KoiPilot في قيادتك القادمة&lt;/b&gt; لتشخيص المشكلات وتحسين تقارير الأخطاء.</translation>
     </message>
     <message>
         <source>Flash Panda</source>
@@ -4100,7 +4100,7 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
     </message>
 </context>
 <context>
-    <name>FrogPilotVehiclesPanel</name>
+    <name>KoiPilotVehiclesPanel</name>
     <message>
         <source>Car Make</source>
         <translation type="gpt-5-generated">صانع السيارة</translation>
@@ -4146,8 +4146,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">إعدادات جنرال موتورز</translation>
     </message>
     <message>
-        <source>&lt;b&gt;FrogPilot features for General Motors vehicles.&lt;/b&gt;</source>
-        <translation type="gpt-5-generated">&lt;b&gt;ميزات FrogPilot لمركبات جنرال موتورز.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;KoiPilot features for General Motors vehicles.&lt;/b&gt;</source>
+        <translation type="gpt-5-generated">&lt;b&gt;ميزات KoiPilot لمركبات جنرال موتورز.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>FrogsGoMoo's Experimental Tune</source>
@@ -4178,8 +4178,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">إعدادات Hyundai/Kia/Genesis</translation>
     </message>
     <message>
-        <source>&lt;b&gt;FrogPilot features for Genesis, Hyundai, and Kia vehicles.&lt;/b&gt;</source>
-        <translation type="gpt-5-generated">&lt;b&gt;ميزات FrogPilot لمركبات Genesis وHyundai وKia.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;KoiPilot features for Genesis, Hyundai, and Kia vehicles.&lt;/b&gt;</source>
+        <translation type="gpt-5-generated">&lt;b&gt;ميزات KoiPilot لمركبات Genesis وHyundai وKia.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>comma's New Longitudinal API</source>
@@ -4202,8 +4202,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">إعدادات Toyota/Lexus</translation>
     </message>
     <message>
-        <source>&lt;b&gt;FrogPilot features for Lexus and Toyota vehicles.&lt;/b&gt;</source>
-        <translation type="gpt-5-generated">&lt;b&gt;ميزات FrogPilot لمركبات لكزس وتويوتا.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;KoiPilot features for Lexus and Toyota vehicles.&lt;/b&gt;</source>
+        <translation type="gpt-5-generated">&lt;b&gt;ميزات KoiPilot لمركبات لكزس وتويوتا.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Automatically Lock/Unlock Doors</source>
@@ -4346,8 +4346,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">إعدادات Subaru</translation>
     </message>
     <message>
-        <source>&lt;b&gt;FrogPilot features for Subaru vehicles.&lt;/b&gt;</source>
-        <translation type="gpt-5-generated">&lt;b&gt;ميزات FrogPilot لمركبات سوبارو.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;KoiPilot features for Subaru vehicles.&lt;/b&gt;</source>
+        <translation type="gpt-5-generated">&lt;b&gt;ميزات KoiPilot لمركبات سوبارو.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Stop and Go</source>
@@ -4362,8 +4362,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">إعدادات Acura/Honda</translation>
     </message>
     <message>
-        <source>&lt;b&gt;FrogPilot features for Acura and Honda vehicles.&lt;/b&gt;</source>
-        <translation type="gpt-5-generated">&lt;b&gt;ميزات FrogPilot لمركبات Acura وHonda.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;KoiPilot features for Acura and Honda vehicles.&lt;/b&gt;</source>
+        <translation type="gpt-5-generated">&lt;b&gt;ميزات KoiPilot لمركبات Acura وHonda.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Gentle Following</source>
@@ -4399,7 +4399,7 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
     </message>
 </context>
 <context>
-    <name>FrogPilotVisualsPanel</name>
+    <name>KoiPilotVisualsPanel</name>
     <message>
         <source>Advanced UI Controls</source>
         <translation type="gpt-5-generated">عناصر تحكم واجهة المستخدم المتقدمة</translation>
@@ -4637,8 +4637,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">عناصر واجهة شاشة القيادة</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Custom FrogPilot widgets&lt;/b&gt; for the driving screen.</source>
-        <translation type="gpt-5-generated">&lt;b&gt;عناصر FrogPilot المخصصة&lt;/b&gt; لشاشة القيادة.</translation>
+        <source>&lt;b&gt;Custom KoiPilot widgets&lt;/b&gt; for the driving screen.</source>
+        <translation type="gpt-5-generated">&lt;b&gt;عناصر KoiPilot المخصصة&lt;/b&gt; لشاشة القيادة.</translation>
     </message>
     <message>
         <source>Acceleration Path</source>
@@ -4773,8 +4773,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">نمط الخريطة</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Select the map style&lt;/b&gt; for "Navigate on openpilot" (NOO):&lt;br&gt;&lt;br&gt;&lt;b&gt;Stock openpilot&lt;/b&gt;: Default comma.ai style&lt;br&gt;&lt;b&gt;FrogPilot&lt;/b&gt;: Official FrogPilot map style&lt;br&gt;&lt;b&gt;Mapbox Streets&lt;/b&gt;: Standard street-focused view&lt;br&gt;&lt;b&gt;Mapbox Outdoors&lt;/b&gt;: Emphasizes outdoor and terrain features&lt;br&gt;&lt;b&gt;Mapbox Light&lt;/b&gt;: Minimalist, bright theme&lt;br&gt;&lt;b&gt;Mapbox Dark&lt;/b&gt;: Minimalist, dark theme&lt;br&gt;&lt;b&gt;Mapbox Navigation Day&lt;/b&gt;: Optimized for daytime navigation&lt;br&gt;&lt;b&gt;Mapbox Navigation Night&lt;/b&gt;: Optimized for nighttime navigation&lt;br&gt;&lt;b&gt;Mapbox Satellite&lt;/b&gt;: Satellite imagery only&lt;br&gt;&lt;b&gt;Mapbox Satellite Streets&lt;/b&gt;: Hybrid satellite imagery with street labels&lt;br&gt;&lt;b&gt;Mapbox Traffic Night&lt;/b&gt;: Dark theme emphasizing traffic conditions&lt;br&gt;&lt;b&gt;Mike's Personalized Style&lt;/b&gt;: Customized hybrid satellite view</source>
-        <translation type="gpt-5-generated">&lt;b&gt;اختر نمط الخريطة&lt;/b&gt; لميزة "Navigate on openpilot" (NOO):&lt;br&gt;&lt;br&gt;&lt;b&gt;Stock openpilot&lt;/b&gt;: نمط comma.ai الافتراضي&lt;br&gt;&lt;b&gt;FrogPilot&lt;/b&gt;: النمط الرسمي لخريطة FrogPilot&lt;br&gt;&lt;b&gt;Mapbox Streets&lt;/b&gt;: عرض قياسي يركز على الشوارع&lt;br&gt;&lt;b&gt;Mapbox Outdoors&lt;/b&gt;: يبرز الميزات الخارجية والتضاريس&lt;br&gt;&lt;b&gt;Mapbox Light&lt;/b&gt;: سمة بسيطة ومضيئة&lt;br&gt;&lt;b&gt;Mapbox Dark&lt;/b&gt;: سمة بسيطة ومظلمة&lt;br&gt;&lt;b&gt;Mapbox Navigation Day&lt;/b&gt;: مُحسّن للملاحة نهارًا&lt;br&gt;&lt;b&gt;Mapbox Navigation Night&lt;/b&gt;: مُحسّن للملاحة ليلًا&lt;br&gt;&lt;b&gt;Mapbox Satellite&lt;/b&gt;: صور أقمار صناعية فقط&lt;br&gt;&lt;b&gt;Mapbox Satellite Streets&lt;/b&gt;: صور أقمار صناعية هجينة مع تسميات الشوارع&lt;br&gt;&lt;b&gt;Mapbox Traffic Night&lt;/b&gt;: سمة داكنة تبرز ظروف حركة المرور&lt;br&gt;&lt;b&gt;Mike's Personalized Style&lt;/b&gt;: عرض هجين مخصص لصور الأقمار الصناعية</translation>
+        <source>&lt;b&gt;Select the map style&lt;/b&gt; for "Navigate on openpilot" (NOO):&lt;br&gt;&lt;br&gt;&lt;b&gt;Stock openpilot&lt;/b&gt;: Default comma.ai style&lt;br&gt;&lt;b&gt;KoiPilot&lt;/b&gt;: Official KoiPilot map style&lt;br&gt;&lt;b&gt;Mapbox Streets&lt;/b&gt;: Standard street-focused view&lt;br&gt;&lt;b&gt;Mapbox Outdoors&lt;/b&gt;: Emphasizes outdoor and terrain features&lt;br&gt;&lt;b&gt;Mapbox Light&lt;/b&gt;: Minimalist, bright theme&lt;br&gt;&lt;b&gt;Mapbox Dark&lt;/b&gt;: Minimalist, dark theme&lt;br&gt;&lt;b&gt;Mapbox Navigation Day&lt;/b&gt;: Optimized for daytime navigation&lt;br&gt;&lt;b&gt;Mapbox Navigation Night&lt;/b&gt;: Optimized for nighttime navigation&lt;br&gt;&lt;b&gt;Mapbox Satellite&lt;/b&gt;: Satellite imagery only&lt;br&gt;&lt;b&gt;Mapbox Satellite Streets&lt;/b&gt;: Hybrid satellite imagery with street labels&lt;br&gt;&lt;b&gt;Mapbox Traffic Night&lt;/b&gt;: Dark theme emphasizing traffic conditions&lt;br&gt;&lt;b&gt;Mike's Personalized Style&lt;/b&gt;: Customized hybrid satellite view</source>
+        <translation type="gpt-5-generated">&lt;b&gt;اختر نمط الخريطة&lt;/b&gt; لميزة "Navigate on openpilot" (NOO):&lt;br&gt;&lt;br&gt;&lt;b&gt;Stock openpilot&lt;/b&gt;: نمط comma.ai الافتراضي&lt;br&gt;&lt;b&gt;KoiPilot&lt;/b&gt;: النمط الرسمي لخريطة KoiPilot&lt;br&gt;&lt;b&gt;Mapbox Streets&lt;/b&gt;: عرض قياسي يركز على الشوارع&lt;br&gt;&lt;b&gt;Mapbox Outdoors&lt;/b&gt;: يبرز الميزات الخارجية والتضاريس&lt;br&gt;&lt;b&gt;Mapbox Light&lt;/b&gt;: سمة بسيطة ومضيئة&lt;br&gt;&lt;b&gt;Mapbox Dark&lt;/b&gt;: سمة بسيطة ومظلمة&lt;br&gt;&lt;b&gt;Mapbox Navigation Day&lt;/b&gt;: مُحسّن للملاحة نهارًا&lt;br&gt;&lt;b&gt;Mapbox Navigation Night&lt;/b&gt;: مُحسّن للملاحة ليلًا&lt;br&gt;&lt;b&gt;Mapbox Satellite&lt;/b&gt;: صور أقمار صناعية فقط&lt;br&gt;&lt;b&gt;Mapbox Satellite Streets&lt;/b&gt;: صور أقمار صناعية هجينة مع تسميات الشوارع&lt;br&gt;&lt;b&gt;Mapbox Traffic Night&lt;/b&gt;: سمة داكنة تبرز ظروف حركة المرور&lt;br&gt;&lt;b&gt;Mike's Personalized Style&lt;/b&gt;: عرض هجين مخصص لصور الأقمار الصناعية</translation>
     </message>
     <message>
         <source>Road Name</source>
@@ -4989,8 +4989,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">نسخة openpilot الأصلية</translation>
     </message>
     <message>
-        <source>FrogPilot</source>
-        <translation type="gpt-5-generated">FrogPilot</translation>
+        <source>KoiPilot</source>
+        <translation type="gpt-5-generated">KoiPilot</translation>
     </message>
     <message>
         <source>Mapbox Streets</source>
@@ -5094,7 +5094,7 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
     </message>
 </context>
 <context>
-    <name>FrogPilotWheelPanel</name>
+    <name>KoiPilotWheelPanel</name>
     <message>
         <source>Distance Button</source>
         <translation type="gpt-5-generated">زر المسافة</translation>
@@ -5359,8 +5359,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">تعطّل openpilot</translation>
     </message>
     <message>
-        <source>Please post the "Error Log" in the FrogPilot Discord!</source>
-        <translation type="gpt-5-generated">يرجى نشر "Error Log" في Discord الخاص بـFrogPilot!</translation>
+        <source>Please post the "Error Log" in the KoiPilot Discord!</source>
+        <translation type="gpt-5-generated">يرجى نشر "Error Log" في Discord الخاص بـKoiPilot!</translation>
     </message>
     <message>
         <source>openpilot crashed 💩</source>
@@ -5503,8 +5503,8 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">استعادة</translation>
     </message>
     <message>
-        <source>FrogPilot</source>
-        <translation type="gpt-5-generated">FrogPilot</translation>
+        <source>KoiPilot</source>
+        <translation type="gpt-5-generated">KoiPilot</translation>
     </message>
     <message>
         <source>0 MB</source>
@@ -5618,32 +5618,32 @@ This may take up to a minute.</source>
         <translation type="gpt-5-generated">← رجوع</translation>
     </message>
     <message>
-        <source>FrogPilot</source>
-        <translation type="gpt-5-generated">FrogPilot</translation>
+        <source>KoiPilot</source>
+        <translation type="gpt-5-generated">KoiPilot</translation>
     </message>
     <message>
-        <source>Welcome to FrogPilot! Since you're new to openpilot, the "Minimal" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation type="gpt-5-generated">مرحبًا بك في FrogPilot! بما أنك جديد على openpilot، تم تطبيق الإعداد المسبق "Minimal"، لكن يمكنك تغيير ذلك في أي وقت عبر زر "Tuning Level"!</translation>
+        <source>Welcome to KoiPilot! Since you're new to openpilot, the "Minimal" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
+        <translation type="gpt-5-generated">مرحبًا بك في KoiPilot! بما أنك جديد على openpilot، تم تطبيق الإعداد المسبق "Minimal"، لكن يمكنك تغيير ذلك في أي وقت عبر زر "Tuning Level"!</translation>
     </message>
     <message>
-        <source>Welcome to FrogPilot! Since you're new to FrogPilot, the "Minimal" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation type="gpt-5-generated">مرحبًا بك في FrogPilot! بما أنك جديد في FrogPilot، تم تطبيق إعداد التبديل "Minimal"، لكن يمكنك تغيير ذلك في أي وقت عبر زر "Tuning Level"!</translation>
+        <source>Welcome to KoiPilot! Since you're new to KoiPilot, the "Minimal" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
+        <translation type="gpt-5-generated">مرحبًا بك في KoiPilot! بما أنك جديد في KoiPilot، تم تطبيق إعداد التبديل "Minimal"، لكن يمكنك تغيير ذلك في أي وقت عبر زر "Tuning Level"!</translation>
     </message>
     <message>
-        <source>Since you're fairly new to FrogPilot, the "Minimal" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation type="gpt-5-generated">نظرًا لأنك جديد نسبيًا على FrogPilot، تم تطبيق إعداد التبديل "Minimal"، لكن يمكنك تغييره في أي وقت عبر زر "Tuning Level"!</translation>
+        <source>Since you're fairly new to KoiPilot, the "Minimal" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
+        <translation type="gpt-5-generated">نظرًا لأنك جديد نسبيًا على KoiPilot، تم تطبيق إعداد التبديل "Minimal"، لكن يمكنك تغييره في أي وقت عبر زر "Tuning Level"!</translation>
     </message>
     <message>
         <source>Since you're experienced with openpilot, the "Standard" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
         <translation type="gpt-5-generated">بما أنك خبير في openpilot، تم تطبيق الإعداد المسبق "Standard"، لكن يمكنك تغييره في أي وقت عبر زر "Tuning Level"!</translation>
     </message>
     <message>
-        <source>Since you're experienced with FrogPilot, the "Standard" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation type="gpt-5-generated">بما أنك متمرّسًا مع FrogPilot، فقد تم تطبيق إعداد التبديل "Standard"، لكن يمكنك تغييره في أي وقت عبر زر "Tuning Level"!</translation>
+        <source>Since you're experienced with KoiPilot, the "Standard" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
+        <translation type="gpt-5-generated">بما أنك متمرّسًا مع KoiPilot، فقد تم تطبيق إعداد التبديل "Standard"، لكن يمكنك تغييره في أي وقت عبر زر "Tuning Level"!</translation>
     </message>
     <message>
-        <source>Since you're very experienced with FrogPilot, the "Advanced" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation type="gpt-5-generated">نظرًا لخبرتك الكبيرة مع FrogPilot، تم تطبيق إعداد التبديل "Advanced"، لكن يمكنك تغيير ذلك في أي وقت عبر زر "Tuning Level"!</translation>
+        <source>Since you're very experienced with KoiPilot, the "Advanced" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
+        <translation type="gpt-5-generated">نظرًا لخبرتك الكبيرة مع KoiPilot، تم تطبيق إعداد التبديل "Advanced"، لكن يمكنك تغيير ذلك في أي وقت عبر زر "Tuning Level"!</translation>
     </message>
 </context>
 <context>
@@ -5942,12 +5942,12 @@ This may take up to a minute.</source>
         <translation type="gpt-5-generated">لا يتم تنزيل التحديثات إلا عندما تكون السيارة مطفأة أو في وضع التوقف.</translation>
     </message>
     <message>
-        <source>Automatically Update FrogPilot</source>
-        <translation type="gpt-5-generated">تحديث FrogPilot تلقائيًا</translation>
+        <source>Automatically Update KoiPilot</source>
+        <translation type="gpt-5-generated">تحديث KoiPilot تلقائيًا</translation>
     </message>
     <message>
-        <source>FrogPilot will automatically update itself and it's assets when you're offroad and have an active internet connection.</source>
-        <translation type="gpt-5-generated">سيقوم FrogPilot بتحديث نفسه وأصوله تلقائيًا عندما تكون خارج الطريق وبحالة اتصال إنترنت نشطة.</translation>
+        <source>KoiPilot will automatically update itself and it's assets when you're offroad and have an active internet connection.</source>
+        <translation type="gpt-5-generated">سيقوم KoiPilot بتحديث نفسه وأصوله تلقائيًا عندما تكون خارج الطريق وبحالة اتصال إنترنت نشطة.</translation>
     </message>
     <message>
         <source>This branch must be downloaded before switching. Would you like to download it now?</source>

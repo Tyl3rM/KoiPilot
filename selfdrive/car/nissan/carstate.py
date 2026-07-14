@@ -23,9 +23,9 @@ class CarState(CarStateBase):
     self.prev_distance_button = 0
     self.distance_button = 0
 
-  def update(self, cp, cp_adas, cp_cam, frogpilot_toggles):
+  def update(self, cp, cp_adas, cp_cam, koipilot_toggles):
     ret = car.CarState.new_message()
-    fp_ret = custom.FrogPilotCarState.new_message()
+    fp_ret = custom.KoiPilotCarState.new_message()
 
     self.prev_distance_button = self.distance_button
     self.distance_button = cp.vl["CRUISE_THROTTLE"]["FOLLOW_DISTANCE_BUTTON"]

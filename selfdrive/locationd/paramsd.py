@@ -14,7 +14,7 @@ from openpilot.selfdrive.locationd.models.car_kf import CarKalman, ObservationKi
 from openpilot.selfdrive.locationd.models.constants import GENERATED_DIR
 from openpilot.common.swaglog import cloudlog
 
-from openpilot.frogpilot.common.frogpilot_variables import get_frogpilot_toggles
+from openpilot.koipilot.common.koipilot_variables import get_koipilot_toggles
 
 MAX_ANGLE_OFFSET_DELTA = 20 * DT_MDL  # Max 20 deg/s
 ROLL_MAX_DELTA = math.radians(20.0) * DT_MDL  # 20deg in 1 second is well within curvature limits
@@ -126,7 +126,7 @@ def main():
   REPLAY = bool(int(os.getenv("REPLAY", "0")))
 
   pm = messaging.PubMaster(['liveParameters'])
-  sm = messaging.SubMaster(['liveLocationKalman', 'carState', 'frogpilotPlan'], poll='liveLocationKalman')
+  sm = messaging.SubMaster(['liveLocationKalman', 'carState', 'koipilotPlan'], poll='liveLocationKalman')
 
   params_reader = Params()
   # wait for stats about the car to come in from controls
@@ -184,8 +184,8 @@ def main():
   total_offset_valid = True
   roll_valid = True
 
-  # FrogPilot variables
-  frogpilot_toggles = get_frogpilot_toggles()
+  # KoiPilot variables
+  koipilot_toggles = get_koipilot_toggles()
 
   while True:
     sm.update()
@@ -224,7 +224,7 @@ def main():
       liveParameters = msg.liveParameters
       liveParameters.posenetValid = True
       liveParameters.sensorValid = sensors_valid
-      liveParameters.steerRatio = float(x[States.STEER_RATIO].item() if not frogpilot_toggles.use_custom_steerRatio else frogpilot_toggles.steerRatio)
+      liveParameters.steerRatio = float(x[States.STEER_RATIO].item() if not koipilot_toggles.use_custom_steerRatio else koipilot_toggles.steerRatio)
       liveParameters.stiffnessFactor = float(x[States.STIFFNESS].item())
       liveParameters.roll = roll
       liveParameters.angleOffsetAverageDeg = angle_offset_average
@@ -262,9 +262,9 @@ def main():
 
       pm.send('liveParameters', msg)
 
-    # Update FrogPilot variables
-    if sm['frogpilotPlan'].togglesUpdated:
-      frogpilot_toggles = get_frogpilot_toggles()
+    # Update KoiPilot variables
+    if sm['koipilotPlan'].togglesUpdated:
+      koipilot_toggles = get_koipilot_toggles()
 
 if __name__ == "__main__":
   main()

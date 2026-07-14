@@ -21,7 +21,7 @@ from openpilot.system.hardware.hw import Paths
 from openpilot.system.loggerd.xattr_cache import getxattr, setxattr
 from openpilot.common.swaglog import cloudlog
 
-from openpilot.frogpilot.common.frogpilot_variables import get_frogpilot_toggles
+from openpilot.koipilot.common.koipilot_variables import get_koipilot_toggles
 
 NetworkType = log.DeviceState.NetworkType
 UPLOAD_ATTR_NAME = 'user.upload'
@@ -248,19 +248,19 @@ def main(exit_event: threading.Event = None) -> None:
     cloudlog.info("uploader missing dongle_id")
     raise Exception("uploader can't start without dongle id")
 
-  sm = messaging.SubMaster(['deviceState', 'frogpilotPlan'])
+  sm = messaging.SubMaster(['deviceState', 'koipilotPlan'])
   uploader = Uploader(dongle_id, Paths.log_root())
 
   backoff = 0.1
 
-  # FrogPilot variables
-  frogpilot_toggles = get_frogpilot_toggles()
+  # KoiPilot variables
+  koipilot_toggles = get_koipilot_toggles()
 
   while not exit_event.is_set():
     sm.update(0)
     offroad = params.get_bool("IsOffroad")
     network_type = sm['deviceState'].networkType if not force_wifi else NetworkType.wifi
-    at_home = offroad and network_type in (NetworkType.ethernet, NetworkType.wifi) or not frogpilot_toggles.no_onroad_uploads
+    at_home = offroad and network_type in (NetworkType.ethernet, NetworkType.wifi) or not koipilot_toggles.no_onroad_uploads
     if network_type == NetworkType.none or not at_home:
       if allow_sleep:
         time.sleep(60 if offroad else 5)
@@ -277,9 +277,9 @@ def main(exit_event: threading.Event = None) -> None:
     if allow_sleep:
       time.sleep(backoff + random.uniform(0, backoff))
 
-    # Update FrogPilot variables
-    if sm['frogpilotPlan'].togglesUpdated:
-      frogpilot_toggles = get_frogpilot_toggles()
+    # Update KoiPilot variables
+    if sm['koipilotPlan'].togglesUpdated:
+      koipilot_toggles = get_koipilot_toggles()
 
 if __name__ == "__main__":
   main()

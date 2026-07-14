@@ -91,10 +91,10 @@ class CarController(CarControllerBase):
     self.secoc_prev_reset_counter = 0
     self.secoc_key: bytes = b"00" * 16
 
-    # FrogPilot variables
+    # KoiPilot variables
     self.doors_locked = False
 
-  def update(self, CC, CS, now_nanos, frogpilot_toggles):
+  def update(self, CC, CS, now_nanos, koipilot_toggles):
     actuators = CC.actuators
     stopping = actuators.longControlState == LongCtrlState.stopping
     hud_control = CC.hudControl
@@ -214,7 +214,7 @@ class CarController(CarControllerBase):
     # on entering standstill, send standstill request
     if CS.out.standstill and not self.last_standstill and (self.CP.carFingerprint not in NO_STOP_TIMER_CAR or self.CP.enableGasInterceptor):
       self.standstill_req = True
-    if CS.pcm_acc_status != 8 or frogpilot_toggles.sng_hack:
+    if CS.pcm_acc_status != 8 or koipilot_toggles.sng_hack:
       # pcm entered standstill or it's disabled
       self.standstill_req = False
 
@@ -258,7 +258,7 @@ class CarController(CarControllerBase):
         self.aego.update(a_ego_blended)
         j_ego = (self.aego.x - prev_aego) / (DT_CTRL * 3)
 
-        if frogpilot_toggles.frogsgomoo_tweak:
+        if koipilot_toggles.frogsgomoo_tweak:
           future_t = float(np.interp(CS.out.vEgo, [2., 5.], [0.35, 1.0]))
         else:
           future_t = float(np.interp(CS.out.vEgo, [2., 5.], [0.25, 0.5]))
@@ -297,7 +297,7 @@ class CarController(CarControllerBase):
 
         if self.CP.flags & ToyotaFlags.SECOC.value:
           can_sends.append(toyotacan.create_accel_command(self.packer, 0, pcm_cancel_cmd, self.permit_braking, self.standstill_req, lead,
-                                                          CS.acc_type, fcw_alert, self.distance_button, frogpilot_toggles.reverse_cruise_increase))
+                                                          CS.acc_type, fcw_alert, self.distance_button, koipilot_toggles.reverse_cruise_increase))
 
           acc_cmd_2 = toyotacan.create_accel_command_2(self.packer, pcm_accel_cmd)
           acc_cmd_2 = add_mac(self.secoc_key,
@@ -310,7 +310,7 @@ class CarController(CarControllerBase):
           self.secoc_acc_message_counter += 1
         else:
           can_sends.append(toyotacan.create_accel_command(self.packer, pcm_accel_cmd, pcm_cancel_cmd, self.permit_braking, self.standstill_req, lead,
-                                                          CS.acc_type, fcw_alert, self.distance_button, frogpilot_toggles.reverse_cruise_increase))
+                                                          CS.acc_type, fcw_alert, self.distance_button, koipilot_toggles.reverse_cruise_increase))
 
         self.accel = pcm_accel_cmd
 
@@ -320,7 +320,7 @@ class CarController(CarControllerBase):
         if self.CP.carFingerprint in UNSUPPORTED_DSU_CAR:
           can_sends.append(toyotacan.create_acc_cancel_command(self.packer))
         else:
-          can_sends.append(toyotacan.create_accel_command(self.packer, 0, pcm_cancel_cmd, True, False, lead, CS.acc_type, False, self.distance_button, frogpilot_toggles.reverse_cruise_increase))
+          can_sends.append(toyotacan.create_accel_command(self.packer, 0, pcm_cancel_cmd, True, False, lead, CS.acc_type, False, self.distance_button, koipilot_toggles.reverse_cruise_increase))
 
     # *** hud ui ***
     if self.CP.carFingerprint != CAR.TOYOTA_PRIUS_V:
@@ -359,13 +359,13 @@ class CarController(CarControllerBase):
     new_actuators.steeringAngleDeg = self.last_angle
     new_actuators.accel = float(self.accel)
 
-    # FrogPilot Toyota carcontroller functions
+    # KoiPilot Toyota carcontroller functions
     if not self.doors_locked and CS.out.gearShifter != PARK:
-      if frogpilot_toggles.lock_doors:
+      if koipilot_toggles.lock_doors:
         can_sends.append(make_can_msg(0x750, LOCK_CMD, 0))
       self.doors_locked = True
     elif self.doors_locked and CS.out.gearShifter == PARK:
-      if frogpilot_toggles.unlock_doors:
+      if koipilot_toggles.unlock_doors:
         can_sends.append(make_can_msg(0x750, UNLOCK_CMD, 0))
       self.doors_locked = False
 

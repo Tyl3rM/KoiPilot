@@ -13,9 +13,9 @@
 #include "selfdrive/ui/qt/maps/map_settings.h"
 #endif
 
-#include "frogpilot/ui/qt/widgets/drive_stats.h"
-#include "frogpilot/ui/qt/widgets/drive_summary.h"
-#include "frogpilot/ui/qt/widgets/model_reviewer.h"
+#include "koipilot/ui/qt/widgets/drive_stats.h"
+#include "koipilot/ui/qt/widgets/drive_summary.h"
+#include "koipilot/ui/qt/widgets/model_reviewer.h"
 
 // HomeWindow: the container for the offroad and onroad UIs
 
@@ -52,7 +52,7 @@ HomeWindow::HomeWindow(QWidget* parent) : QWidget(parent) {
   QObject::connect(uiState(), &UIState::offroadTransition, this, &HomeWindow::offroadTransition);
   QObject::connect(uiState(), &UIState::offroadTransition, sidebar, &Sidebar::offroadTransition);
 
-  // FrogPilot variables
+  // KoiPilot variables
   developer_sidebar = new DeveloperSidebar(this);
   main_layout->addWidget(developer_sidebar);
   developer_sidebar->setVisible(false);
@@ -66,7 +66,7 @@ void HomeWindow::showMapPanel(bool show) {
   onroad->showMapPanel(show);
 }
 
-void HomeWindow::updateState(const UIState &s, const FrogPilotUIState &fs) {
+void HomeWindow::updateState(const UIState &s, const KoiPilotUIState &fs) {
   const SubMaster &sm = *(s.sm);
 
   // switch to the generic robot UI
@@ -75,30 +75,30 @@ void HomeWindow::updateState(const UIState &s, const FrogPilotUIState &fs) {
     slayout->setCurrentWidget(body);
   }
 
-  // FrogPilot variables
+  // KoiPilot variables
   if (s.scene.started) {
-    if (fs.frogpilot_scene.driver_camera_timer >= UI_FREQ / 2) {
+    if (fs.koipilot_scene.driver_camera_timer >= UI_FREQ / 2) {
       showDriverView(true, true);
     } else {
       if (driver_view->isVisible()) {
-        sidebar->setVisible(params.getBool("Sidebar") || frogpilotUIState()->frogpilot_toggles.value("debug_mode").toBool());
+        sidebar->setVisible(params.getBool("Sidebar") || koipilotUIState()->koipilot_toggles.value("debug_mode").toBool());
         slayout->setCurrentWidget(onroad);
       }
 
-      if (fs.frogpilot_scene.map_open) {
+      if (fs.koipilot_scene.map_open) {
         showSidebar(false);
       }
 
-      developer_sidebar->setVisible(fs.frogpilot_toggles.value("developer_sidebar").toBool());
+      developer_sidebar->setVisible(fs.koipilot_toggles.value("developer_sidebar").toBool());
 
-      frogpilotUIState()->frogpilot_scene.sidebars_open = developer_sidebar->isVisible() && sidebar->isVisible();
+      koipilotUIState()->koipilot_scene.sidebars_open = developer_sidebar->isVisible() && sidebar->isVisible();
     }
   }
 }
 
 void HomeWindow::offroadTransition(bool offroad) {
   body->setEnabled(false);
-  sidebar->setVisible(offroad || params.getBool("Sidebar") || frogpilotUIState()->frogpilot_toggles.value("debug_mode").toBool());
+  sidebar->setVisible(offroad || params.getBool("Sidebar") || koipilotUIState()->koipilot_toggles.value("debug_mode").toBool());
   if (offroad) {
     developer_sidebar->setVisible(false);
 
@@ -192,25 +192,25 @@ OffroadHome::OffroadHome(QWidget* parent) : QFrame(parent) {
 #endif
     left_widget->addWidget(new DriveStats);
 
-    FrogPilotDriveSummary *drive_summary = new FrogPilotDriveSummary(this);
+    KoiPilotDriveSummary *drive_summary = new KoiPilotDriveSummary(this);
     left_widget->addWidget(drive_summary);
 
-    FrogPilotModelReview *model_review = new FrogPilotModelReview(this);
+    KoiPilotModelReview *model_review = new KoiPilotModelReview(this);
     left_widget->addWidget(model_review);
 
     left_widget->setStyleSheet("border-radius: 10px;");
     left_widget->setCurrentIndex(1);
 
-    connect(drive_summary, &FrogPilotDriveSummary::panelClosed, [=]() {
+    connect(drive_summary, &KoiPilotDriveSummary::panelClosed, [=]() {
       left_widget->setCurrentIndex(1);
     });
-    connect(model_review, &FrogPilotModelReview::driveRated, [=]() {
+    connect(model_review, &KoiPilotModelReview::driveRated, [=]() {
       left_widget->setCurrentIndex(2);
     });
     connect(uiState(), &UIState::offroadTransition, [=](bool offroad) {
       static bool previouslyOnroad = false;
       if (offroad && previouslyOnroad) {
-        if (frogpilotUIState()->frogpilot_scene.started_timer > 15 * 60 * UI_FREQ && frogpilotUIState()->frogpilot_toggles.value("model_randomizer").toBool()) {
+        if (koipilotUIState()->koipilot_scene.started_timer > 15 * 60 * UI_FREQ && koipilotUIState()->koipilot_toggles.value("model_randomizer").toBool()) {
           left_widget->setCurrentIndex(3);
         } else {
           left_widget->setCurrentIndex(2);
@@ -240,17 +240,17 @@ OffroadHome::OffroadHome(QWidget* parent) : QFrame(parent) {
 
     right_widget->addWidget(default_right);
 
-    FrogPilotDriveSummary *random_events_summary = new FrogPilotDriveSummary(this, true);
+    KoiPilotDriveSummary *random_events_summary = new KoiPilotDriveSummary(this, true);
     right_widget->addWidget(random_events_summary);
 
     right_widget->setCurrentIndex(0);
 
-    connect(random_events_summary, &FrogPilotDriveSummary::panelClosed, [=]() {
+    connect(random_events_summary, &KoiPilotDriveSummary::panelClosed, [=]() {
       right_widget->setCurrentIndex(0);
     });
     connect(uiState(), &UIState::offroadTransition, [=](bool offroad) {
       static bool previouslyOnroad = false;
-      if (offroad && previouslyOnroad && frogpilotUIState()->frogpilot_toggles.value("random_events").toBool()) {
+      if (offroad && previouslyOnroad && koipilotUIState()->koipilot_toggles.value("random_events").toBool()) {
         right_widget->setCurrentIndex(1);
       }
       previouslyOnroad = !offroad;
@@ -306,7 +306,7 @@ void OffroadHome::refresh() {
   date->setText(QLocale(uiState()->language.mid(5)).toString(QDateTime::currentDateTime(), "dddd, MMMM d"));
   date->setVisible(util::system_time_valid());
 
-  version->setText(getBrand() + " v" + getVersion().left(14).trimmed() + " - " + processModelName(frogpilotUIState()->frogpilot_toggles.value("model_name").toString()));
+  version->setText(getBrand() + " v" + getVersion().left(14).trimmed() + " - " + processModelName(koipilotUIState()->koipilot_toggles.value("model_name").toString()));
 
   bool updateAvailable = update_widget->refresh();
   int alerts = alerts_widget->refresh();

@@ -12,7 +12,7 @@ class ExperimentalButton : public QPushButton {
 
 public:
   explicit ExperimentalButton(QWidget *parent = 0);
-  void updateState(const UIState &s, const FrogPilotUIState &fs, const QJsonObject &frogpilot_toggles);
+  void updateState(const UIState &s, const KoiPilotUIState &fs, const QJsonObject &koipilot_toggles);
 
 private:
   void paintEvent(QPaintEvent *event) override;
@@ -24,7 +24,7 @@ private:
   bool experimental_mode;
   bool engageable;
 
-  // FrogPilot variables
+  // KoiPilot variables
   void showEvent(QShowEvent *event) override;
   void updateBackgroundColor();
   void updateTheme();
@@ -49,7 +49,7 @@ class MapSettingsButton : public QPushButton {
 public:
   explicit MapSettingsButton(QWidget *parent = 0);
 
-  // FrogPilot variables
+  // KoiPilot variables
   bool road_name_ui;
 
 private:

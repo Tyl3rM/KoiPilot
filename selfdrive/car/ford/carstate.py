@@ -38,9 +38,9 @@ class CarState(CarStateBase):
     self.prev_distance_button = 0
     self.distance_button = 0
 
-  def update(self, cp, cp_cam, frogpilot_toggles):
+  def update(self, cp, cp_cam, koipilot_toggles):
     ret = car.CarState.new_message()
-    fp_ret = custom.FrogPilotCarState.new_message()
+    fp_ret = custom.KoiPilotCarState.new_message()
 
     # Occasionally on startup, the ABS module recalibrates the steering pinion offset, so we need to block engagement
     # The vehicle usually recovers out of this state within a minute of normal driving
@@ -141,7 +141,7 @@ class CarState(CarStateBase):
     self.acc_tja_status_stock_values = cp_cam.vl["ACCDATA_3"]
     self.lkas_status_stock_values = cp_cam.vl["IPMA_Data"]
 
-    # FrogPilot CarState functions
+    # KoiPilot CarState functions
     if self.CP.flags & FordFlags.CANFD:
       fp_ret.dashboardSpeedLimit = calculate_speed_limit(cp_cam)
 

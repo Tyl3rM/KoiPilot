@@ -34,7 +34,7 @@ public:
   void setMinLength(int length);
   void show();
 
-  // FrogPilot widgets
+  // KoiPilot widgets
   void setMaxLength(int length);
 
 private:
@@ -46,10 +46,10 @@ private:
   QVBoxLayout *main_layout;
   QPushButton *eye_btn;
 
-  // FrogPilot widgets
+  // KoiPilot widgets
   void updateMaxLengthSublabel(const QString &text);
 
-  // FrogPilot variables
+  // KoiPilot variables
   int maxLength;
 
 private slots:

@@ -64,7 +64,7 @@ private:
   DestinationWidget *work_widget;
   std::vector<DestinationWidget *> widgets;
 
-  // FrogPilot variables
+  // KoiPilot variables
   Params params;
 
   QLabel *subtitle;

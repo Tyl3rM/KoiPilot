@@ -25,7 +25,7 @@ public:
 protected:
   void showEvent(QShowEvent *event) override;
 
-  // FrogPilot widgets
+  // KoiPilot widgets
   void hideEvent(QHideEvent *event) override;
 
 signals:
@@ -34,7 +34,7 @@ signals:
   void showDriverView();
   void expandToggleDescription(const QString &param);
 
-  // FrogPilot signals
+  // KoiPilot signals
   void closePanel();
   void closeSubPanel();
   void closeSubSubPanel();
@@ -48,7 +48,7 @@ private:
   QButtonGroup *nav_btns;
   QStackedWidget *panel_widget;
 
-  // FrogPilot variables
+  // KoiPilot variables
   bool panelOpen;
   bool subPanelOpen;
   bool subSubPanelOpen;
@@ -84,7 +84,7 @@ public:
   void showEvent(QShowEvent *event) override;
 
 signals:
-  // FrogPilot signals
+  // KoiPilot signals
   void updateMetric(bool metric, bool bootRun=false);
 
 public slots:

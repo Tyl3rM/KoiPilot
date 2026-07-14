@@ -3,7 +3,7 @@
 #include "selfdrive/ui/qt/onroad/alerts.h"
 #include "selfdrive/ui/qt/onroad/annotated_camera.h"
 
-#include "frogpilot/ui/qt/onroad/frogpilot_onroad.h"
+#include "koipilot/ui/qt/onroad/koipilot_onroad.h"
 
 class OnroadWindow : public QWidget {
   Q_OBJECT
@@ -26,13 +26,13 @@ private:
   QWidget *map = nullptr;
   QHBoxLayout* split;
 
-  // FrogPilot variables
+  // KoiPilot variables
   void resizeEvent(QResizeEvent *event);
 
-  FrogPilotOnroadWindow *frogpilot_onroad;
+  KoiPilotOnroadWindow *koipilot_onroad;
 
 private slots:
   void offroadTransition(bool offroad);
   void primeChanged(bool prime);
-  void updateState(const UIState &s, const FrogPilotUIState &fs);
+  void updateState(const UIState &s, const KoiPilotUIState &fs);
 };

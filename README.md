@@ -53,30 +53,30 @@ We have detailed instructions for [how to install the harness and device in a ca
 
 <div align="center" style="text-align: center;">
 
-<h1>FrogPilot 🐸</h1>
+<h1>KoiPilot 🐸</h1>
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/FrogAi/FrogPilot)
-[![Discord](https://img.shields.io/discord/1137853399715549214?label=Discord)](https://discord.frogpilot.com)
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-July%204th%2C%202026-brightgreen)](https://github.com/FrogAi/FrogPilot/releases/latest)
-[![Wiki](https://img.shields.io/badge/Wiki-FrogPilot-blue?logo=wiki)](https://frogpilot.com/wiki/)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/FrogAi/KoiPilot)
+[![Discord](https://img.shields.io/discord/1137853399715549214?label=Discord)](https://discord.koipilot.com)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-July%204th%2C%202026-brightgreen)](https://github.com/FrogAi/KoiPilot/releases/latest)
+[![Wiki](https://img.shields.io/badge/Wiki-KoiPilot-blue?logo=wiki)](https://koipilot.com/wiki/)
 
 </div>
 
 ------
 
-**FrogPilot** is a custom, community-driven, frog-themed fork of openpilot that grows and improves through the ideas and contributions of its users. It offers exciting new features and cutting-edge experiments that often arrive long before official releases. As an unofficial and highly experimental version of openpilot, **FrogPilot** should *always* be used with caution!
+**KoiPilot** is a custom, community-driven, frog-themed fork of openpilot that grows and improves through the ideas and contributions of its users. It offers exciting new features and cutting-edge experiments that often arrive long before official releases. As an unofficial and highly experimental version of openpilot, **KoiPilot** should *always* be used with caution!
 
-openpilot vs **FrogPilot**
+openpilot vs **KoiPilot**
 ------
 
 #### Community
-| Feature | openpilot | **FrogPilot** |
+| Feature | openpilot | **KoiPilot** |
 |---------|:---------:|:---------:|
 | A Welcoming Community | ❌ | ✅ |
 | Erich / Primary Moderators / 🦇 | ✅ | ❌ |
 
 #### Core Features
-| Feature | openpilot | **FrogPilot** |
+| Feature | openpilot | **KoiPilot** |
 |---------|:---------:|:---------:|
 | Always On Lateral (Steering) | ❌ | ✅ |
 | Blind Spot Integration | ✅ | ✅ |
@@ -89,7 +89,7 @@ openpilot vs **FrogPilot**
 | Weather Detection | ❌ | ✅ |
 
 #### Device & Hardware
-| Feature | openpilot | **FrogPilot** |
+| Feature | openpilot | **KoiPilot** |
 |---------|:---------:|:---------:|
 | Advanced Volume Controller | ❌ | ✅ |
 | Automatic Version Backups | ❌ | ✅ |
@@ -100,7 +100,7 @@ openpilot vs **FrogPilot**
 | ZSS Support | ❌ | ✅ |
 
 #### Gas/Brake
-| Feature | openpilot | **FrogPilot** |
+| Feature | openpilot | **KoiPilot** |
 |---------|:---------:|:---------:|
 | Adaptive Cruise Control (ACC) | ✅ | ✅ |
 | Advanced Live Tuning | ❌ | ✅ |
@@ -110,7 +110,7 @@ openpilot vs **FrogPilot**
 | Smoother Human-Like Braking | ❌ | ✅ |
 
 #### Steering
-| Feature | openpilot | **FrogPilot** |
+| Feature | openpilot | **KoiPilot** |
 |---------|:---------:|:---------:|
 | Advanced Live Tuning | ❌ | ✅ |
 | Automatic Lane Changes | ❌ | ✅ |
@@ -156,15 +156,15 @@ With **"Driving Personalities"**, you choose how the vehicle behaves with four a
 - **Standard:** Useful for a balanced, all-purpose driving  
 - **Relaxed:** A smoother driving experience with larger following distance gaps  
 
-Each profile can be fine-tuned to change the desired following distance, acceleration, and braking style letting you shape **FrogPilot**'s behavior to match your own driving preferences! Profiles can be switched instantly using the following distance button on the steering wheel, while **"Traffic Mode"** can be enabled by simply holding down the following distance button.
+Each profile can be fine-tuned to change the desired following distance, acceleration, and braking style letting you shape **KoiPilot**'s behavior to match your own driving preferences! Profiles can be switched instantly using the following distance button on the steering wheel, while **"Traffic Mode"** can be enabled by simply holding down the following distance button.
 
 ---
 
 ### 📏 Speed Limit Controller (SLC)
 
-With **"Speed Limit Controller"**, **FrogPilot** automatically adapts to the road's posted speed using information from downloaded **["OpenStreetMap"](https://www.openstreetmap.org)** maps, online **["Mapbox"](https://www.mapbox.com)** data, and the vehicle's dashboard (if supported).
+With **"Speed Limit Controller"**, **KoiPilot** automatically adapts to the road's posted speed using information from downloaded **["OpenStreetMap"](https://www.openstreetmap.org)** maps, online **["Mapbox"](https://www.mapbox.com)** data, and the vehicle's dashboard (if supported).
 
-Offsets let you fine-tune how closely **FrogPilot** follows posted limits across different speed ranges allowing you to cruise slightly above or below for a more natural driving experience. If no speed limit is available, you can choose whether **FrogPilot** drives at the set speed, falls back to the last known speed limit, or uses **"Experimental Mode"** to estimate one with the driving model.
+Offsets let you fine-tune how closely **KoiPilot** follows posted limits across different speed ranges allowing you to cruise slightly above or below for a more natural driving experience. If no speed limit is available, you can choose whether **KoiPilot** drives at the set speed, falls back to the last known speed limit, or uses **"Experimental Mode"** to estimate one with the driving model.
 
 Maps can be downloaded directly in settings and updated automatically on a schedule ensuring your device always has the latest speed limits!
 
@@ -174,7 +174,7 @@ Maps can be downloaded directly in settings and updated automatically on a sched
 
 ### 🎨 Themes
 
-With **"Themes"**, you can personalize **FrogPilot**'s driving screen to make it uniquely yours! Choose from:
+With **"Themes"**, you can personalize **KoiPilot**'s driving screen to make it uniquely yours! Choose from:
 
 - **Color Schemes**
 - **Icon Packs**
@@ -182,11 +182,11 @@ With **"Themes"**, you can personalize **FrogPilot**'s driving screen to make it
 - **Turn Signal Animations**
 - **Steering Wheel Icons**
 
-Enjoy pre-existing **FrogPilot** and seasonal holiday themes, or you can create your own with the **"Theme Maker"** and even share them with the community! For extra fun, enable features like the Mario Kart–style **"Rainbow Path"** or **"Random Events"** that add playful visual effects while you drive!
+Enjoy pre-existing **KoiPilot** and seasonal holiday themes, or you can create your own with the **"Theme Maker"** and even share them with the community! For extra fun, enable features like the Mario Kart–style **"Rainbow Path"** or **"Random Events"** that add playful visual effects while you drive!
 
 ---
 
-And lots more! From safety enhancements to personalization options, **FrogPilot** continues to evolve with features that put you in control. Check it out today for yourself!
+And lots more! From safety enhancements to personalization options, **KoiPilot** continues to evolve with features that put you in control. Check it out today for yourself!
 
 ---
 
@@ -194,36 +194,36 @@ And lots more! From safety enhancements to personalization options, **FrogPilot*
 ------
 | Branch                     | Install&nbsp;URL          | Description                                            | Recommended&nbsp;For     |
 |----------------------------|---------------------------|--------------------------------------------------------|--------------------------|
-| FrogPilot                  | frogpilot.download        | The main release branch.                               | Everyone                 |
-| FrogPilot&#8209;Staging    | staging.frogpilot.download| Beta branch with upcoming features. Expect bugs!       | Early&nbsp;Adopters      |
-| FrogPilot&#8209;Testing    | testing.frogpilot.download| Alpha branch with bleeding-edge features. Breaks often!| Advanced&nbsp;Testers    |
-| FrogPilot&#8209;Development| No :)                     | Active development branch. Do not use!                 | **FrogPilot**&nbsp;Developers|
+| KoiPilot                  | koipilot.download        | The main release branch.                               | Everyone                 |
+| KoiPilot&#8209;Staging    | staging.koipilot.download| Beta branch with upcoming features. Expect bugs!       | Early&nbsp;Adopters      |
+| KoiPilot&#8209;Testing    | testing.koipilot.download| Alpha branch with bleeding-edge features. Breaks often!| Advanced&nbsp;Testers    |
+| KoiPilot&#8209;Development| No :)                     | Active development branch. Do not use!                 | **KoiPilot**&nbsp;Developers|
 | MAKE&#8209;PRS&#8209;HERE  | No :)                     | Workspace for pull requests. Do not use!               | Contributors             |
 
 🧰 How to Install
 ------
 
-The easiest way to install **FrogPilot** is by entering this URL on the installation screen:
+The easiest way to install **KoiPilot** is by entering this URL on the installation screen:
 
 ```
-frogpilot.download
+koipilot.download
 ```
 
-**DO NOT** install the **FrogPilot-Development** branch. I'm constantly breaking things on there, so unless you don't want to use **FrogPilot**, **NEVER** install it!
+**DO NOT** install the **KoiPilot-Development** branch. I'm constantly breaking things on there, so unless you don't want to use **KoiPilot**, **NEVER** install it!
 
 ![](https://i.imgur.com/FsufQtO.png)
 
 🐞 Bug Reports / Feature Requests
 ------
 
-If you run into bugs, issues, or have ideas for new features, please post about it on the **[FrogPilot Discord](https://discord.gg/frogpilot)**! Feedback helps improve **FrogPilot** and create a better experience for everyone!
+If you run into bugs, issues, or have ideas for new features, please post about it on the **[KoiPilot Discord](https://discord.gg/koipilot)**! Feedback helps improve **KoiPilot** and create a better experience for everyone!
 
 To report a bug, please post it in [**#bug-reports**](https://discord.com/channels/1137853399715549214/1162100167110053888).  
 To request a feature, please post it in [**#feature-requests**](https://discord.com/channels/1137853399715549214/1160318669839147259).  
 
 Please include as much detail as possible! Photos, videos, log files, or anything that can help explain the issue or idea are very helpful!
 
-I'll do my best to respond promptly, but not every request can be addressed right away. Your feedback is always appreciated and helps make **FrogPilot** the best it can be!
+I'll do my best to respond promptly, but not every request can be addressed right away. Your feedback is always appreciated and helps make **KoiPilot** the best it can be!
 
 📋 Credits
 ------
@@ -249,4 +249,4 @@ I'll do my best to respond promptly, but not every request can be addressed righ
 Star History
 ------
 
-[![Star History Chart](https://api.star-history.com/svg?repos=FrogAi/FrogPilot&type=Date)](https://www.star-history.com/#FrogAi/FrogPilot&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=FrogAi/KoiPilot&type=Date)](https://www.star-history.com/#FrogAi/KoiPilot&Date)

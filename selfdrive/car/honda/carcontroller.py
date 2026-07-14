@@ -19,7 +19,7 @@ def compute_gb_honda_bosch(accel, speed):
   return 0.0, 0.0
 
 
-def compute_gb_honda_nidec(accel, speed, frogpilot_toggles):
+def compute_gb_honda_nidec(accel, speed, koipilot_toggles):
   creep_brake = 0.0
   creep_speed = 2.3
   creep_brake_value = 0.15
@@ -27,17 +27,17 @@ def compute_gb_honda_nidec(accel, speed, frogpilot_toggles):
     creep_brake = (creep_speed - speed) / creep_speed * creep_brake_value
   gb = float(accel) / 4.8 - creep_brake
 
-  if frogpilot_toggles.honda_nidec_max_brake:
+  if koipilot_toggles.honda_nidec_max_brake:
     return clip(gb, 0.0, 1.0), clip(float(accel) / -4.0, 0.0, 1.0)
   else:
     return clip(gb, 0.0, 1.0), clip(-gb, 0.0, 1.0)
 
 
-def compute_gas_brake(accel, speed, fingerprint, frogpilot_toggles):
+def compute_gas_brake(accel, speed, fingerprint, koipilot_toggles):
   if fingerprint in HONDA_BOSCH:
     return compute_gb_honda_bosch(accel, speed)
   else:
-    return compute_gb_honda_nidec(accel, speed, frogpilot_toggles)
+    return compute_gb_honda_nidec(accel, speed, koipilot_toggles)
 
 
 # TODO not clear this does anything useful
@@ -130,7 +130,7 @@ class CarController(CarControllerBase):
     self.brake = 0.0
     self.last_steer = 0.0
 
-  def update(self, CC, CS, now_nanos, frogpilot_toggles):
+  def update(self, CC, CS, now_nanos, koipilot_toggles):
     actuators = CC.actuators
     hud_control = CC.hudControl
     conversion = hondacan.get_cruise_speed_conversion(self.CP.carFingerprint, CS.is_metric)
@@ -139,7 +139,7 @@ class CarController(CarControllerBase):
 
     if CC.longActive:
       accel = actuators.accel
-      gas, brake = compute_gas_brake(actuators.accel, CS.out.vEgo, self.CP.carFingerprint, frogpilot_toggles)
+      gas, brake = compute_gas_brake(actuators.accel, CS.out.vEgo, self.CP.carFingerprint, koipilot_toggles)
     else:
       accel = 0.0
       gas, brake = 0.0, 0.0
@@ -228,7 +228,7 @@ class CarController(CarControllerBase):
           can_sends.extend(hondacan.create_acc_commands(self.packer, self.CAN, CC.enabled, CC.longActive, self.accel, self.gas,
                                                         self.stopping_counter, self.CP.carFingerprint))
         else:
-          if frogpilot_toggles.honda_nidec_max_brake:
+          if koipilot_toggles.honda_nidec_max_brake:
             apply_brake = clip(self.brake_last - (wind_brake if self.brake_last <= 0.95 else 0.0), 0.0, 1.0)
           else:
             apply_brake = clip(self.brake_last - wind_brake, 0.0, 1.0)
@@ -244,7 +244,7 @@ class CarController(CarControllerBase):
 
           if self.CP.enableGasInterceptor:
             # way too aggressive at low speed without this
-            gas_mult = 1.0 if frogpilot_toggles.honda_low_speed_pedal else interp(CS.out.vEgo, [0., 10.], [0.4, 1.0])
+            gas_mult = 1.0 if koipilot_toggles.honda_low_speed_pedal else interp(CS.out.vEgo, [0., 10.], [0.4, 1.0])
             # send exactly zero if apply_gas is zero. Interceptor will send the max between read value and apply_gas.
             # This prevents unexpected pedal range rescaling
             # Sending non-zero gas when OP is not enabled will cause the PCM not to respond to throttle as expected

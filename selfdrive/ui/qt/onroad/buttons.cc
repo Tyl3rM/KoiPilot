@@ -28,8 +28,8 @@ ExperimentalButton::ExperimentalButton(QWidget *parent) : experimental_mode(fals
   experimental_img = loadPixmap("../assets/img_experimental.svg", {img_size, img_size});
   QObject::connect(this, &QPushButton::clicked, this, &ExperimentalButton::changeMode);
 
-  // FrogPilot variables
-  QObject::connect(frogpilotUIState(), &FrogPilotUIState::themeUpdated, this, &ExperimentalButton::updateTheme);
+  // KoiPilot variables
+  QObject::connect(koipilotUIState(), &KoiPilotUIState::themeUpdated, this, &ExperimentalButton::updateTheme);
 }
 
 void ExperimentalButton::showEvent(QShowEvent *event) {
@@ -37,15 +37,15 @@ void ExperimentalButton::showEvent(QShowEvent *event) {
 }
 
 void ExperimentalButton::updateTheme() {
-  loadImage("../../frogpilot/assets/active_theme/steering_wheel/wheel", wheel_img, wheel_gif, QSize(img_size, img_size), this);
+  loadImage("../../koipilot/assets/active_theme/steering_wheel/wheel", wheel_img, wheel_gif, QSize(img_size, img_size), this);
 }
 
 void ExperimentalButton::changeMode() {
   const auto cp = (*uiState()->sm)["carParams"].getCarParams();
   bool can_change = hasLongitudinalControl(cp) && params.getBool("ExperimentalModeConfirmed");
   if (can_change) {
-    if (frogpilotUIState()->frogpilot_toggles.value("conditional_experimental_mode").toBool()) {
-      int conditional_status = frogpilotUIState()->frogpilot_scene.conditional_status;
+    if (koipilotUIState()->koipilot_toggles.value("conditional_experimental_mode").toBool()) {
+      int conditional_status = koipilotUIState()->koipilot_scene.conditional_status;
       int override_value = (conditional_status == 1 || conditional_status == 2) ? 0 : experimental_mode ? 1 : 2;
       params_memory.putInt("CEStatus", override_value);
     } else {
@@ -54,30 +54,30 @@ void ExperimentalButton::changeMode() {
   }
 }
 
-void ExperimentalButton::updateState(const UIState &s, const FrogPilotUIState &fs, const QJsonObject &frogpilot_toggles) {
+void ExperimentalButton::updateState(const UIState &s, const KoiPilotUIState &fs, const QJsonObject &koipilot_toggles) {
   const auto cs = (*s.sm)["controlsState"].getControlsState();
-  bool eng = cs.getEngageable() || cs.getEnabled() || fs.frogpilot_scene.always_on_lateral_active;
+  bool eng = cs.getEngageable() || cs.getEnabled() || fs.koipilot_scene.always_on_lateral_active;
   if ((cs.getExperimentalMode() != experimental_mode) || (eng != engageable)) {
     engageable = eng;
     experimental_mode = cs.getExperimentalMode();
     update();
   }
 
-  // FrogPilot variables
+  // KoiPilot variables
   SubMaster &fpsm = *(fs.sm);
 
-  use_stock_wheel = frogpilot_toggles.value("wheel_image").toString() == "stock";
+  use_stock_wheel = koipilot_toggles.value("wheel_image").toString() == "stock";
 
-  if (frogpilot_toggles.value("rotating_wheel").toBool() && steering_angle != -fpsm["carState"].getCarState().getSteeringAngleDeg()) {
+  if (koipilot_toggles.value("rotating_wheel").toBool() && steering_angle != -fpsm["carState"].getCarState().getSteeringAngleDeg()) {
     steering_angle = -fpsm["carState"].getCarState().getSteeringAngleDeg();
 
     update();
-  } else if (!frogpilot_toggles.value("rotating_wheel").toBool()) {
+  } else if (!koipilot_toggles.value("rotating_wheel").toBool()) {
     steering_angle = 0;
   }
 
   if (params_memory.getBool("UpdateWheelImage")) {
-    loadImage("../../frogpilot/assets/active_theme/steering_wheel/wheel", wheel_img, wheel_gif, QSize(img_size, img_size), this);
+    loadImage("../../koipilot/assets/active_theme/steering_wheel/wheel", wheel_img, wheel_gif, QSize(img_size, img_size), this);
 
     params_memory.remove("UpdateWheelImage");
   }
@@ -86,8 +86,8 @@ void ExperimentalButton::updateState(const UIState &s, const FrogPilotUIState &f
 void ExperimentalButton::updateBackgroundColor() {
   UIState &s = *uiState();
   UIScene &scene = s.scene;
-  FrogPilotUIState &fs = *frogpilotUIState();
-  FrogPilotUIScene &frogpilot_scene = fs.frogpilot_scene;
+  KoiPilotUIState &fs = *koipilotUIState();
+  KoiPilotUIScene &koipilot_scene = fs.koipilot_scene;
 
   static const QMap<QString, QColor> status_color_map {
     {"default", QColor(0, 0, 0, 166)},
@@ -103,15 +103,15 @@ void ExperimentalButton::updateBackgroundColor() {
     return;
   }
 
-  if (frogpilot_scene.always_on_lateral_active) {
+  if (koipilot_scene.always_on_lateral_active) {
     background_color = status_color_map["always_on_lateral_active"];
-  } else if (frogpilot_scene.conditional_status == 1) {
+  } else if (koipilot_scene.conditional_status == 1) {
     background_color = status_color_map["conditional_overridden"];
   } else if (experimental_mode) {
     background_color = status_color_map["experimental_mode_enabled"];
   } else if (scene.navigate_on_openpilot) {
     background_color = status_color_map["navigation_active"];
-  } else if (frogpilot_scene.traffic_mode_enabled) {
+  } else if (koipilot_scene.traffic_mode_enabled) {
     background_color = status_color_map["traffic_mode_enabled"];
   } else {
     background_color = status_color_map["default"];

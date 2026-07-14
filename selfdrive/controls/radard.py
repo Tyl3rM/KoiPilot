@@ -16,7 +16,7 @@ from openpilot.common.swaglog import cloudlog
 from openpilot.common.simple_kalman import KF1D
 from openpilot.selfdrive.controls.controlsd import LaneChangeDirection, LaneChangeState
 
-from openpilot.frogpilot.common.frogpilot_variables import THRESHOLD, get_frogpilot_toggles
+from openpilot.koipilot.common.koipilot_variables import THRESHOLD, get_koipilot_toggles
 
 # Default lead acceleration decay set to 50% at 1s
 _LEAD_ACCEL_TAU = 1.5
@@ -63,7 +63,7 @@ class Track:
     self.K_K = kalman_params.K
     self.kf = KF1D([[v_lead], [0.0]], self.K_A, self.K_C, self.K_K)
 
-    # FrogPilot variables
+    # KoiPilot variables
     self.leadLeft = False
     self.leadRight = False
 
@@ -156,8 +156,8 @@ def laplacian_pdf(x: float, mu: float, b: float):
   return math.exp(-abs(x-mu)/b)
 
 
-def match_vision_to_track(v_ego: float, lead: capnp._DynamicStructReader, model_data: capnp._DynamicStructReader, tracks: dict[int, Track], frogpilot_toggles: SimpleNamespace):
-  if model_data.meta.laneChangeState == LaneChangeState.laneChangeStarting and frogpilot_toggles.human_lane_changes:
+def match_vision_to_track(v_ego: float, lead: capnp._DynamicStructReader, model_data: capnp._DynamicStructReader, tracks: dict[int, Track], koipilot_toggles: SimpleNamespace):
+  if model_data.meta.laneChangeState == LaneChangeState.laneChangeStarting and koipilot_toggles.human_lane_changes:
     direction = model_data.meta.laneChangeDirection
 
     if direction == LaneChangeDirection.left:
@@ -212,18 +212,18 @@ def get_RadarState_from_vision(lead_msg: capnp._DynamicStructReader, v_ego: floa
 
 def get_lead(v_ego: float, ready: bool, tracks: dict[int, Track], lead_msg: capnp._DynamicStructReader,
              model_v_ego: float, model_data: capnp._DynamicStructReader,
-             frogpilot_plan: capnp._DynamicStructReader, frogpilot_toggles: SimpleNamespace,
+             koipilot_plan: capnp._DynamicStructReader, koipilot_toggles: SimpleNamespace,
              low_speed_override: bool = True) -> dict[str, Any]:
   # Determine leads, this is where the essential logic happens
-  if len(tracks) > 0 and ready and lead_msg.prob > frogpilot_toggles.lead_detection_probability:
-    track = match_vision_to_track(v_ego, lead_msg, model_data, tracks, frogpilot_toggles)
+  if len(tracks) > 0 and ready and lead_msg.prob > koipilot_toggles.lead_detection_probability:
+    track = match_vision_to_track(v_ego, lead_msg, model_data, tracks, koipilot_toggles)
   else:
     track = None
 
   lead_dict = {'status': False}
   if track is not None:
     lead_dict = track.get_RadarState(lead_msg.prob)
-  elif (track is None) and ready and (lead_msg.prob > frogpilot_toggles.lead_detection_probability):
+  elif (track is None) and ready and (lead_msg.prob > koipilot_toggles.lead_detection_probability):
     lead_dict = get_RadarState_from_vision(lead_msg, v_ego, model_v_ego)
 
   if low_speed_override:
@@ -245,7 +245,7 @@ def get_lead(v_ego: float, ready: bool, tracks: dict[int, Track], lead_msg: capn
     track.leadTrackID = lead_dict.get('radarTrackId', -1)
 
   if 'dRel' in lead_dict:
-    lead_dict['dRel'] -= frogpilot_plan.increasedStoppedDistance
+    lead_dict['dRel'] -= koipilot_plan.increasedStoppedDistance
 
   return lead_dict
 
@@ -277,10 +277,10 @@ class RadarD:
 
     self.ready = False
 
-    # FrogPilot variables
-    self.frogpilot_radar_state: capnp._DynamicStructBuilder | None = None
+    # KoiPilot variables
+    self.koipilot_radar_state: capnp._DynamicStructBuilder | None = None
 
-    self.frogpilot_toggles = get_frogpilot_toggles()
+    self.koipilot_toggles = get_koipilot_toggles()
 
   def update(self, sm: messaging.SubMaster, rr):
     self.ready = sm.seen['modelV2']
@@ -325,7 +325,7 @@ class RadarD:
     self.radar_state.radarErrors = list(radar_errors)
     self.radar_state.carStateMonoTime = sm.logMonoTime['carState']
 
-    self.frogpilot_radar_state = custom.FrogPilotRadarState.new_message()
+    self.koipilot_radar_state = custom.KoiPilotRadarState.new_message()
 
     if len(sm['modelV2'].velocity.x):
       model_v_ego = sm['modelV2'].velocity.x[0]
@@ -333,16 +333,16 @@ class RadarD:
       model_v_ego = self.v_ego
     leads_v3 = sm['modelV2'].leadsV3
     if len(leads_v3) > 1:
-      self.radar_state.leadOne = get_lead(self.v_ego, self.ready, self.tracks, leads_v3[0], model_v_ego, sm['modelV2'], sm['frogpilotPlan'], self.frogpilot_toggles, low_speed_override=True)
-      self.radar_state.leadTwo = get_lead(self.v_ego, self.ready, self.tracks, leads_v3[1], model_v_ego, sm['modelV2'], sm['frogpilotPlan'], self.frogpilot_toggles, low_speed_override=False)
+      self.radar_state.leadOne = get_lead(self.v_ego, self.ready, self.tracks, leads_v3[0], model_v_ego, sm['modelV2'], sm['koipilotPlan'], self.koipilot_toggles, low_speed_override=True)
+      self.radar_state.leadTwo = get_lead(self.v_ego, self.ready, self.tracks, leads_v3[1], model_v_ego, sm['modelV2'], sm['koipilotPlan'], self.koipilot_toggles, low_speed_override=False)
 
-    if (self.frogpilot_toggles.adjacent_lead_tracking or self.frogpilot_toggles.human_lane_changes) and self.ready:
-      self.frogpilot_radar_state.leadLeft = get_adjacent_lead(self.tracks, sm['modelV2'], left=True)
-      self.frogpilot_radar_state.leadRight = get_adjacent_lead(self.tracks, sm['modelV2'], left=False)
+    if (self.koipilot_toggles.adjacent_lead_tracking or self.koipilot_toggles.human_lane_changes) and self.ready:
+      self.koipilot_radar_state.leadLeft = get_adjacent_lead(self.tracks, sm['modelV2'], left=True)
+      self.koipilot_radar_state.leadRight = get_adjacent_lead(self.tracks, sm['modelV2'], left=False)
 
-    # Update FrogPilot variables
-    if sm['frogpilotPlan'].togglesUpdated:
-      self.frogpilot_toggles = get_frogpilot_toggles()
+    # Update KoiPilot variables
+    if sm['koipilotPlan'].togglesUpdated:
+      self.koipilot_toggles = get_koipilot_toggles()
 
   def publish(self, pm: messaging.PubMaster, lag_ms: float):
     assert self.radar_state is not None
@@ -353,10 +353,10 @@ class RadarD:
     radar_msg.radarState.cumLagMs = lag_ms
     pm.send("radarState", radar_msg)
 
-    frogpilot_radar_msg = messaging.new_message("frogpilotRadarState")
-    frogpilot_radar_msg.valid = self.radar_state_valid
-    frogpilot_radar_msg.frogpilotRadarState = self.frogpilot_radar_state
-    pm.send("frogpilotRadarState", frogpilot_radar_msg)
+    koipilot_radar_msg = messaging.new_message("koipilotRadarState")
+    koipilot_radar_msg.valid = self.radar_state_valid
+    koipilot_radar_msg.koipilotRadarState = self.koipilot_radar_state
+    pm.send("koipilotRadarState", koipilot_radar_msg)
 
     # publish tracks for UI debugging (keep last)
     tracks_msg = messaging.new_message('liveTracks', len(self.tracks))
@@ -387,8 +387,8 @@ def main():
 
   # *** setup messaging
   can_sock = messaging.sub_sock('can')
-  sm = messaging.SubMaster(['modelV2', 'carState', 'frogpilotPlan'], frequency=int(1./DT_CTRL), ignore_alive=['frogpilotPlan'], ignore_valid=['frogpilotPlan'])
-  pm = messaging.PubMaster(['radarState', 'liveTracks', 'frogpilotRadarState'])
+  sm = messaging.SubMaster(['modelV2', 'carState', 'koipilotPlan'], frequency=int(1./DT_CTRL), ignore_alive=['koipilotPlan'], ignore_valid=['koipilotPlan'])
+  pm = messaging.PubMaster(['radarState', 'liveTracks', 'koipilotRadarState'])
 
   RI = RadarInterface(CP)
 

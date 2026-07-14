@@ -24,7 +24,7 @@ from openpilot.selfdrive.modeld.fill_model_msg import fill_model_msg, fill_pose_
 from openpilot.selfdrive.modeld.constants import ModelConstants
 from openpilot.selfdrive.modeld.models.commonmodel_pyx import ModelFrame, CLContext
 
-from openpilot.frogpilot.common.frogpilot_variables import METADATAS_PATH, MODELS_PATH, get_frogpilot_toggles
+from openpilot.koipilot.common.koipilot_variables import METADATAS_PATH, MODELS_PATH, get_koipilot_toggles
 
 PROCESS_NAME = "selfdrive.modeld.modeld"
 SEND_RAW_PRED = os.getenv('SEND_RAW_PRED')
@@ -53,7 +53,7 @@ class ModelState:
   model: ModelRunner
 
   def __init__(self, context: CLContext, model: str, model_version: str):
-    # FrogPilot variables
+    # KoiPilot variables
     MODEL_PATHS[ModelRunner.THNEED] = MODELS_PATH / f'{model}.thneed'
 
     with open(METADATAS_PATH / f'supercombo_metadata_{model_version}.pkl', 'rb') as f:
@@ -135,11 +135,11 @@ class ModelState:
 
 
 def main(demo=False):
-  # FrogPilot variables
-  frogpilot_toggles = get_frogpilot_toggles()
+  # KoiPilot variables
+  koipilot_toggles = get_koipilot_toggles()
 
-  model_name = frogpilot_toggles.model
-  model_version = frogpilot_toggles.model_version
+  model_name = koipilot_toggles.model
+  model_version = koipilot_toggles.model_version
 
   cloudlog.warning("modeld init")
 
@@ -178,8 +178,8 @@ def main(demo=False):
     cloudlog.warning(f"connected extra cam with buffer size: {vipc_client_extra.buffer_len} ({vipc_client_extra.width} x {vipc_client_extra.height})")
 
   # messaging
-  pm = PubMaster(["modelV2", "drivingModelData", "cameraOdometry", "frogpilotModelV2"])
-  sm = SubMaster(["deviceState", "carState", "roadCameraState", "liveCalibration", "driverMonitoringState", "carControl", "liveDelay", "frogpilotPlan"])
+  pm = PubMaster(["modelV2", "drivingModelData", "cameraOdometry", "koipilotModelV2"])
+  sm = SubMaster(["deviceState", "carState", "roadCameraState", "liveCalibration", "driverMonitoringState", "carControl", "liveDelay", "koipilotPlan"])
 
   publish_state = PublishState()
   params = Params()
@@ -288,7 +288,7 @@ def main(demo=False):
 
     if model_output is not None:
       modelv2_send = messaging.new_message('modelV2')
-      frogpilot_modelv2_send = messaging.new_message('frogpilotModelV2')
+      koipilot_modelv2_send = messaging.new_message('koipilotModelV2')
       drivingdata_send = messaging.new_message('drivingModelData')
       posenet_send = messaging.new_message('cameraOdometry')
       fill_model_msg(drivingdata_send, modelv2_send, model_output, v_ego, steer_delay,
@@ -299,24 +299,24 @@ def main(demo=False):
       l_lane_change_prob = desire_state[log.Desire.laneChangeLeft]
       r_lane_change_prob = desire_state[log.Desire.laneChangeRight]
       lane_change_prob = l_lane_change_prob + r_lane_change_prob
-      DH.update(sm['carState'], sm['carControl'].latActive, lane_change_prob, sm['frogpilotPlan'], frogpilot_toggles)
+      DH.update(sm['carState'], sm['carControl'].latActive, lane_change_prob, sm['koipilotPlan'], koipilot_toggles)
       modelv2_send.modelV2.meta.laneChangeState = DH.lane_change_state
       modelv2_send.modelV2.meta.laneChangeDirection = DH.lane_change_direction
-      frogpilot_modelv2_send.frogpilotModelV2.turnDirection = DH.turn_direction
+      koipilot_modelv2_send.koipilotModelV2.turnDirection = DH.turn_direction
       drivingdata_send.drivingModelData.meta.laneChangeState = DH.lane_change_state
       drivingdata_send.drivingModelData.meta.laneChangeDirection = DH.lane_change_direction
 
       fill_pose_msg(posenet_send, model_output, meta_main.frame_id, vipc_dropped_frames, meta_main.timestamp_eof, live_calib_seen)
       pm.send('modelV2', modelv2_send)
-      pm.send('frogpilotModelV2', frogpilot_modelv2_send)
+      pm.send('koipilotModelV2', koipilot_modelv2_send)
       pm.send('drivingModelData', drivingdata_send)
       pm.send('cameraOdometry', posenet_send)
 
     last_vipc_frame_id = meta_main.frame_id
 
-    # Update FrogPilot variables
-    if sm['frogpilotPlan'].togglesUpdated:
-      frogpilot_toggles = get_frogpilot_toggles()
+    # Update KoiPilot variables
+    if sm['koipilotPlan'].togglesUpdated:
+      koipilot_toggles = get_koipilot_toggles()
 
 if __name__ == "__main__":
   try:

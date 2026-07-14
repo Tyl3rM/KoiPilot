@@ -6,9 +6,9 @@ from openpilot.selfdrive.car.body.values import DBC
 STARTUP_TICKS = 100
 
 class CarState(CarStateBase):
-  def update(self, cp, frogpilot_toggles):
+  def update(self, cp, koipilot_toggles):
     ret = car.CarState.new_message()
-    fp_ret = custom.FrogPilotCarState.new_message()
+    fp_ret = custom.KoiPilotCarState.new_message()
 
     ret.wheelSpeeds.fl = cp.vl['MOTORS_DATA']['SPEED_L']
     ret.wheelSpeeds.fr = cp.vl['MOTORS_DATA']['SPEED_R']

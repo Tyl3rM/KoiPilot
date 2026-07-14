@@ -19,7 +19,7 @@ public slots:
 private:
   QStackedLayout *content_stack;
 
-  // FrogPilot widgets
+  // KoiPilot widgets
   void hideEvent(QHideEvent *event);
   void showEvent(QShowEvent *event);
 };

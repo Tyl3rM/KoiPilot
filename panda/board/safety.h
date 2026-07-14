@@ -386,7 +386,7 @@ int set_safety_hooks(uint16_t mode, uint16_t param) {
     }
   }
 
-  // FrogPilot variables
+  // KoiPilot variables
   lkas_on = false;
   lkas_pressed_prev = false;
 

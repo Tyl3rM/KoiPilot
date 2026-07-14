@@ -15,14 +15,14 @@ from openpilot.common.simple_kalman import KF1D, get_kalman_gain
 from openpilot.common.numpy_fast import clip
 from openpilot.common.realtime import DT_CTRL
 from openpilot.selfdrive.car import apply_hysteresis, gen_empty_fingerprint, scale_rot_inertia, scale_tire_stiffness, STD_CARGO_KG
-from openpilot.selfdrive.car.chrysler.values import CAR as ChryslerCAR, ChryslerFrogPilotFlags
+from openpilot.selfdrive.car.chrysler.values import CAR as ChryslerCAR, ChryslerKoiPilotFlags
 from openpilot.selfdrive.car.gm.values import CAR as GMCAR
 from openpilot.selfdrive.car.honda.values import CAR as HondaCAR, HONDA_BOSCH
 from openpilot.selfdrive.car.hyundai.hyundaicanfd import CanBus
-from openpilot.selfdrive.car.hyundai.values import CAR as HyundaiCAR, CANFD_CAR, HyundaiFrogPilotFlags
+from openpilot.selfdrive.car.hyundai.values import CAR as HyundaiCAR, CANFD_CAR, HyundaiKoiPilotFlags
 from openpilot.selfdrive.car.mock.values import CAR as MockCAR
 from openpilot.selfdrive.car.subaru.values import CAR as SubaruCAR, SubaruFlags
-from openpilot.selfdrive.car.toyota.values import CAR as ToyotaCAR, TSS2_CAR, UNSUPPORTED_DSU_CAR, ToyotaFlags, ToyotaFrogPilotFlags
+from openpilot.selfdrive.car.toyota.values import CAR as ToyotaCAR, TSS2_CAR, UNSUPPORTED_DSU_CAR, ToyotaFlags, ToyotaKoiPilotFlags
 from openpilot.selfdrive.car.values import PLATFORMS
 from openpilot.selfdrive.controls.lib.drive_helpers import V_CRUISE_MAX
 from openpilot.selfdrive.controls.lib.events import Events
@@ -30,7 +30,7 @@ from openpilot.selfdrive.controls.lib.vehicle_model import VehicleModel
 from panda import Panda
 
 ButtonType = car.CarState.ButtonEvent.Type
-FrogPilotButtonType = custom.FrogPilotCarState.ButtonEvent.Type
+KoiPilotButtonType = custom.KoiPilotCarState.ButtonEvent.Type
 GearShifter = car.CarState.GearShifter
 Ecu = car.CarParams.Ecu
 EventName = car.CarEvent.EventName
@@ -114,11 +114,11 @@ class CarInterfaceBase(ABC):
     dbc_name = "" if self.cp is None else self.cp.dbc_name
     self.CC: CarControllerBase = CarController(dbc_name, CP, self.VM)
 
-    # FrogPilot variables
+    # KoiPilot variables
     self.always_on_lateral_allowed = False
 
-  def apply(self, c: car.CarControl, now_nanos: int, frogpilot_toggles) -> tuple[car.CarControl.Actuators, list[tuple[int, int, bytes, int]]]:
-    return self.CC.update(c, self.CS, now_nanos, frogpilot_toggles)
+  def apply(self, c: car.CarControl, now_nanos: int, koipilot_toggles) -> tuple[car.CarControl.Actuators, list[tuple[int, int, bytes, int]]]:
+    return self.CC.update(c, self.CS, now_nanos, koipilot_toggles)
 
   @staticmethod
   def get_pid_accel_limits(CP, current_speed, cruise_speed):
@@ -132,7 +132,7 @@ class CarInterfaceBase(ABC):
     return cls.get_params(candidate, gen_empty_fingerprint(), list(), False, False, False)
 
   @classmethod
-  def get_params(cls, candidate: str, fingerprint: dict[int, dict[int, int]], car_fw: list[car.CarParams.CarFw], experimental_long: bool, frogpilot_toggles: SimpleNamespace, docs: bool):
+  def get_params(cls, candidate: str, fingerprint: dict[int, dict[int, int]], car_fw: list[car.CarParams.CarFw], experimental_long: bool, koipilot_toggles: SimpleNamespace, docs: bool):
     ret = CarInterfaceBase.get_std_params(candidate)
 
     platform = PLATFORMS[candidate]
@@ -145,7 +145,7 @@ class CarInterfaceBase(ABC):
     ret.tireStiffnessFactor = platform.config.specs.tireStiffnessFactor
     ret.flags |= int(platform.config.flags)
 
-    ret = cls._get_params(ret, candidate, fingerprint, car_fw, experimental_long, docs, frogpilot_toggles)
+    ret = cls._get_params(ret, candidate, fingerprint, car_fw, experimental_long, docs, koipilot_toggles)
 
     # Vehicle mass is published curb weight plus assumed payload such as a human driver; notCars have no assumed payload
     if not ret.notCar:
@@ -155,26 +155,26 @@ class CarInterfaceBase(ABC):
     ret.rotationalInertia = scale_rot_inertia(ret.mass, ret.wheelbase)
     ret.tireStiffnessFront, ret.tireStiffnessRear = scale_tire_stiffness(ret.mass, ret.wheelbase, ret.centerToFront, ret.tireStiffnessFactor)
 
-    # FrogPilot variables
+    # KoiPilot variables
     toggles_to_check = ("force_torque_controller", "nnff", "nnff_lite")
-    if ret.steerControlType != car.CarParams.SteerControlType.angle and any(getattr(frogpilot_toggles, toggle, False) for toggle in toggles_to_check):
+    if ret.steerControlType != car.CarParams.SteerControlType.angle and any(getattr(koipilot_toggles, toggle, False) for toggle in toggles_to_check):
       CarInterfaceBase.configure_torque_tune(candidate, ret.lateralTuning)
 
     return ret
 
   @classmethod
-  def get_frogpilot_params(cls, candidate: str, fingerprint: dict[int, dict[int, int]], car_fw: list[car.CarParams.CarFw], CP, frogpilot_toggles: SimpleNamespace):
-    fp_ret = custom.FrogPilotCarParams.new_message()
+  def get_koipilot_params(cls, candidate: str, fingerprint: dict[int, dict[int, int]], car_fw: list[car.CarParams.CarFw], CP, koipilot_toggles: SimpleNamespace):
+    fp_ret = custom.KoiPilotCarParams.new_message()
 
     platform = PLATFORMS[candidate]
 
-    fp_ret.safetyConfigs = [custom.FrogPilotCarParams.SafetyConfig.new_message() for _ in CP.safetyConfigs]
+    fp_ret.safetyConfigs = [custom.KoiPilotCarParams.SafetyConfig.new_message() for _ in CP.safetyConfigs]
 
     if platform not in MockCAR:
       if platform in ChryslerCAR:
         if candidate == ChryslerCAR.RAM_HD_5TH_GEN:
           if 570 not in fingerprint[0]:
-            fp_ret.fpFlags |= ChryslerFrogPilotFlags.RAM_HD_ALT_BUTTONS.value
+            fp_ret.fpFlags |= ChryslerKoiPilotFlags.RAM_HD_ALT_BUTTONS.value
 
       elif platform in GMCAR:
         fp_ret.canUsePedal = True
@@ -193,33 +193,33 @@ class CarInterfaceBase(ABC):
           hda2 = Ecu.adas in [fw.ecu for fw in car_fw]
 
           if 0x1fa in fingerprint[CanBus(None, hda2, fingerprint).ECAN]:
-            fp_ret.fpFlags |= HyundaiFrogPilotFlags.NAV_MSG.value
+            fp_ret.fpFlags |= HyundaiKoiPilotFlags.NAV_MSG.value
 
           fp_ret.isHDA2 = hda2
 
-          if frogpilot_toggles.taco_tune_hacks:
+          if koipilot_toggles.taco_tune_hacks:
             fp_ret.safetyConfigs[-1].safetyParam |= Panda.FLAG_HYUNDAI_TACO_TUNE_HACK
         else:
           if 0x391 in fingerprint[0]:
-            fp_ret.fpFlags |= HyundaiFrogPilotFlags.CAN_LFA_BTN.value
+            fp_ret.fpFlags |= HyundaiKoiPilotFlags.CAN_LFA_BTN.value
             fp_ret.safetyConfigs[-1].safetyParam |= Panda.FLAG_HYUNDAI_LFA_BTN
 
           if 0x53E in fingerprint[2]:
-            fp_ret.fpFlags |= HyundaiFrogPilotFlags.LKAS12.value
+            fp_ret.fpFlags |= HyundaiKoiPilotFlags.LKAS12.value
 
           if 0x544 in fingerprint[0]:
-            fp_ret.fpFlags |= HyundaiFrogPilotFlags.NAV_MSG.value
+            fp_ret.fpFlags |= HyundaiKoiPilotFlags.NAV_MSG.value
 
       elif platform in SubaruCAR:
-        if not (CP.flags & SubaruFlags.GLOBAL_GEN2 or CP.flags & SubaruFlags.HYBRID) and frogpilot_toggles.subaru_sng:
+        if not (CP.flags & SubaruFlags.GLOBAL_GEN2 or CP.flags & SubaruFlags.HYBRID) and koipilot_toggles.subaru_sng:
           fp_ret.safetyConfigs[-1].safetyParam |= Panda.FLAG_SUBARU_SNG
 
       elif platform in ToyotaCAR:
-        if frogpilot_toggles.toyota_dsu_bypass and not (CP.flags & ToyotaFlags.SMART_DSU.value) and not CP.enableDsu and candidate not in (TSS2_CAR | UNSUPPORTED_DSU_CAR):
-          fp_ret.fpFlags |= ToyotaFrogPilotFlags.DSU_BYPASS.value
+        if koipilot_toggles.toyota_dsu_bypass and not (CP.flags & ToyotaFlags.SMART_DSU.value) and not CP.enableDsu and candidate not in (TSS2_CAR | UNSUPPORTED_DSU_CAR):
+          fp_ret.fpFlags |= ToyotaKoiPilotFlags.DSU_BYPASS.value
 
         if 0x23 in fingerprint[0]:
-          fp_ret.fpFlags |= ToyotaFrogPilotFlags.ZSS.value
+          fp_ret.fpFlags |= ToyotaKoiPilotFlags.ZSS.value
 
         if CP.enableGasInterceptor:
           fp_ret.safetyConfigs[-1].safetyParam |= Panda.FLAG_TOYOTA_GAS_INTERCEPTOR
@@ -227,7 +227,7 @@ class CarInterfaceBase(ABC):
         fp_ret.canUsePedal = not CP.autoResumeSng
         fp_ret.canUseSDSU = not CP.enableDsu and candidate not in UNSUPPORTED_DSU_CAR and candidate not in TSS2_CAR
 
-      fp_ret.openpilotLongitudinalControlDisabled = frogpilot_toggles.disable_openpilot_long
+      fp_ret.openpilotLongitudinalControlDisabled = koipilot_toggles.disable_openpilot_long
 
     return fp_ret
 
@@ -235,7 +235,7 @@ class CarInterfaceBase(ABC):
   @abstractmethod
   def _get_params(ret: car.CarParams, candidate, fingerprint: dict[int, dict[int, int]],
                   car_fw: list[car.CarParams.CarFw], experimental_long: bool, docs: bool,
-                  frogpilot_toggles: SimpleNamespace):
+                  koipilot_toggles: SimpleNamespace):
     raise NotImplementedError
 
   @staticmethod
@@ -316,14 +316,14 @@ class CarInterfaceBase(ABC):
   def _update(self, c: car.CarControl) -> car.CarState:
     pass
 
-  def update(self, c: car.CarControl, can_strings: list[bytes], frogpilot_toggles) -> car.CarState:
+  def update(self, c: car.CarControl, can_strings: list[bytes], koipilot_toggles) -> car.CarState:
     # parse can
     for cp in self.can_parsers:
       if cp is not None:
         cp.update_strings(can_strings)
 
     # get CarState
-    ret, fp_ret = self._update(c, frogpilot_toggles)
+    ret, fp_ret = self._update(c, koipilot_toggles)
 
     ret.canValid = all(cp.can_valid for cp in self.can_parsers if cp is not None)
     ret.canTimeout = any(cp.bus_timeout for cp in self.can_parsers if cp is not None)
@@ -342,7 +342,7 @@ class CarInterfaceBase(ABC):
     if ret.cruiseState.speedCluster == 0:
       ret.cruiseState.speedCluster = ret.cruiseState.speed
 
-    # FrogPilot variables
+    # KoiPilot variables
     fp_ret.alwaysOnLateralAllowed = self.always_on_lateral_allowed
     fp_ret.distancePressed = bool(self.CS.distance_button)
     fp_ret.ecoGear |= ret.gearShifter == GearShifter.eco
@@ -402,8 +402,8 @@ class CarInterfaceBase(ABC):
       if b.type == ButtonType.cancel:
         events.add(EventName.buttonCancel)
 
-      # FrogPilot button presses
-      if b.type == FrogPilotButtonType.lkas and b.pressed:
+      # KoiPilot button presses
+      if b.type == KoiPilotButtonType.lkas and b.pressed:
         self.always_on_lateral_allowed = not self.always_on_lateral_allowed
 
     # Handle permanent and temporary steering faults
@@ -476,7 +476,7 @@ class CarStateBase(ABC):
     K = get_kalman_gain(DT_CTRL, np.array(A), np.array(C), np.array(Q), R)
     self.v_ego_kf = KF1D(x0=x0, A=A, C=C[0], K=K)
 
-    # FrogPilot variables
+    # KoiPilot variables
     self.FPCP = FPCP
 
     self.cruise_decreased = False

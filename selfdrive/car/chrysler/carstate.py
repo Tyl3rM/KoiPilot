@@ -3,7 +3,7 @@ from openpilot.common.conversions import Conversions as CV
 from opendbc.can.parser import CANParser
 from opendbc.can.can_define import CANDefine
 from openpilot.selfdrive.car.interfaces import CarStateBase
-from openpilot.selfdrive.car.chrysler.values import ChryslerFrogPilotFlags, DBC, STEER_THRESHOLD, RAM_CARS
+from openpilot.selfdrive.car.chrysler.values import ChryslerKoiPilotFlags, DBC, STEER_THRESHOLD, RAM_CARS
 
 
 class CarState(CarStateBase):
@@ -15,7 +15,7 @@ class CarState(CarStateBase):
     self.auto_high_beam = 0
     self.button_counter = 0
     self.lkas_car_model = -1
-    self.button_message = "CRUISE_BUTTONS_ALT" if FPCP.fpFlags & ChryslerFrogPilotFlags.RAM_HD_ALT_BUTTONS else "CRUISE_BUTTONS"
+    self.button_message = "CRUISE_BUTTONS_ALT" if FPCP.fpFlags & ChryslerKoiPilotFlags.RAM_HD_ALT_BUTTONS else "CRUISE_BUTTONS"
 
     if CP.carFingerprint in RAM_CARS:
       self.shifter_values = can_define.dv["Transmission_Status"]["Gear_State"]
@@ -25,10 +25,10 @@ class CarState(CarStateBase):
     self.prev_distance_button = 0
     self.distance_button = 0
 
-  def update(self, cp, cp_cam, frogpilot_toggles):
+  def update(self, cp, cp_cam, koipilot_toggles):
 
     ret = car.CarState.new_message()
-    fp_ret = custom.FrogPilotCarState.new_message()
+    fp_ret = custom.KoiPilotCarState.new_message()
 
     self.prev_distance_button = self.distance_button
     self.distance_button = cp.vl[self.button_message]["ACC_Distance_Dec"]
@@ -103,7 +103,7 @@ class CarState(CarStateBase):
     self.lkas_car_model = cp_cam.vl["DAS_6"]["CAR_MODEL"]
     self.button_counter = cp.vl[self.button_message]["COUNTER"]
 
-    # FrogPilot CarState functions
+    # KoiPilot CarState functions
     fp_ret.brakeLights = bool(cp.vl["ESP_1"]["BRAKE_PRESSED_ACC"])
 
     self.lkas_previously_enabled = self.lkas_enabled
@@ -124,7 +124,7 @@ class CarState(CarStateBase):
 
   @staticmethod
   def get_can_parser(CP, FPCP):
-    button_message = "CRUISE_BUTTONS_ALT" if FPCP.fpFlags & ChryslerFrogPilotFlags.RAM_HD_ALT_BUTTONS else "CRUISE_BUTTONS"
+    button_message = "CRUISE_BUTTONS_ALT" if FPCP.fpFlags & ChryslerKoiPilotFlags.RAM_HD_ALT_BUTTONS else "CRUISE_BUTTONS"
     messages = [
       # sig_address, frequency
       ("ESP_1", 50),

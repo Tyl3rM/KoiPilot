@@ -49,18 +49,18 @@ OnroadWindow::OnroadWindow(QWidget *parent) : QWidget(parent) {
   QObject::connect(uiState(), &UIState::offroadTransition, this, &OnroadWindow::offroadTransition);
   QObject::connect(uiState(), &UIState::primeChanged, this, &OnroadWindow::primeChanged);
 
-  // FrogPilot variables
-  frogpilot_onroad = new FrogPilotOnroadWindow(this);
-  frogpilot_onroad->setAttribute(Qt::WA_TransparentForMouseEvents, true);
+  // KoiPilot variables
+  koipilot_onroad = new KoiPilotOnroadWindow(this);
+  koipilot_onroad->setAttribute(Qt::WA_TransparentForMouseEvents, true);
 }
 
 void OnroadWindow::resizeEvent(QResizeEvent *event) {
   QWidget::resizeEvent(event);
 
-  frogpilot_onroad->setGeometry(rect());
+  koipilot_onroad->setGeometry(rect());
 }
 
-void OnroadWindow::updateState(const UIState &s, const FrogPilotUIState &fs) {
+void OnroadWindow::updateState(const UIState &s, const KoiPilotUIState &fs) {
   if (!s.scene.started) {
     return;
   }
@@ -81,21 +81,21 @@ void OnroadWindow::updateState(const UIState &s, const FrogPilotUIState &fs) {
     update();
   }
 
-  // FrogPilot variables
-  frogpilot_onroad->bg = bg;
-  frogpilot_onroad->fps = nvg->fps;
+  // KoiPilot variables
+  koipilot_onroad->bg = bg;
+  koipilot_onroad->fps = nvg->fps;
 
-  nvg->frogpilot_nvg->alertHeight = alerts->alertHeight;
+  nvg->koipilot_nvg->alertHeight = alerts->alertHeight;
 
-  frogpilot_onroad->updateState(s, fs);
+  koipilot_onroad->updateState(s, fs);
 }
 
 void OnroadWindow::mousePressEvent(QMouseEvent* e) {
-  FrogPilotUIState &fs = *frogpilotUIState();
-  QJsonObject &frogpilot_toggles = fs.frogpilot_toggles;
+  KoiPilotUIState &fs = *koipilotUIState();
+  QJsonObject &koipilot_toggles = fs.koipilot_toggles;
   SubMaster &fpsm = *(fs.sm);
 
-  if (fpsm["frogpilotPlan"].getFrogpilotPlan().getSpeedLimitChanged() && nvg->frogpilot_nvg->newSpeedLimitRect.contains(e->pos())) {
+  if (fpsm["koipilotPlan"].getKoipilotPlan().getSpeedLimitChanged() && nvg->koipilot_nvg->newSpeedLimitRect.contains(e->pos())) {
     fs.params_memory.putBool("SpeedLimitAccepted", true);
     return;
   }
@@ -103,31 +103,31 @@ void OnroadWindow::mousePressEvent(QMouseEvent* e) {
 #ifdef ENABLE_MAPS
   if (map != nullptr) {
     bool sidebarVisible = geometry().x() > 0;
-    bool show_map = !sidebarVisible && !frogpilot_toggles.value("hide_map").toBool();
+    bool show_map = !sidebarVisible && !koipilot_toggles.value("hide_map").toBool();
     map->setVisible(show_map && !map->isVisible());
-    if (map->isVisible() && frogpilot_toggles.value("full_map").toBool()) {
-      nvg->frogpilot_nvg->bigMapOpen = false;
+    if (map->isVisible() && koipilot_toggles.value("full_map").toBool()) {
+      nvg->koipilot_nvg->bigMapOpen = false;
 
       map->setFixedSize(this->size());
 
       alerts->setVisible(false);
       nvg->setVisible(false);
-    } else if (map->isVisible() && frogpilot_toggles.value("big_map").toBool()) {
-      nvg->frogpilot_nvg->bigMapOpen = true;
+    } else if (map->isVisible() && koipilot_toggles.value("big_map").toBool()) {
+      nvg->koipilot_nvg->bigMapOpen = true;
 
       map->setFixedWidth(topWidget(this)->width() * 3 / 4 - UI_BORDER_SIZE);
 
       alerts->setVisible(true);
       nvg->setVisible(true);
     } else {
-      nvg->frogpilot_nvg->bigMapOpen = false;
+      nvg->koipilot_nvg->bigMapOpen = false;
 
       map->setFixedWidth(topWidget(this)->width() / 2 - UI_BORDER_SIZE);
 
       alerts->setVisible(true);
       nvg->setVisible(true);
     }
-    nvg->screen_recorder->setVisible(!map->isVisible() && frogpilot_toggles.value("screen_recorder").toBool());
+    nvg->screen_recorder->setVisible(!map->isVisible() && koipilot_toggles.value("screen_recorder").toBool());
   }
 #endif
   // propagation event to parent(HomeWindow)
@@ -135,10 +135,10 @@ void OnroadWindow::mousePressEvent(QMouseEvent* e) {
 }
 
 void OnroadWindow::createMapWidget() {
-  FrogPilotUIState &fs = *frogpilotUIState();
-  QJsonObject &frogpilot_toggles = fs.frogpilot_toggles;
+  KoiPilotUIState &fs = *koipilotUIState();
+  QJsonObject &koipilot_toggles = fs.koipilot_toggles;
 
-  if (frogpilot_toggles.value("hide_map").toBool()) {
+  if (koipilot_toggles.value("hide_map").toBool()) {
     return;
   }
 

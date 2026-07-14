@@ -332,11 +332,11 @@ class LongitudinalMpc:
     lead_xv = np.column_stack((x_lead_traj, v_lead_traj))
     return lead_xv
 
-  def process_lead(self, model_lead, radar_lead, frogpilot_toggles, traffic_mode_active):
+  def process_lead(self, model_lead, radar_lead, koipilot_toggles, traffic_mode_active):
     v_ego = self.x0[1]
 
-    if (frogpilot_toggles.human_following or traffic_mode_active) and frogpilot_toggles.model_version == "v9":
-      if model_lead.prob > frogpilot_toggles.lead_detection_probability and radar_lead.status:
+    if (koipilot_toggles.human_following or traffic_mode_active) and koipilot_toggles.model_version == "v9":
+      if model_lead.prob > koipilot_toggles.lead_detection_probability and radar_lead.status:
         # Anchor at radar's trusted h=0, use model's delta for h>0. On radarless, radarState
         # is synthesized from the model (radard.get_RadarState_from_vision), so this collapses
         # to `x - RADAR_TO_CAMERA` and `v_ego + (model.v - model_v_ego)` — identical to the
@@ -378,13 +378,13 @@ class LongitudinalMpc:
     a_lead = np.clip(a_lead, -10., 5.)
     return self.extrapolate_lead(x_lead, v_lead, a_lead, a_lead_tau)
 
-  def update(self, v_cruise, modelV2, radarstate, x, v, a, j, t_follow, accel_min, accel_max, frogpilot_toggles, traffic_mode_active, personality=log.LongitudinalPersonality.standard):
+  def update(self, v_cruise, modelV2, radarstate, x, v, a, j, t_follow, accel_min, accel_max, koipilot_toggles, traffic_mode_active, personality=log.LongitudinalPersonality.standard):
     v_ego = self.x0[1]
     model_leads = modelV2.leadsV3
-    self.status = model_leads[0].prob > frogpilot_toggles.lead_detection_probability or model_leads[1].prob > frogpilot_toggles.lead_detection_probability
+    self.status = model_leads[0].prob > koipilot_toggles.lead_detection_probability or model_leads[1].prob > koipilot_toggles.lead_detection_probability
 
-    lead_xv_0 = self.process_lead(model_leads[0], radarstate.leadOne, frogpilot_toggles, traffic_mode_active)
-    lead_xv_1 = self.process_lead(model_leads[1], radarstate.leadTwo, frogpilot_toggles, traffic_mode_active)
+    lead_xv_0 = self.process_lead(model_leads[0], radarstate.leadOne, koipilot_toggles, traffic_mode_active)
+    lead_xv_1 = self.process_lead(model_leads[1], radarstate.leadTwo, koipilot_toggles, traffic_mode_active)
     self.lead_xv_0 = lead_xv_0
     self.lead_xv_1 = lead_xv_1
 

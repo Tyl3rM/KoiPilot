@@ -49,7 +49,7 @@ std::atomic<bool> ignition(false);
 
 ExitHandler do_exit;
 
-// FrogPilot variables
+// KoiPilot variables
 static uint64_t last_door_lock_command_time = 0;
 
 bool check_all_connected(const std::vector<Panda *> &pandas) {
@@ -122,7 +122,7 @@ bool safety_setter_thread(std::vector<Panda *> pandas) {
   cereal::CarParams::SafetyModel safety_model;
   uint16_t safety_param;
 
-  std::string fp_params = p.get("FrogPilotCarParams");
+  std::string fp_params = p.get("KoiPilotCarParams");
   AlignedBuffer fp_aligned_buf;
   std::unique_ptr<capnp::FlatArrayMessageReader> fp_msg;
   if (fp_params.size() > 0) {
@@ -144,7 +144,7 @@ bool safety_setter_thread(std::vector<Panda *> pandas) {
     }
 
     if (fp_msg) {
-      auto fp_root = fp_msg->getRoot<cereal::FrogPilotCarParams>();
+      auto fp_root = fp_msg->getRoot<cereal::KoiPilotCarParams>();
       auto fp_safety_configs = fp_root.getSafetyConfigs();
       if (fp_safety_configs.size() > i) {
         safety_param |= fp_safety_configs[i].getSafetyParam();
@@ -213,7 +213,7 @@ void can_send_thread(std::vector<Panda *> pandas, bool fake_send) {
       LOGE("sendcan too old to send: %" PRIu64 ", %" PRIu64, nanos_since_boot(), event.getLogMonoTime());
     }
 
-    // FrogPilot variables
+    // KoiPilot variables
     for (const cereal::CanData::Reader &can : event.getSendcan()) {
       if (can.getAddress() == 0x750) {
         last_door_lock_command_time = nanos_since_boot();

@@ -19,11 +19,11 @@ from openpilot.system.version import get_build_metadata
 FRAME_FINGERPRINT = 100  # 1s
 
 EventName = car.CarEvent.EventName
-FrogPilotEventName = custom.FrogPilotCarEvent.EventName
+KoiPilotEventName = custom.KoiPilotCarEvent.EventName
 
 
 def get_startup_event(car_recognized, controller_available, fw_seen):
-  event = FrogPilotEventName.customStartupAlert
+  event = KoiPilotEventName.customStartupAlert
 
   if not car_recognized:
     if fw_seen:
@@ -189,12 +189,12 @@ def get_car_interface(CP, FPCP):
   return CarInterface(CP, FPCP, CarController, CarState)
 
 
-def get_car(logcan, sendcan, experimental_long_allowed, params, num_pandas=1, frogpilot_toggles=None):
+def get_car(logcan, sendcan, experimental_long_allowed, params, num_pandas=1, koipilot_toggles=None):
   candidate, fingerprints, vin, car_fw, source, exact_match = fingerprint(logcan, sendcan, num_pandas)
 
-  if candidate is None or frogpilot_toggles.force_fingerprint:
-    if frogpilot_toggles.car_model is not None:
-      candidate = frogpilot_toggles.car_model
+  if candidate is None or koipilot_toggles.force_fingerprint:
+    if koipilot_toggles.car_model is not None:
+      candidate = koipilot_toggles.car_model
     else:
       cloudlog.event("car doesn't match any fingerprints", fingerprints=repr(fingerprints), error=True)
       candidate = "MOCK"
@@ -202,13 +202,13 @@ def get_car(logcan, sendcan, experimental_long_allowed, params, num_pandas=1, fr
     params.put_nonblocking("CarMake", candidate.split('_')[0].title())
     params.put_nonblocking("CarModel", candidate)
 
-  if frogpilot_toggles.block_user:
+  if koipilot_toggles.block_user:
     candidate = MOCK.MOCK
     sentry.capture_block()
 
   CarInterface, _, _ = interfaces[candidate]
-  CP = CarInterface.get_params(candidate, fingerprints, car_fw, experimental_long_allowed, frogpilot_toggles, docs=False)
-  FPCP = CarInterface.get_frogpilot_params(candidate, fingerprints, car_fw, CP, frogpilot_toggles)
+  CP = CarInterface.get_params(candidate, fingerprints, car_fw, experimental_long_allowed, koipilot_toggles, docs=False)
+  FPCP = CarInterface.get_koipilot_params(candidate, fingerprints, car_fw, CP, koipilot_toggles)
   CP.carVin = vin
   CP.carFw = car_fw
   CP.fingerprintSource = source

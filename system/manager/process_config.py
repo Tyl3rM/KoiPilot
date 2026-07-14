@@ -7,60 +7,60 @@ from openpilot.system.manager.process import PythonProcess, NativeProcess, Daemo
 
 WEBCAM = os.getenv("USE_WEBCAM") is not None
 
-def driverview(started: bool, params: Params, CP: car.CarParams, classic_model, tinygrad_model, frogpilot_toggles) -> bool:
+def driverview(started: bool, params: Params, CP: car.CarParams, classic_model, tinygrad_model, koipilot_toggles) -> bool:
   return started or params.get_bool("IsDriverViewEnabled")
 
-def notcar(started: bool, params: Params, CP: car.CarParams, classic_model, tinygrad_model, frogpilot_toggles) -> bool:
+def notcar(started: bool, params: Params, CP: car.CarParams, classic_model, tinygrad_model, koipilot_toggles) -> bool:
   return started and CP.notCar
 
-def iscar(started: bool, params: Params, CP: car.CarParams, classic_model, tinygrad_model, frogpilot_toggles) -> bool:
+def iscar(started: bool, params: Params, CP: car.CarParams, classic_model, tinygrad_model, koipilot_toggles) -> bool:
   return started and not CP.notCar
 
-def logging(started, params, CP: car.CarParams, classic_model, tinygrad_model, frogpilot_toggles) -> bool:
+def logging(started, params, CP: car.CarParams, classic_model, tinygrad_model, koipilot_toggles) -> bool:
   run = (not CP.notCar) or not params.get_bool("DisableLogging")
   return started and run
 
 def ublox_available() -> bool:
   return os.path.exists('/dev/ttyHS0') and not os.path.exists('/persist/comma/use-quectel-gps')
 
-def ublox(started, params, CP: car.CarParams, classic_model, tinygrad_model, frogpilot_toggles) -> bool:
+def ublox(started, params, CP: car.CarParams, classic_model, tinygrad_model, koipilot_toggles) -> bool:
   use_ublox = ublox_available()
   if use_ublox != params.get_bool("UbloxAvailable"):
     params.put_bool("UbloxAvailable", use_ublox)
   return started and use_ublox
 
-def qcomgps(started, params, CP: car.CarParams, classic_model, tinygrad_model, frogpilot_toggles) -> bool:
+def qcomgps(started, params, CP: car.CarParams, classic_model, tinygrad_model, koipilot_toggles) -> bool:
   return started and not ublox_available()
 
-def always_run(started, params, CP: car.CarParams, classic_model, tinygrad_model, frogpilot_toggles) -> bool:
+def always_run(started, params, CP: car.CarParams, classic_model, tinygrad_model, koipilot_toggles) -> bool:
   return True
 
-def only_onroad(started: bool, params, CP: car.CarParams, classic_model, tinygrad_model, frogpilot_toggles) -> bool:
+def only_onroad(started: bool, params, CP: car.CarParams, classic_model, tinygrad_model, koipilot_toggles) -> bool:
   return started
 
-def only_offroad(started, params, CP: car.CarParams, classic_model, tinygrad_model, frogpilot_toggles) -> bool:
+def only_offroad(started, params, CP: car.CarParams, classic_model, tinygrad_model, koipilot_toggles) -> bool:
   return not started
 
-# FrogPilot functions
-def allow_logging(started, params, CP: car.CarParams, classic_model, tinygrad_model, frogpilot_toggles) -> bool:
-  return not frogpilot_toggles.no_logging and logging(started, params, CP, classic_model, tinygrad_model, frogpilot_toggles)
+# KoiPilot functions
+def allow_logging(started, params, CP: car.CarParams, classic_model, tinygrad_model, koipilot_toggles) -> bool:
+  return not koipilot_toggles.no_logging and logging(started, params, CP, classic_model, tinygrad_model, koipilot_toggles)
 
-def allow_uploads(started, params, CP: car.CarParams, classic_model, tinygrad_model, frogpilot_toggles) -> bool:
-  return not frogpilot_toggles.no_uploads or frogpilot_toggles.no_onroad_uploads
+def allow_uploads(started, params, CP: car.CarParams, classic_model, tinygrad_model, koipilot_toggles) -> bool:
+  return not koipilot_toggles.no_uploads or koipilot_toggles.no_onroad_uploads
 
-def run_classic_modeld(started, params, CP: car.CarParams, classic_model, tinygrad_model, frogpilot_toggles) -> bool:
+def run_classic_modeld(started, params, CP: car.CarParams, classic_model, tinygrad_model, koipilot_toggles) -> bool:
   return started and classic_model
 
-def run_frogpilot_telemetry(started, params, CP: car.CarParams, classic_model, tinygrad_model, frogpilot_toggles) -> bool:
-  return frogpilot_toggles.frogpilot_telemetry and not frogpilot_toggles.no_logging and not frogpilot_toggles.no_uploads
+def run_koipilot_telemetry(started, params, CP: car.CarParams, classic_model, tinygrad_model, koipilot_toggles) -> bool:
+  return koipilot_toggles.koipilot_telemetry and not koipilot_toggles.no_logging and not koipilot_toggles.no_uploads
 
-def run_new_modeld(started, params, CP: car.CarParams, classic_model, tinygrad_model, frogpilot_toggles) -> bool:
+def run_new_modeld(started, params, CP: car.CarParams, classic_model, tinygrad_model, koipilot_toggles) -> bool:
   return started and not (classic_model or tinygrad_model)
 
-def run_speed_limit_filler(started, params, CP: car.CarParams, classic_model, tinygrad_model, frogpilot_toggles) -> bool:
-  return frogpilot_toggles.speed_limit_filler
+def run_speed_limit_filler(started, params, CP: car.CarParams, classic_model, tinygrad_model, koipilot_toggles) -> bool:
+  return koipilot_toggles.speed_limit_filler
 
-def run_tinygrad_modeld(started, params, CP: car.CarParams, classic_model, tinygrad_model, frogpilot_toggles) -> bool:
+def run_tinygrad_modeld(started, params, CP: car.CarParams, classic_model, tinygrad_model, koipilot_toggles) -> bool:
   return started and tinygrad_model
 
 procs = [
@@ -79,7 +79,7 @@ procs = [
   NativeProcess("loggerd", "system/loggerd", ["./loggerd"], allow_logging),
   NativeProcess("modeld", "selfdrive/modeld", ["./modeld"], run_new_modeld),
   NativeProcess("mapsd", "selfdrive/navd", ["./mapsd"], run_classic_modeld),
-  PythonProcess("navmodeld", "frogpilot.classic_modeld.navmodeld", run_classic_modeld),
+  PythonProcess("navmodeld", "koipilot.classic_modeld.navmodeld", run_classic_modeld),
   NativeProcess("sensord", "system/sensord", ["./sensord"], only_onroad, enabled=not PC),
   NativeProcess("ui", "selfdrive/ui", ["./ui"], always_run, watchdog_max_dt=(5 if not PC else None)),
   PythonProcess("soundd", "selfdrive.ui.soundd", only_onroad),
@@ -112,14 +112,14 @@ procs = [
   PythonProcess("webrtcd", "system.webrtc.webrtcd", notcar),
   PythonProcess("webjoystick", "tools.bodyteleop.web", notcar),
 
-  # FrogPilot processes
-  NativeProcess("classic_modeld", "frogpilot/classic_modeld", ["./classic_modeld"], run_classic_modeld),
-  PythonProcess("frogpilot_process", "frogpilot.frogpilot_process", always_run),
-  PythonProcess("frogpilot_telemetry", "frogpilot.system.frogpilot_telemetry", run_frogpilot_telemetry, enabled=not PC),
-  PythonProcess("mapd", "frogpilot.navigation.mapd", always_run),
-  PythonProcess("speed_limit_filler", "frogpilot.system.speed_limit_filler", run_speed_limit_filler),
-  PythonProcess("the_pond", "frogpilot.system.the_pond.the_pond", always_run),
-  PythonProcess("tinygrad_modeld", "frogpilot.tinygrad_modeld.tinygrad_modeld", run_tinygrad_modeld),
+  # KoiPilot processes
+  NativeProcess("classic_modeld", "koipilot/classic_modeld", ["./classic_modeld"], run_classic_modeld),
+  PythonProcess("koipilot_process", "koipilot.koipilot_process", always_run),
+  PythonProcess("koipilot_telemetry", "koipilot.system.koipilot_telemetry", run_koipilot_telemetry, enabled=not PC),
+  PythonProcess("mapd", "koipilot.navigation.mapd", always_run),
+  PythonProcess("speed_limit_filler", "koipilot.system.speed_limit_filler", run_speed_limit_filler),
+  PythonProcess("the_pond", "koipilot.system.the_pond.the_pond", always_run),
+  PythonProcess("tinygrad_modeld", "koipilot.tinygrad_modeld.tinygrad_modeld", run_tinygrad_modeld),
 ]
 
 managed_processes = {p.name: p for p in procs}

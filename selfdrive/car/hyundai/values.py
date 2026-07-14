@@ -16,7 +16,7 @@ class CarControllerParams:
   ACCEL_MIN = -3.5 # m/s
   ACCEL_MAX = 2.0 # m/s
 
-  def __init__(self, CP, vEgoRaw=100., frogpilot_toggles=None):
+  def __init__(self, CP, vEgoRaw=100., koipilot_toggles=None):
     self.STEER_DELTA_UP = 3
     self.STEER_DELTA_DOWN = 7
     self.STEER_DRIVER_ALLOWANCE = 50
@@ -25,7 +25,7 @@ class CarControllerParams:
     self.STEER_THRESHOLD = 150
     self.STEER_STEP = 1  # 100 Hz
 
-    if CP.carFingerprint in CANFD_CAR and frogpilot_toggles and frogpilot_toggles.taco_tune_hacks:
+    if CP.carFingerprint in CANFD_CAR and koipilot_toggles and koipilot_toggles.taco_tune_hacks:
       self.STEER_MAX = 384 if vEgoRaw < 11. else 330
       self.STEER_DRIVER_ALLOWANCE = 350
       self.STEER_DRIVER_MULTIPLIER = 2
@@ -102,7 +102,7 @@ class HyundaiFlags(IntFlag):
 
   MIN_STEER_32_MPH = 2 ** 23
 
-class HyundaiFrogPilotFlags(IntFlag):
+class HyundaiKoiPilotFlags(IntFlag):
   CAN_LFA_BTN = 1
   LKAS12 = 2
   NAV_MSG = 2 ** 2

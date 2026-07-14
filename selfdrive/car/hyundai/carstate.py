@@ -7,7 +7,7 @@ from openpilot.common.conversions import Conversions as CV
 from opendbc.can.parser import CANParser
 from opendbc.can.can_define import CANDefine
 from openpilot.selfdrive.car.hyundai.hyundaicanfd import CanBus
-from openpilot.selfdrive.car.hyundai.values import HyundaiFlags, HyundaiFrogPilotFlags, CAR, DBC, CAN_GEARS, CAMERA_SCC_CAR, \
+from openpilot.selfdrive.car.hyundai.values import HyundaiFlags, HyundaiKoiPilotFlags, CAR, DBC, CAN_GEARS, CAMERA_SCC_CAR, \
                                                    CANFD_CAR, Buttons, CarControllerParams
 from openpilot.selfdrive.car.interfaces import CarStateBase
 
@@ -25,11 +25,11 @@ def calculate_speed_limit(CP, FPCP, cp, cp_cam):
       speed_limit_bus = cp_cam
     speed_limit = speed_limit_bus.vl["CLUSTER_SPEED_LIMIT"]["SPEED_LIMIT_1"]
   else:
-    if FPCP.fpFlags & HyundaiFrogPilotFlags.LKAS12:
+    if FPCP.fpFlags & HyundaiKoiPilotFlags.LKAS12:
       speed_limit = cp_cam.vl["LKAS12"]["CF_Lkas_TsrSpeed_Display_Clu"]
     else:
       speed_limit = 0
-    if speed_limit in (0, 255) and FPCP.fpFlags & HyundaiFrogPilotFlags.NAV_MSG:
+    if speed_limit in (0, 255) and FPCP.fpFlags & HyundaiKoiPilotFlags.NAV_MSG:
       speed_limit = cp.vl["Navi_HU"]["SpeedLim_Nav_Clu"]
 
   if speed_limit not in (0, 255):
@@ -74,18 +74,18 @@ class CarState(CarStateBase):
 
     self.params = CarControllerParams(CP)
 
-    # FrogPilot variables
+    # KoiPilot variables
     self.main_enabled = False
 
     self.active_mode = 0
     self.drive_mode_prev = 0
 
-  def update(self, cp, cp_cam, frogpilot_toggles):
+  def update(self, cp, cp_cam, koipilot_toggles):
     if self.CP.carFingerprint in CANFD_CAR:
-      return self.update_canfd(cp, cp_cam, frogpilot_toggles)
+      return self.update_canfd(cp, cp_cam, koipilot_toggles)
 
     ret = car.CarState.new_message()
-    fp_ret = custom.FrogPilotCarState.new_message()
+    fp_ret = custom.KoiPilotCarState.new_message()
     cp_cruise = cp_cam if self.CP.carFingerprint in CAMERA_SCC_CAR else cp
     self.is_metric = cp.vl["CLU11"]["CF_Clu_SPEED_UNIT"] == 0
     speed_conv = CV.KPH_TO_MS if self.is_metric else CV.MPH_TO_MS
@@ -197,24 +197,24 @@ class CarState(CarStateBase):
     if self.prev_main_buttons == 0 and self.main_buttons[-1] != 0:
       self.main_enabled = not self.main_enabled
 
-    # FrogPilot CarState functions
+    # KoiPilot CarState functions
     fp_ret.brakeLights = bool(cp.vl["TCS13"]["BrakeLight"])
 
-    if self.FPCP.fpFlags & HyundaiFrogPilotFlags.LKAS12 or self.FPCP.fpFlags & HyundaiFrogPilotFlags.NAV_MSG:
+    if self.FPCP.fpFlags & HyundaiKoiPilotFlags.LKAS12 or self.FPCP.fpFlags & HyundaiKoiPilotFlags.NAV_MSG:
       fp_ret.dashboardSpeedLimit = calculate_speed_limit(self.CP, self.FPCP, cp, cp_cam) * speed_conv
 
     self.prev_distance_button = self.distance_button
     self.distance_button = self.cruise_buttons[-1] == Buttons.GAP_DIST
 
     self.lkas_previously_enabled = self.lkas_enabled
-    if self.FPCP.fpFlags & HyundaiFrogPilotFlags.CAN_LFA_BTN:
+    if self.FPCP.fpFlags & HyundaiKoiPilotFlags.CAN_LFA_BTN:
       self.lkas_enabled = cp.vl["BCM_PO_11"]["LFA_Pressed"]
 
     return ret, fp_ret
 
-  def update_canfd(self, cp, cp_cam, frogpilot_toggles):
+  def update_canfd(self, cp, cp_cam, koipilot_toggles):
     ret = car.CarState.new_message()
-    fp_ret = custom.FrogPilotCarState.new_message()
+    fp_ret = custom.KoiPilotCarState.new_message()
 
     self.is_metric = cp.vl["CRUISE_BUTTONS_ALT"]["DISTANCE_UNIT"] != 1
     speed_factor = CV.KPH_TO_MS if self.is_metric else CV.MPH_TO_MS
@@ -301,12 +301,12 @@ class CarState(CarStateBase):
       self.hda2_lfa_block_msg = copy.copy(cp_cam.vl["CAM_0x362"] if self.CP.flags & HyundaiFlags.CANFD_HDA2_ALT_STEERING
                                           else cp_cam.vl["CAM_0x2a4"])
 
-    # FrogPilot CarState functions
-    self.params = CarControllerParams(self.CP, ret.vEgoRaw, frogpilot_toggles)
+    # KoiPilot CarState functions
+    self.params = CarControllerParams(self.CP, ret.vEgoRaw, koipilot_toggles)
 
     fp_ret.brakeLights = bool(cp.vl["TCS"]["DriverBraking"])
 
-    if self.FPCP.fpFlags & HyundaiFrogPilotFlags.NAV_MSG:
+    if self.FPCP.fpFlags & HyundaiKoiPilotFlags.NAV_MSG:
       fp_ret.dashboardSpeedLimit = calculate_speed_limit(self.CP, self.FPCP, cp, cp_cam) * speed_factor
 
     self.prev_distance_button = self.distance_button
@@ -374,10 +374,10 @@ class CarState(CarStateBase):
     else:
       messages.append(("LVR12", 100))
 
-    if FPCP.fpFlags & HyundaiFrogPilotFlags.CAN_LFA_BTN:
+    if FPCP.fpFlags & HyundaiKoiPilotFlags.CAN_LFA_BTN:
       messages.append(("BCM_PO_11", 50))
 
-    if FPCP.fpFlags & HyundaiFrogPilotFlags.NAV_MSG:
+    if FPCP.fpFlags & HyundaiKoiPilotFlags.NAV_MSG:
       messages.append(("Navi_HU", 5))
 
     return CANParser(DBC[CP.carFingerprint]["pt"], messages, 0)
@@ -400,7 +400,7 @@ class CarState(CarStateBase):
       if CP.flags & HyundaiFlags.USE_FCA.value:
         messages.append(("FCA11", 50))
 
-    if FPCP.fpFlags & HyundaiFrogPilotFlags.LKAS12:
+    if FPCP.fpFlags & HyundaiKoiPilotFlags.LKAS12:
       messages.append(("LKAS12", 10))
 
     return CANParser(DBC[CP.carFingerprint]["pt"], messages, 2)
@@ -439,7 +439,7 @@ class CarState(CarStateBase):
         ("SCC_CONTROL", 50),
       ]
 
-    if CP.flags & HyundaiFlags.CANFD_HDA2 and FPCP.fpFlags & HyundaiFrogPilotFlags.NAV_MSG:
+    if CP.flags & HyundaiFlags.CANFD_HDA2 and FPCP.fpFlags & HyundaiKoiPilotFlags.NAV_MSG:
       messages.append(("CLUSTER_SPEED_LIMIT", 10))
 
     return CANParser(DBC[CP.carFingerprint]["pt"], messages, CanBus(CP).ECAN)
@@ -455,7 +455,7 @@ class CarState(CarStateBase):
         ("SCC_CONTROL", 50),
       ]
 
-    if not (CP.flags & HyundaiFlags.CANFD_HDA2) and FPCP.fpFlags & HyundaiFrogPilotFlags.NAV_MSG:
+    if not (CP.flags & HyundaiFlags.CANFD_HDA2) and FPCP.fpFlags & HyundaiKoiPilotFlags.NAV_MSG:
       messages.append(("CLUSTER_SPEED_LIMIT", 10))
 
     return CANParser(DBC[CP.carFingerprint]["pt"], messages, CanBus(CP).CAM)

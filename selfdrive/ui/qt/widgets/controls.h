@@ -133,7 +133,7 @@ public:
     toggle.update();
   }
 
-  // FrogPilot variables
+  // KoiPilot variables
   void forceOn(bool force) {
     toggle.setEnabled(!force);
     if (force && !toggle.on) {

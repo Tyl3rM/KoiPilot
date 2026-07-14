@@ -192,7 +192,7 @@ void InputDialog::setMinLength(int length) {
   minLength = length;
 }
 
-// FrogPilot functions
+// KoiPilot functions
 void InputDialog::setMaxLength(int length) {
   maxLength = length;
 }

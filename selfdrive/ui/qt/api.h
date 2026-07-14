@@ -7,7 +7,7 @@
 
 #include "common/util.h"
 
-#include "frogpilot/ui/qt/widgets/frogpilot_controls.h"
+#include "koipilot/ui/qt/widgets/koipilot_controls.h"
 
 namespace CommaApi {
 

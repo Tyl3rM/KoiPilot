@@ -18,8 +18,8 @@ from openpilot.system.athena.registration import register, UNREGISTERED_DONGLE_I
 from openpilot.common.swaglog import cloudlog, add_file_handler
 from openpilot.system.version import get_build_metadata, terms_version, training_version
 
-from openpilot.frogpilot.common.frogpilot_functions import convert_params, frogpilot_boot_functions, setup_frogpilot, uninstall_frogpilot
-from openpilot.frogpilot.common.frogpilot_variables import EXCLUDED_KEYS, frogpilot_default_params, get_frogpilot_toggles, params_cache, params_memory
+from openpilot.koipilot.common.koipilot_functions import convert_params, koipilot_boot_functions, setup_koipilot, uninstall_koipilot
+from openpilot.koipilot.common.koipilot_variables import EXCLUDED_KEYS, koipilot_default_params, get_koipilot_toggles, params_cache, params_memory
 
 
 def manager_init() -> None:
@@ -34,8 +34,8 @@ def manager_init() -> None:
   if build_metadata.release_channel:
     params.clear_all(ParamKeyType.DEVELOPMENT_ONLY)
 
-  # FrogPilot variables
-  setup_frogpilot(build_metadata)
+  # KoiPilot variables
+  setup_koipilot(build_metadata)
   convert_params(params_cache)
 
   default_params: list[tuple[str, str | bytes]] = [
@@ -56,7 +56,7 @@ def manager_init() -> None:
   # set unset params
   reset_toggles = params.get_bool("DoToggleReset")
   reset_toggles_stock = params.get_bool("DoToggleResetStock")
-  for k, v, stock in [(k, v, v) for k, v in default_params] + [(k, v, stock) for k, v, _, stock in frogpilot_default_params]:
+  for k, v, stock in [(k, v, v) for k, v in default_params] + [(k, v, stock) for k, v, _, stock in koipilot_default_params]:
     if (reset_toggles or reset_toggles_stock) and k in EXCLUDED_KEYS:
       continue
 
@@ -71,7 +71,7 @@ def manager_init() -> None:
   params.remove("DoToggleReset")
   params.remove("DoToggleResetStock")
 
-  frogpilot_boot_functions(build_metadata, params_cache)
+  koipilot_boot_functions(build_metadata, params_cache)
 
   # Create folders needed for msgq
   try:
@@ -148,19 +148,19 @@ def manager_thread() -> None:
     ignore.append("pandad")
   ignore += [x for x in os.getenv("BLOCK", "").split(",") if len(x) > 0]
 
-  sm = messaging.SubMaster(['deviceState', 'carParams', 'frogpilotPlan'], poll='deviceState')
+  sm = messaging.SubMaster(['deviceState', 'carParams', 'koipilotPlan'], poll='deviceState')
   pm = messaging.PubMaster(['managerState'])
 
   write_onroad_params(False, params)
-  ensure_running(managed_processes.values(), False, params=params, CP=sm['carParams'], not_run=ignore, classic_model=False, tinygrad_model=False, frogpilot_toggles=get_frogpilot_toggles())
+  ensure_running(managed_processes.values(), False, params=params, CP=sm['carParams'], not_run=ignore, classic_model=False, tinygrad_model=False, koipilot_toggles=get_koipilot_toggles())
 
   started_prev = False
 
-  # FrogPilot variables
-  frogpilot_toggles = get_frogpilot_toggles()
+  # KoiPilot variables
+  koipilot_toggles = get_koipilot_toggles()
 
-  classic_model = frogpilot_toggles.classic_model
-  tinygrad_model = frogpilot_toggles.tinygrad_model
+  classic_model = koipilot_toggles.classic_model
+  tinygrad_model = koipilot_toggles.tinygrad_model
 
   while True:
     sm.update(1000)
@@ -168,14 +168,14 @@ def manager_thread() -> None:
     started = sm['deviceState'].started
 
     if started and not started_prev:
-      if not frogpilot_toggles.force_onroad:
+      if not koipilot_toggles.force_onroad:
         params.clear_all(ParamKeyType.CLEAR_ON_ONROAD_TRANSITION)
 
-      # FrogPilot variables
-      frogpilot_toggles = get_frogpilot_toggles()
+      # KoiPilot variables
+      koipilot_toggles = get_koipilot_toggles()
 
-      classic_model = frogpilot_toggles.classic_model
-      tinygrad_model = frogpilot_toggles.tinygrad_model
+      classic_model = koipilot_toggles.classic_model
+      tinygrad_model = koipilot_toggles.tinygrad_model
 
     elif not started and started_prev:
       params.clear_all(ParamKeyType.CLEAR_ON_OFFROAD_TRANSITION)
@@ -187,7 +187,7 @@ def manager_thread() -> None:
 
     started_prev = started
 
-    ensure_running(managed_processes.values(), started, params=params, CP=sm['carParams'], not_run=ignore, classic_model=classic_model, tinygrad_model=tinygrad_model, frogpilot_toggles=frogpilot_toggles)
+    ensure_running(managed_processes.values(), started, params=params, CP=sm['carParams'], not_run=ignore, classic_model=classic_model, tinygrad_model=tinygrad_model, koipilot_toggles=koipilot_toggles)
 
     running = ' '.join("{}{}\u001b[0m".format("\u001b[32m" if p.proc.is_alive() else "\u001b[31m", p.name)
                        for p in managed_processes.values() if p.proc)
@@ -210,9 +210,9 @@ def manager_thread() -> None:
     if shutdown:
       break
 
-    # Update FrogPilot variables
-    if sm['frogpilotPlan'].togglesUpdated:
-      frogpilot_toggles = get_frogpilot_toggles()
+    # Update KoiPilot variables
+    if sm['koipilotPlan'].togglesUpdated:
+      koipilot_toggles = get_koipilot_toggles()
 
 def main() -> None:
   manager_init()
@@ -233,7 +233,7 @@ def main() -> None:
   params = Params()
   if params.get_bool("DoUninstall"):
     cloudlog.warning("uninstalling")
-    uninstall_frogpilot()
+    uninstall_koipilot()
   elif params.get_bool("DoReboot"):
     cloudlog.warning("reboot")
     HARDWARE.reboot()

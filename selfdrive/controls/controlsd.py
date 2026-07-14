@@ -30,12 +30,12 @@ from openpilot.selfdrive.controls.lib.latcontrol_angle import LatControlAngle, S
 from openpilot.selfdrive.controls.lib.latcontrol_torque import LatControlTorque
 from openpilot.selfdrive.controls.lib.longcontrol import LongControl
 from openpilot.selfdrive.controls.lib.vehicle_model import VehicleModel
-from openpilot.frogpilot.tinygrad_modeld.tinygrad_modeld import LAT_SMOOTH_SECONDS
+from openpilot.koipilot.tinygrad_modeld.tinygrad_modeld import LAT_SMOOTH_SECONDS
 
 from openpilot.system.hardware import HARDWARE
 
-from openpilot.frogpilot.common.frogpilot_variables import get_frogpilot_toggles, params_memory
-from openpilot.frogpilot.controls.lib.neural_network_feedforward import LatControlNNFF
+from openpilot.koipilot.common.koipilot_variables import get_koipilot_toggles, params_memory
+from openpilot.koipilot.controls.lib.neural_network_feedforward import LatControlNNFF
 
 SOFT_DISABLE_TIME = 3  # seconds
 LDW_MIN_SPEED = 31 * CV.MPH_TO_MS
@@ -54,9 +54,9 @@ Desire = log.Desire
 LaneChangeState = log.LaneChangeState
 LaneChangeDirection = log.LaneChangeDirection
 EventName = car.CarEvent.EventName
-FrogPilotEventName = custom.FrogPilotCarEvent.EventName
+KoiPilotEventName = custom.KoiPilotCarEvent.EventName
 ButtonType = car.CarState.ButtonEvent.Type
-FrogPilotButtonType = custom.FrogPilotCarState.ButtonEvent.Type
+KoiPilotButtonType = custom.KoiPilotCarState.ButtonEvent.Type
 SafetyModel = car.CarParams.SafetyModel
 
 IGNORED_SAFETY_MODES = (SafetyModel.silent, SafetyModel.noOutput)
@@ -77,7 +77,7 @@ class Controls:
         self.CP = msg.as_builder()
       cloudlog.info("controlsd got CarParams")
 
-      with custom.FrogPilotCarParams.from_bytes(self.params.get("FrogPilotCarParams", block=True)) as fpmsg:
+      with custom.KoiPilotCarParams.from_bytes(self.params.get("KoiPilotCarParams", block=True)) as fpmsg:
         self.FPCP = fpmsg.as_builder()
 
       # Uses car interface helper functions, altering state won't be considered by card for actuation
@@ -89,7 +89,7 @@ class Controls:
     self.branch = get_short_branch()
 
     # Setup sockets
-    self.pm = messaging.PubMaster(['controlsState', 'carControl', 'onroadEvents', 'frogpilotControlsState', 'frogpilotOnroadEvents'])
+    self.pm = messaging.PubMaster(['controlsState', 'carControl', 'onroadEvents', 'koipilotControlsState', 'koipilotOnroadEvents'])
 
     self.sensor_packets = ["accelerometer", "gyroscope"]
     self.camera_packets = ["roadCameraState", "driverCameraState", "wideRoadCameraState"]
@@ -108,7 +108,7 @@ class Controls:
     self.sm = messaging.SubMaster(['deviceState', 'pandaStates', 'peripheralState', 'modelV2', 'liveCalibration',
                                    'carOutput', 'driverMonitoringState', 'longitudinalPlan', 'liveLocationKalman',
                                    'managerState', 'liveParameters', 'radarState', 'liveTorqueParameters', 'liveDelay',
-                                   'testJoystick', 'frogpilotCarState', 'frogpilotPlan'] + self.camera_packets + self.sensor_packets,
+                                   'testJoystick', 'koipilotCarState', 'koipilotPlan'] + self.camera_packets + self.sensor_packets,
                                   ignore_alive=ignore, ignore_avg_freq=ignore+['radarState', 'testJoystick'], ignore_valid=['testJoystick', ],
                                   frequency=int(1/DT_CTRL))
 
@@ -188,7 +188,7 @@ class Controls:
     # controlsd is driven by carState, expected at 100Hz
     self.rk = Ratekeeper(100, print_delay_threshold=None)
 
-    # FrogPilot variables
+    # KoiPilot variables
     self.belowSteerSpeed_shown = False
     self.distance_pressed_previously = False
     self.resumeRequired_shown = False
@@ -196,18 +196,18 @@ class Controls:
 
     self.display_timer = 0
 
-    self.frogpilot_events_prev = []
+    self.koipilot_events_prev = []
 
     self.event_names_to_clear = set()
 
     self.has_menu = self.CP.carName == "gm" and not (self.CP.flags & GMFlags.NO_CAMERA.value or self.CP.carFingerprint in CC_ONLY_CAR)
 
-    self.frogpilot_AM = AlertManager()
-    self.frogpilot_events = Events(frogpilot=True)
+    self.koipilot_AM = AlertManager()
+    self.koipilot_events = Events(koipilot=True)
 
-    self.frogpilot_toggles = get_frogpilot_toggles()
+    self.koipilot_toggles = get_koipilot_toggles()
 
-    if self.CP.lateralTuning.which() == "torque" and (self.frogpilot_toggles.nnff or self.frogpilot_toggles.nnff_lite):
+    if self.CP.lateralTuning.which() == "torque" and (self.koipilot_toggles.nnff or self.koipilot_toggles.nnff_lite):
       self.LaC = LatControlNNFF(self.CP, self.CI, DT_CTRL)
 
   def set_initial_state(self):
@@ -221,13 +221,13 @@ class Controls:
         self.state = State.enabled
 
   def contains_event_type(self, *event_types):
-    return any(self.events.contains(event_type) or self.frogpilot_events.contains(event_type) for event_type in event_types)
+    return any(self.events.contains(event_type) or self.koipilot_events.contains(event_type) for event_type in event_types)
 
   def update_events(self, CS):
     """Compute onroadEvents from carState"""
 
     self.events.clear()
-    self.frogpilot_events.clear()
+    self.koipilot_events.clear()
 
     # Add joystick event, static on cars, dynamic on nonCars
     if self.joystick_mode:
@@ -236,8 +236,8 @@ class Controls:
 
     # Add startup event
     if self.startup_event is not None:
-      if self.startup_event == FrogPilotEventName.customStartupAlert:
-        self.frogpilot_events.add(self.startup_event)
+      if self.startup_event == KoiPilotEventName.customStartupAlert:
+        self.koipilot_events.add(self.startup_event)
       else:
         self.events.add(self.startup_event)
       self.startup_event = None
@@ -304,21 +304,21 @@ class Controls:
       direction = self.sm['modelV2'].meta.laneChangeDirection
       if (CS.leftBlindspot and direction == LaneChangeDirection.left) or \
          (CS.rightBlindspot and direction == LaneChangeDirection.right):
-        if self.frogpilot_toggles.loud_blindspot_alert:
-          self.frogpilot_events.add(FrogPilotEventName.laneChangeBlockedLoud)
+        if self.koipilot_toggles.loud_blindspot_alert:
+          self.koipilot_events.add(KoiPilotEventName.laneChangeBlockedLoud)
         else:
           self.events.add(EventName.laneChangeBlocked)
       else:
         if direction == LaneChangeDirection.left:
-          if self.sm['frogpilotPlan'].laneWidthLeft >= self.frogpilot_toggles.lane_detection_width:
+          if self.sm['koipilotPlan'].laneWidthLeft >= self.koipilot_toggles.lane_detection_width:
             self.events.add(EventName.preLaneChangeLeft)
           else:
-            self.frogpilot_events.add(FrogPilotEventName.noLaneAvailable)
+            self.koipilot_events.add(KoiPilotEventName.noLaneAvailable)
         else:
-          if self.sm['frogpilotPlan'].laneWidthRight >= self.frogpilot_toggles.lane_detection_width:
+          if self.sm['koipilotPlan'].laneWidthRight >= self.koipilot_toggles.lane_detection_width:
             self.events.add(EventName.preLaneChangeRight)
           else:
-            self.frogpilot_events.add(FrogPilotEventName.noLaneAvailable)
+            self.koipilot_events.add(KoiPilotEventName.noLaneAvailable)
     elif self.sm['modelV2'].meta.laneChangeState in (LaneChangeState.laneChangeStarting,
                                                     LaneChangeState.laneChangeFinishing):
       self.events.add(EventName.laneChange)
@@ -368,7 +368,7 @@ class Controls:
       self.events.add(EventName.usbError)
     if CS.canTimeout:
       self.events.add(EventName.canBusMissing)
-    elif not CS.canValid and not self.frogpilot_toggles.force_onroad:
+    elif not CS.canValid and not self.koipilot_toggles.force_onroad:
       self.events.add(EventName.canError)
 
     # generic catch-all. ideally, a more specific event should be added above instead
@@ -444,11 +444,11 @@ class Controls:
       if self.sm['modelV2'].frameDropPerc > 20:
         self.events.add(EventName.modeldLagging)
 
-    # Add FrogPilot events
-    self.frogpilot_events.add_from_msg(self.sm['frogpilotPlan'].frogpilotEvents)
+    # Add KoiPilot events
+    self.koipilot_events.add_from_msg(self.sm['koipilotPlan'].koipilotEvents)
 
-    if self.frogpilot_toggles.block_user:
-      self.frogpilot_events.add(FrogPilotEventName.blockUser)
+    if self.koipilot_toggles.block_user:
+      self.koipilot_events.add(KoiPilotEventName.blockUser)
 
     # Remove already played events
     event_names = self.events.names
@@ -523,7 +523,7 @@ class Controls:
   def state_transition(self, CS):
     """Compute conditional state transitions and execute actions on state transitions"""
 
-    self.v_cruise_helper.update_v_cruise(CS, self.enabled, self.is_metric, self.sm['frogpilotPlan'].speedLimitChanged, self.frogpilot_toggles)
+    self.v_cruise_helper.update_v_cruise(CS, self.enabled, self.is_metric, self.sm['koipilotPlan'].speedLimitChanged, self.koipilot_toggles)
 
     # decrement the soft disable timer at every step, as it's reset on
     # entrance in SOFT_DISABLING state
@@ -598,12 +598,12 @@ class Controls:
           else:
             self.state = State.enabled
           self.current_alert_types.append(ET.ENABLE)
-          self.v_cruise_helper.initialize_v_cruise(CS, self.experimental_mode, self.sm['frogpilotPlan'].slcSpeedLimit + self.sm['frogpilotPlan'].slcSpeedLimitOffset, self.frogpilot_toggles)
+          self.v_cruise_helper.initialize_v_cruise(CS, self.experimental_mode, self.sm['koipilotPlan'].slcSpeedLimit + self.sm['koipilotPlan'].slcSpeedLimitOffset, self.koipilot_toggles)
 
     # Check if openpilot is engaged and actuators are enabled
     self.enabled = self.state in ENABLED_STATES
     self.active = self.state in ACTIVE_STATES
-    if self.active or self.sm['frogpilotCarState'].alwaysOnLateralEnabled:
+    if self.active or self.sm['koipilotCarState'].alwaysOnLateralEnabled:
       self.current_alert_types.append(ET.WARNING)
 
   def state_control(self, CS):
@@ -621,7 +621,7 @@ class Controls:
     # Update Torque Params
     if self.CP.lateralTuning.which() == 'torque':
       torque_params = self.sm['liveTorqueParameters']
-      if self.sm.all_checks(['liveTorqueParameters']) and (torque_params.useParams or self.frogpilot_toggles.force_auto_tune):
+      if self.sm.all_checks(['liveTorqueParameters']) and (torque_params.useParams or self.koipilot_toggles.force_auto_tune):
         self.LaC.update_live_torque_params(torque_params.latAccelFactorFiltered, torque_params.latAccelOffsetFiltered,
                                            torque_params.frictionCoefficientFiltered)
 
@@ -636,9 +636,9 @@ class Controls:
 
     # Check which actuators can be enabled
     standstill = CS.vEgo <= max(self.CP.minSteerSpeed, MIN_LATERAL_CONTROL_SPEED) or CS.standstill
-    CC.latActive = (self.active or self.sm['frogpilotCarState'].alwaysOnLateralEnabled) and not CS.steerFaultTemporary and not CS.steerFaultPermanent and \
-                   (not standstill or self.joystick_mode) and self.sm['frogpilotPlan'].lateralCheck and not self.sm['frogpilotCarState'].pauseLateral
-    CC.longActive = self.enabled and not self.contains_event_type(ET.OVERRIDE_LONGITUDINAL) and not self.sm['frogpilotCarState'].pauseLongitudinal and self.CP.openpilotLongitudinalControl
+    CC.latActive = (self.active or self.sm['koipilotCarState'].alwaysOnLateralEnabled) and not CS.steerFaultTemporary and not CS.steerFaultPermanent and \
+                   (not standstill or self.joystick_mode) and self.sm['koipilotPlan'].lateralCheck and not self.sm['koipilotCarState'].pauseLateral
+    CC.longActive = self.enabled and not self.contains_event_type(ET.OVERRIDE_LONGITUDINAL) and not self.sm['koipilotCarState'].pauseLongitudinal and self.CP.openpilotLongitudinalControl
 
     actuators = CC.actuators
     actuators.longControlState = self.LoC.long_control_state
@@ -656,7 +656,7 @@ class Controls:
     if not CC.latActive:
       self.LaC.reset()
     if not CC.longActive:
-      if self.frogpilot_toggles.old_long_api:
+      if self.koipilot_toggles.old_long_api:
         self.LoC.reset_old_long(v_pid=CS.vEgo)
       else:
         self.LoC.reset()
@@ -664,11 +664,11 @@ class Controls:
     if not self.joystick_mode:
       # accel PID loop
       pid_accel_limits = self.CI.get_pid_accel_limits(self.CP, CS.vEgo, self.v_cruise_helper.v_cruise_kph * CV.KPH_TO_MS)
-      if self.frogpilot_toggles.old_long_api:
+      if self.koipilot_toggles.old_long_api:
         t_since_plan = (self.sm.frame - self.sm.recv_frame['longitudinalPlan']) * DT_CTRL
-        actuators.accel = float(min(self.LoC.update_old_long(CC.longActive, CS, long_plan, pid_accel_limits, t_since_plan, self.frogpilot_toggles), self.frogpilot_toggles.max_desired_acceleration))
+        actuators.accel = float(min(self.LoC.update_old_long(CC.longActive, CS, long_plan, pid_accel_limits, t_since_plan, self.koipilot_toggles), self.koipilot_toggles.max_desired_acceleration))
       else:
-        actuators.accel = float(min(self.LoC.update(CC.longActive, CS, long_plan.aTarget, long_plan.shouldStop, pid_accel_limits, self.frogpilot_toggles), self.frogpilot_toggles.max_desired_acceleration))
+        actuators.accel = float(min(self.LoC.update(CC.longActive, CS, long_plan.aTarget, long_plan.shouldStop, pid_accel_limits, self.koipilot_toggles), self.koipilot_toggles.max_desired_acceleration))
 
       if len(long_plan.speeds):
         actuators.speed = long_plan.speeds[-1]
@@ -685,7 +685,7 @@ class Controls:
                                                          curvature_limited, lat_delay,
                                                          self.sm['liveLocationKalman'],
                                                          self.sm['modelV2'],
-                                                         self.frogpilot_toggles)
+                                                         self.koipilot_toggles)
       actuators.steer = float(steer)
       actuators.steeringAngleDeg = float(steeringAngleDeg)
 
@@ -724,8 +724,8 @@ class Controls:
       turning = abs(desired_lateral_accel) > 1.0
       # TODO: lac.saturated includes speed and other checks, should be pulled out
       if undershooting and turning and lac_log.saturated:
-        if self.frogpilot_toggles.goat_scream_alert:
-          self.frogpilot_events.add(FrogPilotEventName.goatSteerSaturated)
+        if self.koipilot_toggles.goat_scream_alert:
+          self.koipilot_events.add(KoiPilotEventName.goatSteerSaturated)
         else:
           self.events.add(EventName.steerSaturated)
 
@@ -743,15 +743,15 @@ class Controls:
     if self.CP.openpilotLongitudinalControl:
       distance_pressed = params_memory.get_bool("OnroadDistanceButtonPressed")
 
-      if self.frogpilot_toggles.personality_profile_via_distance:
+      if self.koipilot_toggles.personality_profile_via_distance:
         distance_pressed |= any(not be.pressed and be.type == ButtonType.gapAdjustCruise for be in CS.buttonEvents)
-        distance_pressed &= not (self.sm['frogpilotCarState'].distanceLongPressed or self.sm['frogpilotCarState'].distanceVeryLongPressed)
-      if self.frogpilot_toggles.personality_profile_via_distance_long:
-        distance_pressed |= self.sm['frogpilotCarState'].distanceLongPressed
-      if self.frogpilot_toggles.personality_profile_via_distance_very_long:
-        distance_pressed |= self.sm['frogpilotCarState'].distanceVeryLongPressed
-      if self.frogpilot_toggles.personality_profile_via_lkas:
-        distance_pressed |= any(be.pressed and be.type == FrogPilotButtonType.lkas for be in CS.buttonEvents)
+        distance_pressed &= not (self.sm['koipilotCarState'].distanceLongPressed or self.sm['koipilotCarState'].distanceVeryLongPressed)
+      if self.koipilot_toggles.personality_profile_via_distance_long:
+        distance_pressed |= self.sm['koipilotCarState'].distanceLongPressed
+      if self.koipilot_toggles.personality_profile_via_distance_very_long:
+        distance_pressed |= self.sm['koipilotCarState'].distanceVeryLongPressed
+      if self.koipilot_toggles.personality_profile_via_lkas:
+        distance_pressed |= any(be.pressed and be.type == KoiPilotButtonType.lkas for be in CS.buttonEvents)
 
       if not distance_pressed and self.distance_pressed_previously:
         if self.display_timer > 0 or not self.has_menu:
@@ -763,20 +763,20 @@ class Controls:
 
       self.display_timer -= 1
 
-    self.update_frogpilot_variables(CS)
+    self.update_koipilot_variables(CS)
 
     return CC, lac_log
 
-  def update_frogpilot_variables(self, CS):
-    if self.frogpilot_toggles.conditional_experimental_mode or self.frogpilot_toggles.slc_fallback_experimental_mode:
-      self.experimental_mode = self.sm['frogpilotPlan'].experimentalMode
+  def update_koipilot_variables(self, CS):
+    if self.koipilot_toggles.conditional_experimental_mode or self.koipilot_toggles.slc_fallback_experimental_mode:
+      self.experimental_mode = self.sm['koipilotPlan'].experimentalMode
 
     if hasattr(self.LaC, "pid") and self.CP.lateralTuning.which() != "pid":
-      self.LaC.pid._k_p = self.frogpilot_toggles.steerKp
+      self.LaC.pid._k_p = self.koipilot_toggles.steerKp
 
-    # Update FrogPilot variables
-    if self.sm['frogpilotPlan'].togglesUpdated:
-      self.frogpilot_toggles = get_frogpilot_toggles()
+    # Update KoiPilot variables
+    if self.sm['koipilotPlan'].togglesUpdated:
+      self.koipilot_toggles = get_koipilot_toggles()
 
   def publish_logs(self, CS, start_time, CC, lac_log):
     """Send actuators and hud commands to the car, send controlsstate and MPC logging"""
@@ -837,7 +837,7 @@ class Controls:
     if self.enabled:
       clear_event_types.add(ET.NO_ENTRY)
 
-    alerts = self.events.create_alerts(self.current_alert_types, [self.CP, CS, self.sm, self.is_metric, self.soft_disable_timer, self.frogpilot_toggles])
+    alerts = self.events.create_alerts(self.current_alert_types, [self.CP, CS, self.sm, self.is_metric, self.soft_disable_timer, self.koipilot_toggles])
     self.AM.add_many(self.sm.frame, alerts)
     current_alert = self.AM.process_alerts(self.sm.frame, clear_event_types)
     if current_alert:
@@ -853,7 +853,7 @@ class Controls:
 
     force_decel = (self.sm['driverMonitoringState'].awarenessStatus < 0.) or \
                   (self.state == State.softDisabling) or \
-                  self.sm['frogpilotCarState'].forceCoast
+                  self.sm['koipilotCarState'].forceCoast
 
     # Curvature & Steering angle
     lp = self.sm['liveParameters']
@@ -914,18 +914,18 @@ class Controls:
     self.pm.send('controlsState', dat)
 
     # onroadEvents - logged every second or on change
-    if (self.sm.frame % int(1. / DT_CTRL) == 0) or (self.events.names != self.events_prev) or (self.frogpilot_events.names != self.frogpilot_events_prev):
+    if (self.sm.frame % int(1. / DT_CTRL) == 0) or (self.events.names != self.events_prev) or (self.koipilot_events.names != self.koipilot_events_prev):
       ce_send = messaging.new_message('onroadEvents', len(self.events))
       ce_send.valid = True
       ce_send.onroadEvents = self.events.to_msg()
       self.pm.send('onroadEvents', ce_send)
 
-      fpce_send = messaging.new_message('frogpilotOnroadEvents', len(self.frogpilot_events))
+      fpce_send = messaging.new_message('koipilotOnroadEvents', len(self.koipilot_events))
       fpce_send.valid = True
-      fpce_send.frogpilotOnroadEvents = self.frogpilot_events.to_msg()
-      self.pm.send('frogpilotOnroadEvents', fpce_send)
+      fpce_send.koipilotOnroadEvents = self.koipilot_events.to_msg()
+      self.pm.send('koipilotOnroadEvents', fpce_send)
     self.events_prev = self.events.names.copy()
-    self.frogpilot_events_prev = self.frogpilot_events.names.copy()
+    self.koipilot_events_prev = self.koipilot_events.names.copy()
 
     # carControl
     cc_send = messaging.new_message('carControl')
@@ -933,31 +933,31 @@ class Controls:
     cc_send.carControl = CC
     self.pm.send('carControl', cc_send)
 
-    # frogpilotControlsState
-    frogpilot_dat = messaging.new_message('frogpilotControlsState')
-    frogpilot_dat.valid = CS.canValid
-    frogpilotControlsState = frogpilot_dat.frogpilotControlsState
+    # koipilotControlsState
+    koipilot_dat = messaging.new_message('koipilotControlsState')
+    koipilot_dat.valid = CS.canValid
+    koipilotControlsState = koipilot_dat.koipilotControlsState
 
-    frogpilot_alerts = self.frogpilot_events.create_alerts(self.current_alert_types, [self.CP, CS, self.sm, self.is_metric, self.soft_disable_timer, self.frogpilot_toggles])
-    self.frogpilot_AM.add_many(self.sm.frame, frogpilot_alerts)
-    current_frogpilot_alert = self.frogpilot_AM.process_alerts(self.sm.frame, clear_event_types)
+    koipilot_alerts = self.koipilot_events.create_alerts(self.current_alert_types, [self.CP, CS, self.sm, self.is_metric, self.soft_disable_timer, self.koipilot_toggles])
+    self.koipilot_AM.add_many(self.sm.frame, koipilot_alerts)
+    current_koipilot_alert = self.koipilot_AM.process_alerts(self.sm.frame, clear_event_types)
 
-    if current_frogpilot_alert:
-      alert_text_1 = current_frogpilot_alert.alert_text_1
+    if current_koipilot_alert:
+      alert_text_1 = current_koipilot_alert.alert_text_1
       if not isinstance(alert_text_1, str):
-        sentry.set_tag("bad_alert_event_type", str(current_frogpilot_alert.alert_type))
+        sentry.set_tag("bad_alert_event_type", str(current_koipilot_alert.alert_type))
         sentry.set_tag("bad_alert_content", str(alert_text_1))
         sentry.capture_exception(Exception(f"Invalid alertText1 type: {type(alert_text_1)}"))
       else:
-        frogpilotControlsState.alertText1 = current_frogpilot_alert.alert_text_1
-      frogpilotControlsState.alertText2 = current_frogpilot_alert.alert_text_2
-      frogpilotControlsState.alertSize = current_frogpilot_alert.alert_size
-      frogpilotControlsState.alertStatus = current_frogpilot_alert.alert_status
-      frogpilotControlsState.alertBlinkingRate = current_frogpilot_alert.alert_rate
-      frogpilotControlsState.alertType = current_frogpilot_alert.alert_type
-      frogpilotControlsState.alertSound = current_frogpilot_alert.audible_alert
+        koipilotControlsState.alertText1 = current_koipilot_alert.alert_text_1
+      koipilotControlsState.alertText2 = current_koipilot_alert.alert_text_2
+      koipilotControlsState.alertSize = current_koipilot_alert.alert_size
+      koipilotControlsState.alertStatus = current_koipilot_alert.alert_status
+      koipilotControlsState.alertBlinkingRate = current_koipilot_alert.alert_rate
+      koipilotControlsState.alertType = current_koipilot_alert.alert_type
+      koipilotControlsState.alertSound = current_koipilot_alert.audible_alert
 
-    self.pm.send('frogpilotControlsState', frogpilot_dat)
+    self.pm.send('koipilotControlsState', koipilot_dat)
 
   def step(self):
     start_time = time.monotonic()
@@ -990,7 +990,7 @@ class Controls:
   def params_thread(self, evt):
     while not evt.is_set():
       self.is_metric = self.params.get_bool("IsMetric")
-      if not (self.frogpilot_toggles.conditional_experimental_mode or self.frogpilot_toggles.slc_fallback_experimental_mode):
+      if not (self.koipilot_toggles.conditional_experimental_mode or self.koipilot_toggles.slc_fallback_experimental_mode):
         self.experimental_mode = self.params.get_bool("ExperimentalMode") and self.CP.openpilotLongitudinalControl
       self.personality = self.read_personality_param()
       if self.CP.notCar:

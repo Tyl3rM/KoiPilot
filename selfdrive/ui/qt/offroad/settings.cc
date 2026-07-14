@@ -15,7 +15,7 @@
 #include "selfdrive/ui/qt/widgets/scrollview.h"
 #include "selfdrive/ui/qt/widgets/ssh_keys.h"
 
-#include "frogpilot/ui/qt/offroad/frogpilot_settings.h"
+#include "koipilot/ui/qt/offroad/koipilot_settings.h"
 
 TogglesPanel::TogglesPanel(SettingsWindow *parent) : ListWidget(parent) {
   // param, title, desc, icon
@@ -117,7 +117,7 @@ TogglesPanel::TogglesPanel(SettingsWindow *parent) : ListWidget(parent) {
     updateToggles();
   });
 
-  // FrogPilot signals
+  // KoiPilot signals
   connect(toggles["IsMetric"], &ToggleControl::toggleFlipped, [=](bool metric) {
     updateMetric(metric);
   });
@@ -144,15 +144,15 @@ void TogglesPanel::showEvent(QShowEvent *event) {
 }
 
 void TogglesPanel::updateToggles() {
-  FrogPilotUIState &fs = *frogpilotUIState();
-  QJsonObject &frogpilot_toggles = fs.frogpilot_toggles;
+  KoiPilotUIState &fs = *koipilotUIState();
+  QJsonObject &koipilot_toggles = fs.koipilot_toggles;
 
   auto disengage_on_accelerator_toggle = toggles["DisengageOnAccelerator"];
-  disengage_on_accelerator_toggle->setVisible(!frogpilot_toggles.value("always_on_lateral").toBool());
+  disengage_on_accelerator_toggle->setVisible(!koipilot_toggles.value("always_on_lateral").toBool());
   auto driver_camera_toggle = toggles["RecordFront"];
-  driver_camera_toggle->setVisible(!(frogpilot_toggles.value("no_logging").toBool() && frogpilot_toggles.value("no_uploads").toBool()));
+  driver_camera_toggle->setVisible(!(koipilot_toggles.value("no_logging").toBool() && koipilot_toggles.value("no_uploads").toBool()));
   auto nav_settings_left_toggle = toggles["NavSettingLeftSide"];
-  nav_settings_left_toggle->setVisible(!frogpilot_toggles.value("full_map").toBool());
+  nav_settings_left_toggle->setVisible(!koipilot_toggles.value("full_map").toBool());
 
   auto experimental_mode_toggle = toggles["ExperimentalMode"];
   auto op_long_toggle = toggles["ExperimentalLongitudinalEnabled"];
@@ -371,7 +371,7 @@ void SettingsWindow::hideEvent(QHideEvent *event) {
   subSubPanelOpen = false;
   subSubSubPanelOpen = false;
 
-  updateFrogPilotToggles();
+  updateKoiPilotToggles();
 }
 
 void SettingsWindow::showEvent(QShowEvent *event) {
@@ -435,21 +435,21 @@ SettingsWindow::SettingsWindow(QWidget *parent) : QFrame(parent) {
   TogglesPanel *toggles = new TogglesPanel(this);
   QObject::connect(this, &SettingsWindow::expandToggleDescription, toggles, &TogglesPanel::expandToggleDescription);
 
-  // FrogPilot panels
+  // KoiPilot panels
   QObject::connect(toggles, &TogglesPanel::updateMetric, this, &SettingsWindow::updateMetric);
 
-  FrogPilotSettingsWindow *frogpilotSettingsWindow = new FrogPilotSettingsWindow(this);
-  QObject::connect(frogpilotSettingsWindow, &FrogPilotSettingsWindow::openPanel, [this]() {panelOpen=true;});
-  QObject::connect(frogpilotSettingsWindow, &FrogPilotSettingsWindow::openSubPanel, [this]() {subPanelOpen=true;});
-  QObject::connect(frogpilotSettingsWindow, &FrogPilotSettingsWindow::openSubSubPanel, [this]() {subSubPanelOpen=true;});
-  QObject::connect(frogpilotSettingsWindow, &FrogPilotSettingsWindow::openSubSubSubPanel, [this]() {subSubSubPanelOpen=true;});
+  KoiPilotSettingsWindow *koipilotSettingsWindow = new KoiPilotSettingsWindow(this);
+  QObject::connect(koipilotSettingsWindow, &KoiPilotSettingsWindow::openPanel, [this]() {panelOpen=true;});
+  QObject::connect(koipilotSettingsWindow, &KoiPilotSettingsWindow::openSubPanel, [this]() {subPanelOpen=true;});
+  QObject::connect(koipilotSettingsWindow, &KoiPilotSettingsWindow::openSubSubPanel, [this]() {subSubPanelOpen=true;});
+  QObject::connect(koipilotSettingsWindow, &KoiPilotSettingsWindow::openSubSubSubPanel, [this]() {subSubSubPanelOpen=true;});
 
   QList<QPair<QString, QWidget *>> panels = {
     {tr("Device"), device},
     {tr("Network"), new Networking(this)},
     {tr("Toggles"), toggles},
     {tr("Software"), new SoftwarePanel(this)},
-    {tr("FrogPilot"), frogpilotSettingsWindow},
+    {tr("KoiPilot"), koipilotSettingsWindow},
   };
 
   nav_btns = new QButtonGroup(this);
@@ -483,44 +483,44 @@ SettingsWindow::SettingsWindow(QWidget *parent) : QFrame(parent) {
     panel_widget->addWidget(panel_frame);
 
     QObject::connect(btn, &QPushButton::clicked, [=, w = panel_frame]() {
-      if (w->widget() == frogpilotSettingsWindow) {
+      if (w->widget() == koipilotSettingsWindow) {
         bool tuningLevelConfirmed = params.getBool("TuningLevelConfirmed");
 
         if (!tuningLevelConfirmed) {
-          int frogpilotHours = QJsonDocument::fromJson(QString::fromStdString(params.get("FrogPilotStats")).toUtf8()).object().value("FrogPilotSeconds").toInt() / (60 * 60);
+          int koipilotHours = QJsonDocument::fromJson(QString::fromStdString(params.get("KoiPilotStats")).toUtf8()).object().value("KoiPilotSeconds").toInt() / (60 * 60);
           int openpilotHours = params.getInt("KonikMinutes") / 60 + params.getInt("openpilotMinutes") / 60;
 
-          if (frogpilotHours < 1 && openpilotHours < 100) {
+          if (koipilotHours < 1 && openpilotHours < 100) {
             if (openpilotHours < 10) {
-              if (ConfirmationDialog::alert(tr("Welcome to FrogPilot! Since you're new to openpilot, the \"Minimal\" toggle preset has been applied, but you can change this at any time via the \"Tuning Level\" button!"), this, true)) {
+              if (ConfirmationDialog::alert(tr("Welcome to KoiPilot! Since you're new to openpilot, the \"Minimal\" toggle preset has been applied, but you can change this at any time via the \"Tuning Level\" button!"), this, true)) {
                 params.putBool("TuningLevelConfirmed", true);
                 params.putInt("TuningLevel", 0);
               }
             } else {
-              if (ConfirmationDialog::alert(tr("Welcome to FrogPilot! Since you're new to FrogPilot, the \"Minimal\" toggle preset has been applied, but you can change this at any time via the \"Tuning Level\" button!"), this, true)) {
+              if (ConfirmationDialog::alert(tr("Welcome to KoiPilot! Since you're new to KoiPilot, the \"Minimal\" toggle preset has been applied, but you can change this at any time via the \"Tuning Level\" button!"), this, true)) {
                 params.putBool("TuningLevelConfirmed", true);
                 params.putInt("TuningLevel", 0);
               }
             }
-          } else if (frogpilotHours < 50 && openpilotHours < 100) {
-            if (ConfirmationDialog::alert(tr("Since you're fairly new to FrogPilot, the \"Minimal\" toggle preset has been applied, but you can change this at any time via the \"Tuning Level\" button!"), this, true)) {
+          } else if (koipilotHours < 50 && openpilotHours < 100) {
+            if (ConfirmationDialog::alert(tr("Since you're fairly new to KoiPilot, the \"Minimal\" toggle preset has been applied, but you can change this at any time via the \"Tuning Level\" button!"), this, true)) {
               params.putBool("TuningLevelConfirmed", true);
               params.putInt("TuningLevel", 0);
             }
-          } else if (frogpilotHours < 100) {
+          } else if (koipilotHours < 100) {
             if (openpilotHours >= 100) {
               if (ConfirmationDialog::alert(tr("Since you're experienced with openpilot, the \"Standard\" toggle preset has been applied, but you can change this at any time via the \"Tuning Level\" button!"), this, true)) {
                 params.putBool("TuningLevelConfirmed", true);
                 params.putInt("TuningLevel", 1);
               }
             } else {
-              if (ConfirmationDialog::alert(tr("Since you're experienced with FrogPilot, the \"Standard\" toggle preset has been applied, but you can change this at any time via the \"Tuning Level\" button!"), this, true)) {
+              if (ConfirmationDialog::alert(tr("Since you're experienced with KoiPilot, the \"Standard\" toggle preset has been applied, but you can change this at any time via the \"Tuning Level\" button!"), this, true)) {
                 params.putBool("TuningLevelConfirmed", true);
                 params.putInt("TuningLevel", 1);
               }
             }
-          } else if (frogpilotHours >= 100) {
-            if (ConfirmationDialog::alert(tr("Since you're very experienced with FrogPilot, the \"Advanced\" toggle preset has been applied, but you can change this at any time via the \"Tuning Level\" button!"), this, true)) {
+          } else if (koipilotHours >= 100) {
+            if (ConfirmationDialog::alert(tr("Since you're very experienced with KoiPilot, the \"Advanced\" toggle preset has been applied, but you can change this at any time via the \"Tuning Level\" button!"), this, true)) {
               params.putBool("TuningLevelConfirmed", true);
               params.putInt("TuningLevel", 2);
             }
