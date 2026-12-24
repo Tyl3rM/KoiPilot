@@ -150,7 +150,7 @@ KoiPilotNavigationPanel::KoiPilotNavigationPanel(KoiPilotSettingsWindow *parent)
                                                        "Mapbox, and \"Navigate on openpilot\".<br><br>"
                                                        "When you're parked, KoiPilot will automatically process this data into a file "
                                                        "to be used with the tool located at \"SpeedLimitFiller.koipilot.com\".<br><br>"
-                                                       "You can download this file from \"The Pond\" in the \"Download Speed Limits\" menu.<br><br>"
+                                                       "You can download this file from \"The Koi Stream\" in the \"Download Speed Limits\" menu.<br><br>"
                                                        "Need a step-by-step guide? Visit <b>#speed-limit-filler</b> in the KoiPilot Discord!"),
                                                        "", {});
   settingsList->addItem(updateSpeedLimitsToggle);

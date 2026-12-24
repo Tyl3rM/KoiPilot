@@ -1012,7 +1012,7 @@ void KoiPilotLongitudinalPanel::updateToggles() {
 
     else if (key == "StoppingDecelRate" || key == "VEgoStarting" || key == "VEgoStopping") {
       setVisible &= !parent->isGM || !params.getBool("ExperimentalGMTune");
-      setVisible &= !parent->isToyota || !params.getBool("FrogsGoMoosTweak");
+      setVisible &= !parent->isToyota || !params.getBool("KoisGoMoosTweak");
     }
 
     toggle->setVisible(setVisible);

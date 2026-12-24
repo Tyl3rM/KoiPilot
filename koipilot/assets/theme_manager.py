@@ -24,7 +24,7 @@ HOLIDAY_SLUGS = {
   "new_years": "New Year's",
   "valentines_day": "Valentine's Day",
   "st_patricks_day": "St. Patrick's Day",
-  "world_frog_day": "World Frog Day",
+  "world_koi_day": "World Koi Day",
   "april_fools": "April Fools",
   "easter_week": "Easter",
   "may_the_fourth": "May the Fourth",
@@ -60,7 +60,7 @@ class ThemeManager:
 
     self.session = requests.Session()
     self.session.headers.update({"Accept-Language": "en"})
-    self.session.headers.update({"User-Agent": "koipilot-theme-downloader/1.0 (https://github.com/FrogAi/KoiPilot)"})
+    self.session.headers.update({"User-Agent": "koipilot-theme-downloader/1.0 (https://github.com/KoiAi/KoiPilot)"})
 
     if boot_run:
       self.copy_default_theme()
@@ -74,22 +74,22 @@ class ThemeManager:
 
   @staticmethod
   def copy_default_theme():
-    world_frog_day_theme_path = HOLIDAY_THEME_PATH / "world_frog_day"
+    world_koi_day_theme_path = HOLIDAY_THEME_PATH / "world_koi_day"
 
     for theme_subfolder_name, save_subfolder_path in [
-      ("colors", "theme_packs/frog/colors"),
-      ("distance_icons", "theme_packs/frog-animated/distance_icons"),
-      ("icons", "theme_packs/frog-animated/icons"),
-      ("signals", "theme_packs/frog/signals"),
-      ("sounds", "theme_packs/frog/sounds"),
+      ("colors", "theme_packs/koi/colors"),
+      ("distance_icons", "theme_packs/koi-animated/distance_icons"),
+      ("icons", "theme_packs/koi-animated/icons"),
+      ("signals", "theme_packs/koi/signals"),
+      ("sounds", "theme_packs/koi/sounds"),
     ]:
-      source_folder_path = world_frog_day_theme_path / theme_subfolder_name
+      source_folder_path = world_koi_day_theme_path / theme_subfolder_name
       destination_folder_path = THEME_SAVE_PATH / save_subfolder_path
       destination_folder_path.mkdir(parents=True, exist_ok=True)
       shutil.copytree(source_folder_path, destination_folder_path, dirs_exist_ok=True)
 
-    steering_wheel_image_path = world_frog_day_theme_path / "steering_wheel/wheel.png"
-    steering_wheel_save_path = THEME_SAVE_PATH / "steering_wheels/frog.png"
+    steering_wheel_image_path = world_koi_day_theme_path / "steering_wheel/wheel.png"
+    steering_wheel_save_path = THEME_SAVE_PATH / "steering_wheels/koi.png"
     steering_wheel_save_path.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(steering_wheel_image_path, steering_wheel_save_path)
 
@@ -303,7 +303,7 @@ class ThemeManager:
       "new_years": date(year, 1, 1),
       "valentines_day": date(year, 2, 14),
       "st_patricks_day": date(year, 3, 17),
-      "world_frog_day": date(year, 3, 20),
+      "world_koi_day": date(year, 3, 20),
       "april_fools": date(year, 4, 1),
       "easter_week": easter.easter(year),
       "may_the_fourth": date(year, 5, 4),

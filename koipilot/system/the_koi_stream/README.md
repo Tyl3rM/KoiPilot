@@ -1,12 +1,12 @@
-# The Pond
+# The Koi Stream
 
-**The Pond** is the on-device web interface for a KoiPilot/openpilot comma device:
+**The Koi Stream** is the on-device web interface for a KoiPilot/openpilot comma device:
 manage settings, browse/stream dashcam + screen recordings, read error logs, control
 navigation, lock/unlock Toyota doors, manage Tailscale, and set Toyota security keys —
 all from a phone or PC browser on the same network.
 
-It is served by a Flask app (`the_pond.py`) launched by the manager
-(`PythonProcess("the_pond", …)`), on **port 8082 on-device / 8083 on PC**.
+It is served by a Flask app (`the_koi_stream.py`) launched by the manager
+(`PythonProcess("the_koi_stream", …)`), on **port 8082 on-device / 8083 on PC**.
 On-device it is reachable at **`http://ThePond.local`** (the hostname is
 advertised over mDNS, and a kernel NAT redirect sends port 80 → 8082) or
 directly at `http://<device-ip>:8082`.
@@ -15,7 +15,7 @@ directly at `http://<device-ip>:8082`.
 
 ## Architecture
 
-- **Backend** — a single Flask app built by `create_app()` (`the_pond.py`), run
+- **Backend** — a single Flask app built by `create_app()` (`the_koi_stream.py`), run
   threaded. Pure, dependency-free logic (path containment, allowlists, the
   origin/onroad gates, segment grouping, date formatting) lives in `helpers.py` so it is
   unit-testable on any host without the openpilot stack. Media/transcode helpers are in
@@ -34,7 +34,7 @@ directly at `http://<device-ip>:8082`.
 ### Layout
 
 ```
-the_pond.py        Flask app (create_app/main), all routes, origin + onroad
+the_koi_stream.py        Flask app (create_app/main), all routes, origin + onroad
                    gates, mDNS responder + port-80 redirect
 helpers.py         pure stdlib seams (testable without openpilot): containment,
                    Origin/Host, allowlists, onroad gates, segments, dates, mDNS
@@ -50,7 +50,7 @@ tests/                 host pytest + static gate + node security tests; backend 
 
 ## Security model
 
-The Pond does not require a login token. Any browser or client that can reach the
+The Koi Stream does not require a login token. Any browser or client that can reach the
 device's HTTP port can access the UI and API.
 
 - **Origin checks** — state-changing requests must carry a positively-matching
@@ -61,8 +61,8 @@ device's HTTP port can access the UI and API.
   `X-Content-Type-Options: nosniff`, and `Referrer-Policy: same-origin`.
 - **Transport** — the server binds `0.0.0.0` over **plain HTTP** (no TLS), so SecOC
   keys, recordings, logs, and settings are only as private as the network path. Reach
-  The Pond over **Tailscale or loopback**, not an untrusted shared Wi-Fi/hotspot.
-- **Discovery / port 80** — on-device, The Pond answers mDNS queries for
+  The Koi Stream over **Tailscale or loopback**, not an untrusted shared Wi-Fi/hotspot.
+- **Discovery / port 80** — on-device, The Koi Stream answers mDNS queries for
   `ThePond.local` (broadcasting its current IP on the LAN) and installs an `iptables`
   NAT redirect so port **80** transparently reaches 8082. This is reachability
   convenience, not authentication: it widens the open surface to port 80 and
@@ -80,11 +80,11 @@ device's HTTP port can access the UI and API.
 ## Running
 
 On a comma device the manager starts it automatically
-(`PythonProcess("the_pond", …)` in `system/manager/process_config.py`). To run/debug
+(`PythonProcess("the_koi_stream", …)` in `system/manager/process_config.py`). To run/debug
 manually on a machine with the openpilot env (Linux):
 
 ```bash
-python -m openpilot.koipilot.system.the_pond.the_pond
+python -m openpilot.koipilot.system.the_koi_stream.the_koi_stream
 ```
 
 On-device, browse to **`http://ThePond.local`** (or `http://<device-ip>:8082`).
@@ -98,7 +98,7 @@ The suite under `tests/` (see `tests/README.md` for which test runs where):
 
 - **Host tests** — run on any machine (Windows/macOS/Linux), no openpilot stack:
   ```bash
-  # from koipilot/system/the_pond/
+  # from koipilot/system/the_koi_stream/
   python -m pytest tests/ -q          # helpers, archive-safety, route inventory/contract, static gate
   python tests/check_static.py        # static XSS-sink / header / dead-code gate (also run inside pytest)
   node tests/js/security.mjs          # frontend redirect-validation + XSS-sink regression
@@ -109,7 +109,7 @@ The suite under `tests/` (see `tests/README.md` for which test runs where):
 - **Backend tests** — require the Linux openpilot stack (run in the pinned
   `openpilot-base` container, or a local Linux env where `import openpilot` works):
   ```bash
-  python -m pytest koipilot/system/the_pond/tests/test_routes_smoke.py -q   # Flask origin/onroad gate
+  python -m pytest koipilot/system/the_koi_stream/tests/test_routes_smoke.py -q   # Flask origin/onroad gate
   ```
   On a host without the stack `test_routes_smoke.py` `pytest.importorskip`s cleanly, so
   the host commands above stay green everywhere.
@@ -121,7 +121,7 @@ The suite under `tests/` (see `tests/README.md` for which test runs where):
 1. Add a component under `assets/components/`.
 2. Register it in `assets/components/router.js` (`createRoute(id, "/path", Component)`).
 3. Add a sidebar entry in `assets/components/sidebar.js`.
-4. If it calls the backend, add the route to `the_pond.py` and a corresponding entry so
+4. If it calls the backend, add the route to `the_koi_stream.py` and a corresponding entry so
    `test_route_contract.py` stays green. Import Arrow from the vendored module:
    `import { html, reactive } from "/assets/vendor/arrow.mjs"`.
 5. **Output encoding:** render any user/server-supplied text with the function form

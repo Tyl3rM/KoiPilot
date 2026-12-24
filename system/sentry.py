@@ -77,7 +77,7 @@ def save_exception(exc_text: str, crash_log) -> None:
 def init(project: SentryProject) -> bool:
   build_metadata = get_build_metadata()
   # forks like to mess with this, so double check
-  koipilot_remote = "frogai" in build_metadata.openpilot.git_origin.lower()
+  koipilot_remote = "koiai" in build_metadata.openpilot.git_origin.lower()
   if not koipilot_remote or build_metadata.openpilot.is_dirty or PC:
     return False
 

@@ -791,11 +791,11 @@
         <translation type="gpt-5-generated">Quack-time using “Experimental Mode”, waddle-waddle!</translation>
     </message>
     <message>
-        <source>Total Frog Chirps</source>
-        <translation type="gpt-5-generated">Quack-tastic Frog Chirps Total! Waddle-waddle!</translation>
+        <source>Total Koi Chirps</source>
+        <translation type="gpt-5-generated">Quack-tastic Koi Chirps Total! Waddle-waddle!</translation>
     </message>
     <message>
-        <source>Total Frog Hops</source>
+        <source>Total Koi Hops</source>
         <translation type="gpt-5-generated">Total Duck Quacks</translation>
     </message>
     <message>
@@ -811,7 +811,7 @@
         <translation type="gpt-5-generated">Quack! Total Waddle Time</translation>
     </message>
     <message>
-        <source>Total Frog Squeaks</source>
+        <source>Total Koi Squeaks</source>
         <translation type="gpt-5-generated">Total Duck Quacks</translation>
     </message>
     <message>
@@ -907,8 +907,8 @@
         <translation type="gpt-5-generated">Quack-noices!</translation>
     </message>
     <message>
-        <source>Attempted Frog Murders</source>
-        <translation type="gpt-5-generated">Quack! Attempted Frog Murders—waddle-waddle, what a fowl plot!</translation>
+        <source>Attempted Koi Murders</source>
+        <translation type="gpt-5-generated">Quack! Attempted Koi Murders—waddle-waddle, what a fowl plot!</translation>
     </message>
     <message>
         <source>Total Mail Received</source>
@@ -1239,8 +1239,8 @@
         <translation type="gpt-5-generated">Quack-noices!</translation>
     </message>
     <message>
-        <source>Attempted Frog Murders</source>
-        <translation type="gpt-5-generated">Quack! Attempted Frog Murders—waddle-whoa!</translation>
+        <source>Attempted Koi Murders</source>
+        <translation type="gpt-5-generated">Quack! Attempted Koi Murders—waddle-whoa!</translation>
     </message>
     <message>
         <source>Total Mail Received</source>
@@ -3240,8 +3240,8 @@
         <translation type="gpt-5-generated">Quack-Speed Limit Filler, waddle!</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked and connected to Wi-Fi, KoiPilot will automatically processes this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Quack! Auto-snatch missing or wonky speed limits while you drive&lt;/b&gt;, using speed limits from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you’re parked and on Wi‑Fi, KoiPilot will quack-quack process this data into a file for the tool at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;You can snag this file from "The Pond" in the "Download Speed Limits" menu. Waddle on!&lt;br&gt;&lt;br&gt;Need a step-by-step? Paddle to &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</translation>
+        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked and connected to Wi-Fi, KoiPilot will automatically processes this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;You can download this file from "The Koi Stream" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Quack! Auto-snatch missing or wonky speed limits while you drive&lt;/b&gt;, using speed limits from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you’re parked and on Wi‑Fi, KoiPilot will quack-quack process this data into a file for the tool at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;You can snag this file from "The Koi Stream" in the "Download Speed Limits" menu. Waddle on!&lt;br&gt;&lt;br&gt;Need a step-by-step? Paddle to &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</translation>
     </message>
     <message>
         <source>Cancel the speed-limit update?</source>
@@ -3332,7 +3332,7 @@ Waddle back later—resets in %1 hours and %2 minutes.</translation>
         <translation type="gpt-5-generated">Quack! Enter your Secret Mapbox Key, waddle-waddle!</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked, KoiPilot will automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.com".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
+        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked, KoiPilot will automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.com".&lt;br&gt;&lt;br&gt;You can download this file from "The Koi Stream" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3622,56 +3622,56 @@ Developer - Ultra-custom settings for seasoned duckthusiasts</translation>
         <translation type="gpt-5-generated">Quack-tastic Themes</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The overall look and feel of openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;The overall quack and feel of openpilot.&lt;/b&gt; Waddle to "The Pond" and use the "Theme Maker" to hatch and share your own themes!</translation>
+        <source>&lt;b&gt;The overall look and feel of openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;The overall quack and feel of openpilot.&lt;/b&gt; Waddle to "The Koi Stream" and use the "Theme Maker" to hatch and share your own themes!</translation>
     </message>
     <message>
         <source>Color Scheme</source>
         <translation type="gpt-5-generated">Quack-tastic Colors Waddle!</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The color scheme used throughout openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Quack! The color scheme splashed all across openpilot.&lt;/b&gt; Waddle to "The Pond" and use the "Theme Maker" to hatch and share your own themes!</translation>
+        <source>&lt;b&gt;The color scheme used throughout openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Quack! The color scheme splashed all across openpilot.&lt;/b&gt; Waddle to "The Koi Stream" and use the "Theme Maker" to hatch and share your own themes!</translation>
     </message>
     <message>
         <source>Distance Button</source>
         <translation type="gpt-5-generated">Quack-Quack Distance Button</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The distance button icons shown on the driving screen.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Quack! The distance button icons shown on the driving screen.&lt;/b&gt; Waddle to "The Pond" and use the "Theme Maker" to hatch and share your own themes!</translation>
+        <source>&lt;b&gt;The distance button icons shown on the driving screen.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Quack! The distance button icons shown on the driving screen.&lt;/b&gt; Waddle to "The Koi Stream" and use the "Theme Maker" to hatch and share your own themes!</translation>
     </message>
     <message>
         <source>Icon Pack</source>
         <translation type="gpt-5-generated">Quack Pack Icons</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The icon style used across openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Quack! The icon style splashed across openpilot.&lt;/b&gt; Waddle to "The Pond" and use "Theme Maker" to hatch and share your own themes!</translation>
+        <source>&lt;b&gt;The icon style used across openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Quack! The icon style splashed across openpilot.&lt;/b&gt; Waddle to "The Koi Stream" and use "Theme Maker" to hatch and share your own themes!</translation>
     </message>
     <message>
         <source>Sound Pack</source>
         <translation type="gpt-5-generated">Quack Pack</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The sound pack used by openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Quack! The sound pack used by openpilot.&lt;/b&gt; Waddle to "The Pond" and use "Theme Maker" to hatch ‘n share your own themes!</translation>
+        <source>&lt;b&gt;The sound pack used by openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Quack! The sound pack used by openpilot.&lt;/b&gt; Waddle to "The Koi Stream" and use "Theme Maker" to hatch ‘n share your own themes!</translation>
     </message>
     <message>
         <source>Steering Wheel</source>
         <translation type="gpt-5-generated">Quack! Steering Wheel, waddle-wobble!</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The steering-wheel icon&lt;/b&gt; shown at the top-right of the driving screen. Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;The steering-wheel icon&lt;/b&gt; quacks from the top-right of the driving screen. Waddle to "The Pond" and use "Theme Maker" to hatch and share your own themes, quack!</translation>
+        <source>&lt;b&gt;The steering-wheel icon&lt;/b&gt; shown at the top-right of the driving screen. Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;The steering-wheel icon&lt;/b&gt; quacks from the top-right of the driving screen. Waddle to "The Koi Stream" and use "Theme Maker" to hatch and share your own themes, quack!</translation>
     </message>
     <message>
         <source>Turn Signal</source>
         <translation type="gpt-5-generated">Quack! Turn Signal, waddle-wink!</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Themed turn-signal animations.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Quack-tastic turn-signal animations.&lt;/b&gt; Waddle into "The Pond" and use "Theme Maker" to hatch and share your own themes!</translation>
+        <source>&lt;b&gt;Themed turn-signal animations.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Quack-tastic turn-signal animations.&lt;/b&gt; Waddle into "The Koi Stream" and use "Theme Maker" to hatch and share your own themes!</translation>
     </message>
     <message>
         <source>Download Status</source>
@@ -4152,12 +4152,12 @@ Developer - Ultra-custom settings for seasoned duckthusiasts</translation>
         <translation type="gpt-5-generated">&lt;b&gt;Quack! KoiPilot goodies for General Motors rides, waddlity-waddle.&lt;/b&gt;</translation>
     </message>
     <message>
-        <source>FrogsGoMoo's Experimental Tune</source>
-        <translation type="gpt-5-generated">Quack-quack! FrogsGoMoo’s Waddle-Experimental Tune</translation>
+        <source>KoisGoMoo's Experimental Tune</source>
+        <translation type="gpt-5-generated">Quack-quack! KoisGoMoo’s Waddle-Experimental Tune</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Experimental GM tune by FrogsGoMoo&lt;/b&gt; that attempts to smoothen stopping and takeoff control. Use at your own risk!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Experimental GM tune by FrogsGoMoo&lt;/b&gt;, quack! Tries to smoothen stopping and takeoff control—waddle carefully. Use at your own risk, quack!</translation>
+        <source>&lt;b&gt;Experimental GM tune by KoisGoMoo&lt;/b&gt; that attempts to smoothen stopping and takeoff control. Use at your own risk!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Experimental GM tune by KoisGoMoo&lt;/b&gt;, quack! Tries to smoothen stopping and takeoff control—waddle carefully. Use at your own risk, quack!</translation>
     </message>
     <message>
         <source>Smooth Pedal Response on Hills</source>
@@ -4224,12 +4224,12 @@ Developer - Ultra-custom settings for seasoned duckthusiasts</translation>
         <translation type="gpt-5-generated">&lt;b&gt;Quack! The speed offset openpilot uses to match the dashboard speed, waddle-waddle.&lt;/b&gt;</translation>
     </message>
     <message>
-        <source>FrogsGoMoo's Personal Tweaks</source>
-        <translation type="gpt-5-generated">Quack! FrogsGoMoo’s Personal Tweaks, waddled just right!</translation>
+        <source>KoisGoMoo's Personal Tweaks</source>
+        <translation type="gpt-5-generated">Quack! KoisGoMoo’s Personal Tweaks, waddled just right!</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Personal tweaks by FrogsGoMoo for quicker acceleration and smoother braking.&lt;/b&gt;</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Quack! FrogsGoMoo’s personal tweaks for zippy zoom and silky-smooth stopping, waddle-waddle.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;Personal tweaks by KoisGoMoo for quicker acceleration and smoother braking.&lt;/b&gt;</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Quack! KoisGoMoo’s personal tweaks for zippy zoom and silky-smooth stopping, waddle-waddle.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Lock Doors On Ignition Off After</source>

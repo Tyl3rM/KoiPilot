@@ -93,7 +93,7 @@ struct KoiPilotCarEvent @0x81c2f05a394cf4af {
     thisIsFineSteerSaturated @24;
     toBeContinued @25;
     vCruise69 @26;
-    yourFrogTriedToKillMe @27;
+    yourKoiTriedToKillMe @27;
     youveGotMail @28;
   }
 }

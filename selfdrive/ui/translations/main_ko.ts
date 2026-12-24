@@ -791,11 +791,11 @@
         <translation type="gpt-5-generated">"Experimental Mode" 사용 시간</translation>
     </message>
     <message>
-        <source>Total Frog Chirps</source>
+        <source>Total Koi Chirps</source>
         <translation type="gpt-5-generated">개구리 울음 총계</translation>
     </message>
     <message>
-        <source>Total Frog Hops</source>
+        <source>Total Koi Hops</source>
         <translation type="gpt-5-generated">개구리 총 점프 수</translation>
     </message>
     <message>
@@ -811,7 +811,7 @@
         <translation type="gpt-5-generated">총 운전 시간</translation>
     </message>
     <message>
-        <source>Total Frog Squeaks</source>
+        <source>Total Koi Squeaks</source>
         <translation type="gpt-5-generated">개구리 삑삑 소리 총합</translation>
     </message>
     <message>
@@ -907,7 +907,7 @@
         <translation type="gpt-5-generated">잡음</translation>
     </message>
     <message>
-        <source>Attempted Frog Murders</source>
+        <source>Attempted Koi Murders</source>
         <translation type="gpt-5-generated">개구리 살해 시도</translation>
     </message>
     <message>
@@ -1237,7 +1237,7 @@
         <translation type="gpt-5-generated">노이시스</translation>
     </message>
     <message>
-        <source>Attempted Frog Murders</source>
+        <source>Attempted Koi Murders</source>
         <translation type="gpt-5-generated">개구리 살해 시도</translation>
     </message>
     <message>
@@ -3238,8 +3238,8 @@
         <translation type="gpt-5-generated">속도 제한 채우기</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked and connected to Wi-Fi, KoiPilot will automatically processes this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;운전 중 누락되었거나 잘못된 제한 속도를 자동으로 수집합니다&lt;/b&gt;. (차량 대시보드에서 지원되는 경우) 대시보드, Mapbox, 그리고 "Navigate on openpilot"에서 제공되는 제한 속도 데이터를 사용합니다.&lt;br&gt;&lt;br&gt;주차하고 Wi‑Fi에 연결되면, KoiPilot이 이 데이터를 자동으로 처리하여 "SpeedLimitFiller.koipilot.download"에 있는 도구와 함께 사용할 파일로 변환합니다.&lt;br&gt;&lt;br&gt;이 파일은 KoiPilot Discord의 "The Pond"에서 "Download Speed Limits" 메뉴를 통해 다운로드할 수 있습니다.&lt;br&gt;&lt;br&gt;단계별 가이드가 필요하신가요? KoiPilot Discord의 &lt;b&gt;#speed-limit-filler&lt;/b&gt;를 방문하세요!</translation>
+        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked and connected to Wi-Fi, KoiPilot will automatically processes this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;You can download this file from "The Koi Stream" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;운전 중 누락되었거나 잘못된 제한 속도를 자동으로 수집합니다&lt;/b&gt;. (차량 대시보드에서 지원되는 경우) 대시보드, Mapbox, 그리고 "Navigate on openpilot"에서 제공되는 제한 속도 데이터를 사용합니다.&lt;br&gt;&lt;br&gt;주차하고 Wi‑Fi에 연결되면, KoiPilot이 이 데이터를 자동으로 처리하여 "SpeedLimitFiller.koipilot.download"에 있는 도구와 함께 사용할 파일로 변환합니다.&lt;br&gt;&lt;br&gt;이 파일은 KoiPilot Discord의 "The Koi Stream"에서 "Download Speed Limits" 메뉴를 통해 다운로드할 수 있습니다.&lt;br&gt;&lt;br&gt;단계별 가이드가 필요하신가요? KoiPilot Discord의 &lt;b&gt;#speed-limit-filler&lt;/b&gt;를 방문하세요!</translation>
     </message>
     <message>
         <source>Cancel the speed-limit update?</source>
@@ -3329,7 +3329,7 @@ It will reset in %1 hours and %2 minutes.</source>
         <translation type="gpt-5-generated">시크릿 Mapbox 키를 입력하세요</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked, KoiPilot will automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.com".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
+        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked, KoiPilot will automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.com".&lt;br&gt;&lt;br&gt;You can download this file from "The Koi Stream" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3619,56 +3619,56 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">사용자 지정 테마</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The overall look and feel of openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;openpilot의 전반적인 모양과 느낌.&lt;/b&gt; "The Pond"의 "Theme Maker"를 사용하여 자신만의 테마를 만들고 공유하세요!</translation>
+        <source>&lt;b&gt;The overall look and feel of openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;openpilot의 전반적인 모양과 느낌.&lt;/b&gt; "The Koi Stream"의 "Theme Maker"를 사용하여 자신만의 테마를 만들고 공유하세요!</translation>
     </message>
     <message>
         <source>Color Scheme</source>
         <translation>색상 구성</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The color scheme used throughout openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;openpilot 전반에서 사용되는 색 구성표입니다.&lt;/b&gt; "The Pond"의 "Theme Maker"를 사용해 나만의 테마를 만들고 공유하세요!</translation>
+        <source>&lt;b&gt;The color scheme used throughout openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;openpilot 전반에서 사용되는 색 구성표입니다.&lt;/b&gt; "The Koi Stream"의 "Theme Maker"를 사용해 나만의 테마를 만들고 공유하세요!</translation>
     </message>
     <message>
         <source>Distance Button</source>
         <translation type="gpt-5-generated">차간거리 버튼</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The distance button icons shown on the driving screen.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;주행 화면에 표시되는 거리 버튼 아이콘.&lt;/b&gt; "The Pond"의 "Theme Maker"를 사용해 자신만의 테마를 만들고 공유하세요!</translation>
+        <source>&lt;b&gt;The distance button icons shown on the driving screen.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;주행 화면에 표시되는 거리 버튼 아이콘.&lt;/b&gt; "The Koi Stream"의 "Theme Maker"를 사용해 자신만의 테마를 만들고 공유하세요!</translation>
     </message>
     <message>
         <source>Icon Pack</source>
         <translation type="gpt-5-generated">아이콘 팩</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The icon style used across openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;openpilot 전반에 사용되는 아이콘 스타일입니다.&lt;/b&gt; "The Pond"의 "Theme Maker"를 사용해 직접 테마를 만들고 공유하세요!</translation>
+        <source>&lt;b&gt;The icon style used across openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;openpilot 전반에 사용되는 아이콘 스타일입니다.&lt;/b&gt; "The Koi Stream"의 "Theme Maker"를 사용해 직접 테마를 만들고 공유하세요!</translation>
     </message>
     <message>
         <source>Sound Pack</source>
         <translation type="gpt-5-generated">사운드 팩</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The sound pack used by openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;openpilot에서 사용하는 사운드 팩입니다.&lt;/b&gt; "The Pond"의 "Theme Maker"를 사용해 직접 테마를 만들고 공유하세요!</translation>
+        <source>&lt;b&gt;The sound pack used by openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;openpilot에서 사용하는 사운드 팩입니다.&lt;/b&gt; "The Koi Stream"의 "Theme Maker"를 사용해 직접 테마를 만들고 공유하세요!</translation>
     </message>
     <message>
         <source>Steering Wheel</source>
         <translation type="gpt-5-generated">스티어링 휠</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The steering-wheel icon&lt;/b&gt; shown at the top-right of the driving screen. Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">주행 화면 오른쪽 상단에 표시되는 &lt;b&gt;핸들 아이콘&lt;/b&gt;. "The Pond"의 "Theme Maker"를 사용해 나만의 테마를 만들고 공유하세요!</translation>
+        <source>&lt;b&gt;The steering-wheel icon&lt;/b&gt; shown at the top-right of the driving screen. Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">주행 화면 오른쪽 상단에 표시되는 &lt;b&gt;핸들 아이콘&lt;/b&gt;. "The Koi Stream"의 "Theme Maker"를 사용해 나만의 테마를 만들고 공유하세요!</translation>
     </message>
     <message>
         <source>Turn Signal</source>
         <translation>방향 지시등</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Themed turn-signal animations.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;테마형 방향지시등 애니메이션.&lt;/b&gt; "The Pond"의 "Theme Maker"를 사용해 나만의 테마를 만들고 공유하세요!</translation>
+        <source>&lt;b&gt;Themed turn-signal animations.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;테마형 방향지시등 애니메이션.&lt;/b&gt; "The Koi Stream"의 "Theme Maker"를 사용해 나만의 테마를 만들고 공유하세요!</translation>
     </message>
     <message>
         <source>Download Status</source>
@@ -4149,12 +4149,12 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">&lt;b&gt;General Motors 차량을 위한 KoiPilot 기능.&lt;/b&gt;</translation>
     </message>
     <message>
-        <source>FrogsGoMoo's Experimental Tune</source>
-        <translation type="gpt-5-generated">FrogsGoMoo의 실험적 튠</translation>
+        <source>KoisGoMoo's Experimental Tune</source>
+        <translation type="gpt-5-generated">KoisGoMoo의 실험적 튠</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Experimental GM tune by FrogsGoMoo&lt;/b&gt; that attempts to smoothen stopping and takeoff control. Use at your own risk!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;FrogsGoMoo의 실험적 GM 튠&lt;/b&gt;으로 정지 및 출발 제어를 더 부드럽게 하는 것을 목표로 합니다. 사용 시 책임은 사용자에게 있습니다!</translation>
+        <source>&lt;b&gt;Experimental GM tune by KoisGoMoo&lt;/b&gt; that attempts to smoothen stopping and takeoff control. Use at your own risk!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;KoisGoMoo의 실험적 GM 튠&lt;/b&gt;으로 정지 및 출발 제어를 더 부드럽게 하는 것을 목표로 합니다. 사용 시 책임은 사용자에게 있습니다!</translation>
     </message>
     <message>
         <source>Smooth Pedal Response on Hills</source>
@@ -4221,12 +4221,12 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">&lt;b&gt;대시보드 표시 속도와 일치시키기 위해 openpilot이 사용하는 속도 보정값.&lt;/b&gt;</translation>
     </message>
     <message>
-        <source>FrogsGoMoo's Personal Tweaks</source>
-        <translation type="gpt-5-generated">FrogsGoMoo의 개인 설정</translation>
+        <source>KoisGoMoo's Personal Tweaks</source>
+        <translation type="gpt-5-generated">KoisGoMoo의 개인 설정</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Personal tweaks by FrogsGoMoo for quicker acceleration and smoother braking.&lt;/b&gt;</source>
-        <translation type="gpt-5-generated">&lt;b&gt;더 빠른 가속과 더 부드러운 제동을 위한 FrogsGoMoo의 개인 조정.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;Personal tweaks by KoisGoMoo for quicker acceleration and smoother braking.&lt;/b&gt;</source>
+        <translation type="gpt-5-generated">&lt;b&gt;더 빠른 가속과 더 부드러운 제동을 위한 KoisGoMoo의 개인 조정.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Lock Doors On Ignition Off After</source>

@@ -643,12 +643,12 @@ void KoiPilotDataPanel::updateStatsLabels(KoiPilotListWidget *labelsList) {
     {"Disengages", {tr("Total Disengagements"), "count"}},
     {"Engages", {tr("Total Engagements"), "count"}},
     {"ExperimentalModeTime", {tr("Time Using \"Experimental Mode\""), "timePercent"}},
-    {"FrogChirps", {tr("Total Frog Chirps"), "count"}},
-    {"FrogHops", {tr("Total Frog Hops"), "count"}},
+    {"KoiChirps", {tr("Total Koi Chirps"), "count"}},
+    {"KoiHops", {tr("Total Koi Hops"), "count"}},
     {"KoiPilotDrives", {tr("Total Drives"), "count"}},
     {"KoiPilotMeters", {tr("Total Distance Driven"), "distance"}},
     {"KoiPilotSeconds", {tr("Total Driving Time"), "time"}},
-    {"FrogSqueaks", {tr("Total Frog Squeaks"), "count"}},
+    {"KoiSqueaks", {tr("Total Koi Squeaks"), "count"}},
     {"GoatScreams", {tr("Total Goat Screams"), "count"}},
     {"LateralTime", {tr("Time Using Lateral Control"), "timePercent"}},
     {"LongestDistanceWithoutOverride", {tr("Longest Distance Without an Override"), "distance"}},
@@ -678,7 +678,7 @@ void KoiPilotDataPanel::updateStatsLabels(KoiPilotListWidget *labelsList) {
     {"thisIsFineSteerSaturated", tr("This Is Fine Moments")},
     {"toBeContinued", tr("To Be Continued Moments")},
     {"vCruise69", tr("Noices")},
-    {"yourFrogTriedToKillMe", tr("Attempted Frog Murders")},
+    {"yourKoiTriedToKillMe", tr("Attempted Koi Murders")},
     {"youveGotMail", tr("Total Mail Received")}
   };
 

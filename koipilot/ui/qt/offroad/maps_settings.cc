@@ -174,7 +174,7 @@ void KoiPilotMapsPanel::showEvent(QShowEvent *event) {
   hasMapsSelected = !QJsonDocument::fromJson(QByteArray::fromStdString(mapsSelected)).object().value("nations").toArray().isEmpty();
   hasMapsSelected |= !QJsonDocument::fromJson(QByteArray::fromStdString(mapsSelected)).object().value("states").toArray().isEmpty();
 
-  bool parked = !s.scene.started || fs.koipilot_scene.parked || fs.koipilot_toggles.value("frogs_go_moo").toBool();
+  bool parked = !s.scene.started || fs.koipilot_scene.parked || fs.koipilot_toggles.value("kois_go_moo").toBool();
 
   removeMapsButton->setVisible(mapsFolderPath.exists());
 
@@ -202,7 +202,7 @@ void KoiPilotMapsPanel::updateState(const UIState &s, const KoiPilotUIState &fs)
     return;
   }
 
-  bool parked = !s.scene.started || fs.koipilot_scene.parked || fs.koipilot_toggles.value("frogs_go_moo").toBool();
+  bool parked = !s.scene.started || fs.koipilot_scene.parked || fs.koipilot_toggles.value("kois_go_moo").toBool();
 
   std::string osmDownloadProgress = params.get("OSMDownloadProgress");
   if (!osmDownloadProgress.empty() && !cancellingDownload) {

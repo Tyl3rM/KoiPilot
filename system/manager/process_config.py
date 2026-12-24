@@ -118,7 +118,7 @@ procs = [
   PythonProcess("koipilot_telemetry", "koipilot.system.koipilot_telemetry", run_koipilot_telemetry, enabled=not PC),
   PythonProcess("mapd", "koipilot.navigation.mapd", always_run),
   PythonProcess("speed_limit_filler", "koipilot.system.speed_limit_filler", run_speed_limit_filler),
-  PythonProcess("the_pond", "koipilot.system.the_pond.the_pond", always_run),
+  PythonProcess("the_koi_stream", "koipilot.system.the_koi_stream.the_koi_stream", always_run),
   PythonProcess("tinygrad_modeld", "koipilot.tinygrad_modeld.tinygrad_modeld", run_tinygrad_modeld),
 ]
 

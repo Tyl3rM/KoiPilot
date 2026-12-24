@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PFEIFER - SLC - Modified by FrogAi for KoiPilot
+# PFEIFER - SLC - Modified by KoiAi for KoiPilot
 import calendar
 import json
 import math
@@ -47,7 +47,7 @@ class SpeedLimitController:
 
     self.session = requests.Session()
     self.session.headers.update({"Accept-Language": "en"})
-    self.session.headers.update({"User-Agent": "koipilot-mapbox-speed-limit-retriever/1.0 (https://github.com/FrogAi/KoiPilot)"})
+    self.session.headers.update({"User-Agent": "koipilot-mapbox-speed-limit-retriever/1.0 (https://github.com/KoiAi/KoiPilot)"})
 
   @property
   def experimental_mode(self):

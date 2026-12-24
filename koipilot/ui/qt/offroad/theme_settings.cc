@@ -98,7 +98,7 @@ QStringList getHolidayThemes() {
          << "New Year's"
          << "Valentine's Day"
          << "St. Patrick's Day"
-         << "World Frog Day"
+         << "World Koi Day"
          << "April Fools"
          << "Easter"
          << "May the Fourth"
@@ -241,13 +241,13 @@ KoiPilotThemesPanel::KoiPilotThemesPanel(KoiPilotSettingsWindow *parent) : KoiPi
   themesLayout->addWidget(customThemesPanel);
 
   const std::vector<std::tuple<QString, QString, QString, QString>> themeToggles {
-    {"PersonalizeOpenpilot", tr("Custom Themes"), tr("<b>The overall look and feel of openpilot.</b> Use the \"Theme Maker\" in \"The Pond\" to create and share your own themes!"), "../../koipilot/assets/toggle_icons/icon_frog.png"},
-    {"CustomColors", tr("Color Scheme"), tr("<b>The color scheme used throughout openpilot.</b> Use the \"Theme Maker\" in \"The Pond\" to create and share your own themes!"), ""},
-    {"CustomDistanceIcons", tr("Distance Button"), tr("<b>The distance button icons shown on the driving screen.</b> Use the \"Theme Maker\" in \"The Pond\" to create and share your own themes!"), ""},
-    {"CustomIcons", tr("Icon Pack"), tr("<b>The icon style used across openpilot.</b> Use the \"Theme Maker\" in \"The Pond\" to create and share your own themes!"), ""},
-    {"CustomSounds", tr("Sound Pack"), tr("<b>The sound pack used by openpilot.</b> Use the \"Theme Maker\" in \"The Pond\" to create and share your own themes!"), ""},
-    {"WheelIcon", tr("Steering Wheel"), tr("<b>The steering-wheel icon</b> shown at the top-right of the driving screen. Use the \"Theme Maker\" in \"The Pond\" to create and share your own themes!"), ""},
-    {"CustomSignals", tr("Turn Signal"), tr("<b>Themed turn-signal animations.</b> Use the \"Theme Maker\" in \"The Pond\" to create and share your own themes!"), ""},
+    {"PersonalizeOpenpilot", tr("Custom Themes"), tr("<b>The overall look and feel of openpilot.</b> Use the \"Theme Maker\" in \"The Koi Stream\" to create and share your own themes!"), "../../koipilot/assets/toggle_icons/icon_koi.png"},
+    {"CustomColors", tr("Color Scheme"), tr("<b>The color scheme used throughout openpilot.</b> Use the \"Theme Maker\" in \"The Koi Stream\" to create and share your own themes!"), ""},
+    {"CustomDistanceIcons", tr("Distance Button"), tr("<b>The distance button icons shown on the driving screen.</b> Use the \"Theme Maker\" in \"The Koi Stream\" to create and share your own themes!"), ""},
+    {"CustomIcons", tr("Icon Pack"), tr("<b>The icon style used across openpilot.</b> Use the \"Theme Maker\" in \"The Koi Stream\" to create and share your own themes!"), ""},
+    {"CustomSounds", tr("Sound Pack"), tr("<b>The sound pack used by openpilot.</b> Use the \"Theme Maker\" in \"The Koi Stream\" to create and share your own themes!"), ""},
+    {"WheelIcon", tr("Steering Wheel"), tr("<b>The steering-wheel icon</b> shown at the top-right of the driving screen. Use the \"Theme Maker\" in \"The Koi Stream\" to create and share your own themes!"), ""},
+    {"CustomSignals", tr("Turn Signal"), tr("<b>Themed turn-signal animations.</b> Use the \"Theme Maker\" in \"The Koi Stream\" to create and share your own themes!"), ""},
     {"DownloadStatusLabel", tr("Download Status"), "", ""},
 
     {"HolidayThemes", tr("Holiday Themes"), tr("<b>Themes based on U.S. holidays.</b> Minor holidays last one day; major holidays (Christmas, Easter, Halloween) run for a full week."), "../../koipilot/assets/toggle_icons/icon_calendar.png"},
@@ -592,7 +592,7 @@ KoiPilotThemesPanel::KoiPilotThemesPanel(KoiPilotSettingsWindow *parent) : KoiPi
       QString stockBottom = "Always keep hands on wheel and eyes on road";
 
       QString koipilotTop = "Hop in and buckle up!";
-      QString koipilotBottom = "Human-tested, frog-approved 🐸";
+      QString koipilotBottom = "Human-tested, koi-approved 🐸";
 
       if (currentTop == stockTop && currentBottom == stockBottom) {
         startupAlertButton->setCheckedButton(0);
@@ -804,7 +804,7 @@ void KoiPilotThemesPanel::updateState(const UIState &s, const KoiPilotUIState &f
     }
   }
 
-  bool parked = !s.scene.started || fs.koipilot_scene.parked || fs.koipilot_toggles.value("frogs_go_moo").toBool();
+  bool parked = !s.scene.started || fs.koipilot_scene.parked || fs.koipilot_toggles.value("kois_go_moo").toBool();
 
   manageCustomColorsButton->setText(1, colorDownloading ? tr("CANCEL") : tr("DOWNLOAD"));
   manageCustomColorsButton->setEnabledButtons(0, !themeDownloading);

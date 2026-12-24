@@ -100,9 +100,9 @@ class KoiPilotCard:
     self.always_on_lateral_enabled &= carState.gearShifter not in NON_DRIVING_GEARS
     self.always_on_lateral_enabled &= sm["koipilotPlan"].lateralCheck
     self.always_on_lateral_enabled &= sm["liveCalibration"].calPerc >= 1
-    self.always_on_lateral_enabled &= (ET.IMMEDIATE_DISABLE not in sm["controlsState"].alertType + sm["koipilotControlsState"].alertType) or self.car.koipilot_toggles.frogs_go_moo
+    self.always_on_lateral_enabled &= (ET.IMMEDIATE_DISABLE not in sm["controlsState"].alertType + sm["koipilotControlsState"].alertType) or self.car.koipilot_toggles.kois_go_moo
     self.always_on_lateral_enabled &= not (carState.brakePressed and carState.vEgo < self.car.koipilot_toggles.always_on_lateral_pause_speed) or carState.standstill
-    self.always_on_lateral_enabled &= not self.error_log.is_file() or self.car.koipilot_toggles.frogs_go_moo
+    self.always_on_lateral_enabled &= not self.error_log.is_file() or self.car.koipilot_toggles.kois_go_moo
 
     if sm.updated["koipilotPlan"] or any(be.type in (ButtonType.accelCruise, ButtonType.resumeCruise) for be in carState.buttonEvents):
       self.accel_pressed = any(be.type in (ButtonType.accelCruise, ButtonType.resumeCruise) for be in carState.buttonEvents)

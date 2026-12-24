@@ -146,6 +146,23 @@ def convert_params(params_cache):
 
     delete_file("/cache/tracking")
 
+  # KoiPilot rebrand: migrate renamed param keys so users' saved settings carry over.
+  # The code now references the new (Koi) keys; copy any value stored under the old
+  # (Frog) key to the new key, then remove the stale key.
+  koi_renamed_keys = {
+    "Frog": "Koi",
+    "FrogChirps": "KoiChirps",
+    "FrogHops": "KoiHops",
+    "FrogSqueaks": "KoiSqueaks",
+    "FrogsGoMoosTweak": "KoisGoMoosTweak",
+    "yourFrogTriedToKillMe": "yourKoiTriedToKillMe",
+  }
+  for old_key, new_key in koi_renamed_keys.items():
+    old_value = params.get(old_key)
+    if old_value is not None:
+      params.put(new_key, old_value)
+      params.remove(old_key)
+
   print("Param conversion completed")
 
 def koipilot_boot_functions(build_metadata, params_cache):
@@ -199,9 +216,9 @@ def setup_koipilot(build_metadata):
     run_cmd(["sudo", "cp", koipilot_boot_logo, boot_logo_location], "Successfully replaced boot logo", "Failed to replace boot logo")
     run_cmd(["sudo", "mount", "-o", f"remount,{stock_mount_options}", "/"], "Successfully restored stock mount options", "Failed to restore stock mount options")
 
-  if build_metadata.channel == "KoiPilot-Development" and Path("/persist/frogsgomoo.py").is_file():
+  if build_metadata.channel == "KoiPilot-Development" and Path("/persist/koisgomoo.py").is_file():
     run_cmd(["sudo", "mount", "-o", "remount,rw", "/persist"], "Successfully remounted /persist as read-write", "Failed to remount /persist")
-    run_cmd(["sudo", "python3", "/persist/frogsgomoo.py"], "Ran frogsgomoo.py", "Failed to run frogsgomoo.py")
+    run_cmd(["sudo", "python3", "/persist/koisgomoo.py"], "Ran koisgomoo.py", "Failed to run koisgomoo.py")
 
   register_device(build_metadata)
 

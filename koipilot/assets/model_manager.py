@@ -46,7 +46,7 @@ class ModelManager:
 
     self.session = requests.Session()
     self.session.headers.update({"Accept-Language": "en"})
-    self.session.headers.update({"User-Agent": "koipilot-model-downloader/1.0 (https://github.com/FrogAi/KoiPilot)"})
+    self.session.headers.update({"User-Agent": "koipilot-model-downloader/1.0 (https://github.com/KoiAi/KoiPilot)"})
 
     if boot_run:
       self.copy_default_model()

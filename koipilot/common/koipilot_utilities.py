@@ -224,7 +224,7 @@ def is_url_pingable(url):
   if not url:
     return False
 
-  headers = {"User-Agent": "koipilot-ping-test/1.0 (https://github.com/FrogAi/KoiPilot)"}
+  headers = {"User-Agent": "koipilot-ping-test/1.0 (https://github.com/KoiAi/KoiPilot)"}
   try:
     response = requests.head(url, headers=headers, timeout=10, allow_redirects=True)
     try:

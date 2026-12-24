@@ -39,8 +39,8 @@ class KoiPilotTracking:
     if "ResetStats" not in self.koipilot_stats:
       self.koipilot_stats["Disengages"] = 0
       self.koipilot_stats["Engages"] = 0
-      self.koipilot_stats["FrogChirps"] = 0
-      self.koipilot_stats["FrogSqueaks"] = 0
+      self.koipilot_stats["KoiChirps"] = 0
+      self.koipilot_stats["KoiSqueaks"] = 0
       self.koipilot_stats["Overrides"] = 0
       self.koipilot_stats["ResetStats"] = True
 
@@ -96,13 +96,13 @@ class KoiPilotTracking:
     if sm["controlsState"].state != self.previous_state:
       if sm["controlsState"].state in ACTIVE_STATES and self.previous_state not in ACTIVE_STATES:
         self.koipilot_stats["Engages"] = self.koipilot_stats.get("Engages", 0) + 1
-        if koipilot_toggles.sound_pack == "frog":
-          self.koipilot_stats["FrogChirps"] = self.koipilot_stats.get("FrogChirps", 0) + 1
+        if koipilot_toggles.sound_pack == "koi":
+          self.koipilot_stats["KoiChirps"] = self.koipilot_stats.get("KoiChirps", 0) + 1
 
       elif sm["controlsState"].state == State.disabled and self.previous_state in ACTIVE_STATES:
         self.koipilot_stats["Disengages"] = self.koipilot_stats.get("Disengages", 0) + 1
-        if koipilot_toggles.sound_pack == "frog":
-          self.koipilot_stats["FrogSqueaks"] = self.koipilot_stats.get("FrogSqueaks", 0) + 1
+        if koipilot_toggles.sound_pack == "koi":
+          self.koipilot_stats["KoiSqueaks"] = self.koipilot_stats.get("KoiSqueaks", 0) + 1
 
       if sm["controlsState"].state == State.overriding and self.previous_state != State.overriding:
         self.koipilot_stats["Overrides"] = self.koipilot_stats.get("Overrides", 0) + 1

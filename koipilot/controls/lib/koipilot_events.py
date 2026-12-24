@@ -182,15 +182,15 @@ class KoiPilotEvents:
         event_choices = []
         if "toBeContinued" not in self.played_events:
           event_choices.append("toBeContinued")
-        if "yourFrogTriedToKillMe" not in self.played_events:
-          event_choices.append("yourFrogTriedToKillMe")
+        if "yourKoiTriedToKillMe" not in self.played_events:
+          event_choices.append("yourKoiTriedToKillMe")
 
         if event_choices:
           event_choice = random.choice(event_choices)
           if event_choice == "toBeContinued":
             self.events.add(KoiPilotEventName.toBeContinued)
-          elif event_choice == "yourFrogTriedToKillMe":
-            self.events.add(KoiPilotEventName.yourFrogTriedToKillMe)
+          elif event_choice == "yourKoiTriedToKillMe":
+            self.events.add(KoiPilotEventName.yourKoiTriedToKillMe)
 
           self.random_event_playing = True
           self.played_events.add(event_choice)

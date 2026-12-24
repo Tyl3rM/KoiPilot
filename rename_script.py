@@ -4,11 +4,11 @@ import re
 def do_replacements(text):
     # Order matters in case of partial overlaps, though here they are exactly matching different case variants.
     replacements = {
-        'FrogPilot': 'KoiPilot',
-        'FROGPILOT': 'KOIPILOT',
-        'frogPilot': 'koiPilot',
-        'Frogpilot': 'Koipilot',
-        'frogpilot': 'koipilot'
+        'KoiPilot': 'KoiPilot',
+        'KOIPILOT': 'KOIPILOT',
+        'koiPilot': 'koiPilot',
+        'Koipilot': 'Koipilot',
+        'koipilot': 'koipilot'
     }
     
     for old, new in replacements.items():

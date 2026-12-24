@@ -359,7 +359,7 @@ def holiday_alert(CP: car.CarParams, CS: car.CarState, sm: messaging.SubMaster, 
     "new_years": "Happy New Year! 🎉",
     "valentines": "Happy Valentine's Day! ❤️",
     "st_patricks": "Happy St. Patrick's Day! 🍀",
-    "world_frog_day": "Happy World Frog Day! 🐸",
+    "world_koi_day": "Happy World Koi Day! 🐸",
     "april_fools": "Happy April Fool's Day! 🤡",
     "easter_week": "Happy Easter! 🐰",
     "may_the_fourth": "May the 4th be with you! 🚀",
@@ -1247,9 +1247,9 @@ KOIPILOT_EVENTS: dict[int, dict[str, Alert | AlertCallbackType]] = {
       Priority.LOW, VisualAlert.none, KoiPilotAudibleAlert.noice, 2.),
   },
 
-  KoiPilotEventName.yourFrogTriedToKillMe: {
+  KoiPilotEventName.yourKoiTriedToKillMe: {
     ET.PERMANENT: Alert(
-      "Your Frog tried to kill me...",
+      "Your Koi tried to kill me...",
       "👺",
       KoiPilotAlertStatus.koipilot, AlertSize.mid,
       Priority.MID, VisualAlert.none, KoiPilotAudibleAlert.angry, 5.),

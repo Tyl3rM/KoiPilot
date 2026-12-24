@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# PFEIFER - MAPD - Modified by FrogAi for KoiPilot
+# PFEIFER - MAPD - Modified by KoiAi for KoiPilot
 import json
 import os
 import shutil

@@ -258,7 +258,7 @@ class CarController(CarControllerBase):
         self.aego.update(a_ego_blended)
         j_ego = (self.aego.x - prev_aego) / (DT_CTRL * 3)
 
-        if koipilot_toggles.frogsgomoo_tweak:
+        if koipilot_toggles.koisgomoo_tweak:
           future_t = float(np.interp(CS.out.vEgo, [2., 5.], [0.35, 1.0]))
         else:
           future_t = float(np.interp(CS.out.vEgo, [2., 5.], [0.25, 0.5]))

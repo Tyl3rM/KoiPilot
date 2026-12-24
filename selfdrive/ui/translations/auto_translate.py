@@ -18,7 +18,7 @@ TRANSLATIONS_LANGUAGES = TRANSLATIONS_DIR / "languages.json"
 OPENAI_MODEL = "gpt-5"
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY")
 
-FUN_LANG_KEYS = {"caveman", "duck", "frog", "pirate", "shakespearean"}
+FUN_LANG_KEYS = {"caveman", "duck", "koi", "pirate", "shakespearean"}
 
 FUN_PROMPT_TEMPLATE = """
 You are a playful *style translator* for openpilot. Translate the following message (an English source string) into the style '{language}'. Output ONLY the translated text, with no quotes or extra words.
@@ -42,7 +42,7 @@ Hard requirements:
 Style Hints:
 - caveman: Short, blunt sentences. Simple words. Little grammar. Example: "Me want food. You come now."
 - duck: Quacky interjections, waddling rhythm, silly tone. Example: "Quack! What you mean? Waddle-waddle, quack!"
-- frog: Croaky, ribbit-filled speech, jumpy tone. Example: "Ribbit! I hop to help you. Croak, ribbit!"
+- koi: Croaky, ribbit-filled speech, jumpy tone. Example: "Ribbit! I hop to help you. Croak, ribbit!"
 - pirate: Rough, nautical slang, dropped consonants, lots of "Arr!" Example: "Arr, ye scallywag! Hoist the sails 'n fetch me rum!"
 - shakespearean: Flowery, old-fashioned English, thee/thou, dramatic flair. Example: "Prithee, good sir, thou dost jest most cruelly!"
 

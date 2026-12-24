@@ -31,7 +31,7 @@ public:
   bool viennaSpeedLimit;
 
   int alertHeight;
-  int frogHopCount;
+  int koiHopCount;
   int signMargin;
   int standstillDuration;
 

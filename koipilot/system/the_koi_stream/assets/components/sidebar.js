@@ -90,7 +90,7 @@ export function Sidebar() {
         <div class="title">
           <img class="logo" src="/assets/images/main_logo.png" alt="KoiPilot logo" />
           <div class="title_text sidebar_header">
-            <p>The Pond</p>
+            <p>The Koi Stream</p>
             <a href="https://github.com/Aidenir" target="_blank" rel="noopener noreferrer">by&nbsp;Aidenir</a>
           </div>
         </div>

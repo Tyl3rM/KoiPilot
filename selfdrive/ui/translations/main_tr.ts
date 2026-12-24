@@ -791,11 +791,11 @@
         <translation type="gpt-5-generated">"Deneysel Mod" Kullanım Süresi</translation>
     </message>
     <message>
-        <source>Total Frog Chirps</source>
+        <source>Total Koi Chirps</source>
         <translation type="gpt-5-generated">Toplam Kurbağa Vıraklaması</translation>
     </message>
     <message>
-        <source>Total Frog Hops</source>
+        <source>Total Koi Hops</source>
         <translation type="gpt-5-generated">Toplam Kurbağa Sıçramaları</translation>
     </message>
     <message>
@@ -811,7 +811,7 @@
         <translation type="gpt-5-generated">Toplam Sürüş Süresi</translation>
     </message>
     <message>
-        <source>Total Frog Squeaks</source>
+        <source>Total Koi Squeaks</source>
         <translation type="gpt-5-generated">Toplam Kurbağa Ciyaklamaları</translation>
     </message>
     <message>
@@ -907,7 +907,7 @@
         <translation type="gpt-5-generated">Gürültüler</translation>
     </message>
     <message>
-        <source>Attempted Frog Murders</source>
+        <source>Attempted Koi Murders</source>
         <translation type="gpt-5-generated">Teşebbüs Edilen Kurbağa Cinayetleri</translation>
     </message>
     <message>
@@ -1237,7 +1237,7 @@
         <translation type="gpt-5-generated">Gürültüler</translation>
     </message>
     <message>
-        <source>Attempted Frog Murders</source>
+        <source>Attempted Koi Murders</source>
         <translation type="gpt-5-generated">Kurbağa Cinayetine Teşebbüsler</translation>
     </message>
     <message>
@@ -3238,8 +3238,8 @@
         <translation type="gpt-5-generated">Hız Sınırı Doldurucu</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked and connected to Wi-Fi, KoiPilot will automatically processes this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Sürüş sırasında eksik veya hatalı hız sınırlarını otomatik olarak toplayın&lt;/b&gt;; hız sınırları, gösterge panelinizden (destekleniyorsa), Mapbox’tan ve "Navigate on openpilot"tan alınır.&lt;br&gt;&lt;br&gt;Aracınızı park ettiğinizde ve Wi‑Fi’ya bağlıyken, KoiPilot bu verileri otomatik olarak "SpeedLimitFiller.koipilot.download" konumunda bulunan araçla kullanılacak bir dosyaya işler.&lt;br&gt;&lt;br&gt;Bu dosyayı "The Pond" içindeki "Download Speed Limits" menüsünden indirebilirsiniz.&lt;br&gt;&lt;br&gt;Adım adım bir rehbere mi ihtiyacınız var? KoiPilot Discord’unda &lt;b&gt;#speed-limit-filler&lt;/b&gt; kanalını ziyaret edin!</translation>
+        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked and connected to Wi-Fi, KoiPilot will automatically processes this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;You can download this file from "The Koi Stream" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Sürüş sırasında eksik veya hatalı hız sınırlarını otomatik olarak toplayın&lt;/b&gt;; hız sınırları, gösterge panelinizden (destekleniyorsa), Mapbox’tan ve "Navigate on openpilot"tan alınır.&lt;br&gt;&lt;br&gt;Aracınızı park ettiğinizde ve Wi‑Fi’ya bağlıyken, KoiPilot bu verileri otomatik olarak "SpeedLimitFiller.koipilot.download" konumunda bulunan araçla kullanılacak bir dosyaya işler.&lt;br&gt;&lt;br&gt;Bu dosyayı "The Koi Stream" içindeki "Download Speed Limits" menüsünden indirebilirsiniz.&lt;br&gt;&lt;br&gt;Adım adım bir rehbere mi ihtiyacınız var? KoiPilot Discord’unda &lt;b&gt;#speed-limit-filler&lt;/b&gt; kanalını ziyaret edin!</translation>
     </message>
     <message>
         <source>Cancel the speed-limit update?</source>
@@ -3329,7 +3329,7 @@ It will reset in %1 hours and %2 minutes.</source>
         <translation type="gpt-5-generated">Gizli Mapbox Anahtarınızı girin</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked, KoiPilot will automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.com".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
+        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked, KoiPilot will automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.com".&lt;br&gt;&lt;br&gt;You can download this file from "The Koi Stream" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3619,56 +3619,56 @@ Geliştirici - Tecrübeli meraklılar için yüksek özelleştirilebilir ayarlar
         <translation type="gpt-5-generated">Özel Temalar</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The overall look and feel of openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;openpilot’ın genel görünümü ve hissi.&lt;/b&gt; Kendi temalarınızı oluşturmak ve paylaşmak için “The Pond” içindeki “Theme Maker”ı kullanın!</translation>
+        <source>&lt;b&gt;The overall look and feel of openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;openpilot’ın genel görünümü ve hissi.&lt;/b&gt; Kendi temalarınızı oluşturmak ve paylaşmak için “The Koi Stream” içindeki “Theme Maker”ı kullanın!</translation>
     </message>
     <message>
         <source>Color Scheme</source>
         <translation type="gpt-5-generated">Renk Şeması</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The color scheme used throughout openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;openpilot genelinde kullanılan renk şeması.&lt;/b&gt; Kendi temalarınızı oluşturup paylaşmak için "The Pond" içindeki "Theme Maker"ı kullanın!</translation>
+        <source>&lt;b&gt;The color scheme used throughout openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;openpilot genelinde kullanılan renk şeması.&lt;/b&gt; Kendi temalarınızı oluşturup paylaşmak için "The Koi Stream" içindeki "Theme Maker"ı kullanın!</translation>
     </message>
     <message>
         <source>Distance Button</source>
         <translation type="gpt-5-generated">Mesafe Düğmesi</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The distance button icons shown on the driving screen.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Sürüş ekranında gösterilen mesafe düğmesi simgeleri.&lt;/b&gt; Kendi temanızı oluşturup paylaşmak için "The Pond" içindeki "Theme Maker"ı kullanın!</translation>
+        <source>&lt;b&gt;The distance button icons shown on the driving screen.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Sürüş ekranında gösterilen mesafe düğmesi simgeleri.&lt;/b&gt; Kendi temanızı oluşturup paylaşmak için "The Koi Stream" içindeki "Theme Maker"ı kullanın!</translation>
     </message>
     <message>
         <source>Icon Pack</source>
         <translation type="gpt-5-generated">Simge Paketi</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The icon style used across openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;openpilot genelinde kullanılan simge stili.&lt;/b&gt; Kendi temalarınızı oluşturmak ve paylaşmak için "The Pond" içindeki "Theme Maker"ı kullanın!</translation>
+        <source>&lt;b&gt;The icon style used across openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;openpilot genelinde kullanılan simge stili.&lt;/b&gt; Kendi temalarınızı oluşturmak ve paylaşmak için "The Koi Stream" içindeki "Theme Maker"ı kullanın!</translation>
     </message>
     <message>
         <source>Sound Pack</source>
         <translation type="gpt-5-generated">Ses Paketi</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The sound pack used by openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;openpilot tarafından kullanılan ses paketi.&lt;/b&gt; Kendi temalarınızı oluşturup paylaşmak için "The Pond" içindeki "Theme Maker"ı kullanın!</translation>
+        <source>&lt;b&gt;The sound pack used by openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;openpilot tarafından kullanılan ses paketi.&lt;/b&gt; Kendi temalarınızı oluşturup paylaşmak için "The Koi Stream" içindeki "Theme Maker"ı kullanın!</translation>
     </message>
     <message>
         <source>Steering Wheel</source>
         <translation type="gpt-5-generated">Direksiyon Simidi</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The steering-wheel icon&lt;/b&gt; shown at the top-right of the driving screen. Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">Sürüş ekranının sağ üst köşesinde gösterilen &lt;b&gt;direksiyon simgesi&lt;/b&gt;. Kendi temalarınızı oluşturmak ve paylaşmak için "The Pond" içindeki "Theme Maker"ı kullanın!</translation>
+        <source>&lt;b&gt;The steering-wheel icon&lt;/b&gt; shown at the top-right of the driving screen. Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">Sürüş ekranının sağ üst köşesinde gösterilen &lt;b&gt;direksiyon simgesi&lt;/b&gt;. Kendi temalarınızı oluşturmak ve paylaşmak için "The Koi Stream" içindeki "Theme Maker"ı kullanın!</translation>
     </message>
     <message>
         <source>Turn Signal</source>
         <translation type="gpt-5-generated">Sinyal</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Themed turn-signal animations.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Temalı sinyal animasyonları.&lt;/b&gt; Kendi temalarınızı oluşturmak ve paylaşmak için "The Pond" içindeki "Theme Maker"ı kullanın!</translation>
+        <source>&lt;b&gt;Themed turn-signal animations.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Temalı sinyal animasyonları.&lt;/b&gt; Kendi temalarınızı oluşturmak ve paylaşmak için "The Koi Stream" içindeki "Theme Maker"ı kullanın!</translation>
     </message>
     <message>
         <source>Download Status</source>
@@ -4149,12 +4149,12 @@ Geliştirici - Tecrübeli meraklılar için yüksek özelleştirilebilir ayarlar
         <translation type="gpt-5-generated">&lt;b&gt;Genel Motors araçları için KoiPilot özellikleri.&lt;/b&gt;</translation>
     </message>
     <message>
-        <source>FrogsGoMoo's Experimental Tune</source>
-        <translation type="gpt-5-generated">FrogsGoMoo’nun Deneysel Ayarı</translation>
+        <source>KoisGoMoo's Experimental Tune</source>
+        <translation type="gpt-5-generated">KoisGoMoo’nun Deneysel Ayarı</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Experimental GM tune by FrogsGoMoo&lt;/b&gt; that attempts to smoothen stopping and takeoff control. Use at your own risk!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;FrogsGoMoo tarafından deneysel GM ayarı&lt;/b&gt; durma ve kalkış kontrolünü yumuşatmayı amaçlar. Kendi riskinizde kullanın!</translation>
+        <source>&lt;b&gt;Experimental GM tune by KoisGoMoo&lt;/b&gt; that attempts to smoothen stopping and takeoff control. Use at your own risk!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;KoisGoMoo tarafından deneysel GM ayarı&lt;/b&gt; durma ve kalkış kontrolünü yumuşatmayı amaçlar. Kendi riskinizde kullanın!</translation>
     </message>
     <message>
         <source>Smooth Pedal Response on Hills</source>
@@ -4221,12 +4221,12 @@ Geliştirici - Tecrübeli meraklılar için yüksek özelleştirilebilir ayarlar
         <translation type="gpt-5-generated">&lt;b&gt;openpilot’ın gösterge panelindeki hızla eşleşmek için kullandığı hız ofseti.&lt;/b&gt;</translation>
     </message>
     <message>
-        <source>FrogsGoMoo's Personal Tweaks</source>
-        <translation type="gpt-5-generated">FrogsGoMoo'nun Kişisel İnce Ayarları</translation>
+        <source>KoisGoMoo's Personal Tweaks</source>
+        <translation type="gpt-5-generated">KoisGoMoo'nun Kişisel İnce Ayarları</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Personal tweaks by FrogsGoMoo for quicker acceleration and smoother braking.&lt;/b&gt;</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Daha hızlı hızlanma ve daha yumuşak frenleme için FrogsGoMoo tarafından yapılan kişisel ayarlar.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;Personal tweaks by KoisGoMoo for quicker acceleration and smoother braking.&lt;/b&gt;</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Daha hızlı hızlanma ve daha yumuşak frenleme için KoisGoMoo tarafından yapılan kişisel ayarlar.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Lock Doors On Ignition Off After</source>

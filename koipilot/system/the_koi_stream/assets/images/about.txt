@@ -1,6 +1,8 @@
-This favicon was generated using the following graphics from Twitter Twemoji:
+The logo, favicons and home-screen icons in this folder are the KoiPilot emblem:
+a koi seen from above, swimming up through a red sun.
 
-- Graphics Title: 1f438.svg
-- Graphics Author: Copyright 2020 Twitter, Inc and other contributors (https://github.com/twitter/twemoji)
-- Graphics Source: https://github.com/twitter/twemoji/blob/master/assets/svg/1f438.svg
-- Graphics License: CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+They are generated, not drawn by hand. To change them, edit and run:
+
+  python3 koipilot/tools/build_brand_assets.py
+
+The masters and usage notes are in koipilot/assets/brand/.

@@ -558,7 +558,7 @@ export function NavDestination() {
       curve: 1,
       attributionControl: false,
       logoPosition: "bottom-right",
-      style: "mapbox://styles/frogsgomoo/cmcfv151j000o01rcdxebhl76"
+      style: "mapbox://styles/koisgomoo/cmcfv151j000o01rcdxebhl76"
     });
     new mapboxgl.Marker().setLngLat([state.lastPosition.longitude, state.lastPosition.latitude]).addTo(map);
     map.on("load", () => {

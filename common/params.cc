@@ -345,7 +345,7 @@ std::unordered_map<std::string, uint32_t> keys = {
     {"KoiPilotToggles", CLEAR_ON_MANAGER_START},
     {"KoiPilotTogglesUpdated", CLEAR_ON_MANAGER_START},
     {"KoiPilotTuningLevels", CLEAR_ON_MANAGER_START},
-    {"FrogsGoMoosTweak", PERSISTENT},
+    {"KoisGoMoosTweak", PERSISTENT},
     {"FullMap", PERSISTENT},
     {"GasRegenCmd", PERSISTENT},
     {"GoatScream", PERSISTENT},

@@ -142,7 +142,7 @@ KoiPilotUtilitiesPanel::KoiPilotUtilitiesPanel(KoiPilotSettingsWindow *parent) :
     reportIssueButton->showDescription();
   }
   addItem(reportIssueButton);
-  reportIssueButton->setVisible(QString::fromStdString(params.get("GitRemote")).toLower() == "https://github.com/frogai/openpilot.git");
+  reportIssueButton->setVisible(QString::fromStdString(params.get("GitRemote")).toLower() == "https://github.com/koiai/openpilot.git");
 
   ButtonControl *resetTogglesButton = new ButtonControl(tr("Reset Toggles to Default"), tr("RESET"), tr("<b>Reset all toggles to their default values.</b>"));
   QObject::connect(resetTogglesButton, &ButtonControl::clicked, [parent, resetTogglesButton, this]() {

@@ -61,7 +61,7 @@ SoftwarePanel::SoftwarePanel(QWidget* parent) : ListWidget(parent) {
   connect(targetBranchBtn, &ButtonControl::clicked, [=]() {
     auto current = params.get("GitBranch");
     QStringList branches = QString::fromStdString(params.get("UpdaterAvailableBranches")).split(",");
-    if (!koipilotUIState()->koipilot_scene.koipilot_toggles.value("frogs_go_moo").toBool()) {
+    if (!koipilotUIState()->koipilot_scene.koipilot_toggles.value("kois_go_moo").toBool()) {
       for (int i = branches.size() - 1; i >= 0; --i) {
         if (branches[i].startsWith("KoiPilot-Development", Qt::CaseInsensitive)) {
           branches.removeAt(i);
@@ -162,7 +162,7 @@ void SoftwarePanel::updateLabels() {
   }
 
   // updater only runs offroad or when parked
-  bool parked = koipilot_scene.parked || koipilot_scene.koipilot_toggles.value("frogs_go_moo").toBool();
+  bool parked = koipilot_scene.parked || koipilot_scene.koipilot_toggles.value("kois_go_moo").toBool();
 
   onroadLbl->setVisible(is_onroad && !parked);
   downloadBtn->setVisible(!is_onroad || parked);

@@ -38,10 +38,10 @@ KoiPilotAnnotatedCameraWidget::KoiPilotAnnotatedCameraWidget(QWidget *parent) : 
     standstillTimer.invalidate();
 
     QJsonObject stats = QJsonDocument::fromJson(QString::fromStdString(params.get("KoiPilotStats")).toUtf8()).object();
-    stats["FrogHops"] = stats.value("FrogHops").toInt(0) + frogHopCount;
+    stats["KoiHops"] = stats.value("KoiHops").toInt(0) + koiHopCount;
     params.putNonBlocking("KoiPilotStats", QJsonDocument(stats).toJson(QJsonDocument::Compact).toStdString());
 
-    frogHopCount = 0;
+    koiHopCount = 0;
   });
 }
 
@@ -159,8 +159,8 @@ void KoiPilotAnnotatedCameraWidget::updateState(const KoiPilotUIState &fs, const
   }
 
   static int lastFrameIndex;
-  if (lastFrameIndex > animationFrameIndex && koipilot_toggles.value("signal_icons").toString() == "frog") {
-    frogHopCount++;
+  if (lastFrameIndex > animationFrameIndex && koipilot_toggles.value("signal_icons").toString() == "koi") {
+    koiHopCount++;
   }
   lastFrameIndex = animationFrameIndex;
 
@@ -629,9 +629,9 @@ void KoiPilotAnnotatedCameraWidget::paintPathEdges(QPainter &p, const cereal::Na
   } else if (!koipilot_scene.use_stock_colors) {
     setPathEdgeColors(pe, koipilot_scene.path_edges_color);
   } else {
-    pe.setColorAt(0.0f, QColor::fromHslF(148 / 360.0f, 0.94f, 0.51f, 1.0f));
-    pe.setColorAt(0.5f, QColor::fromHslF(112 / 360.0f, 1.00f, 0.68f, 0.5f));
-    pe.setColorAt(1.0f, QColor::fromHslF(112 / 360.0f, 1.00f, 0.68f, 0.1f));
+    pe.setColorAt(0.0f, QColor::fromHslF(33 / 360.0f, 1.00f, 0.50f, 1.0f));
+    pe.setColorAt(0.5f, QColor::fromHslF(33 / 360.0f, 1.00f, 0.50f, 0.5f));
+    pe.setColorAt(1.0f, QColor::fromHslF(33 / 360.0f, 1.00f, 0.50f, 0.1f));
   }
 
   QPainterPath path;

@@ -15,8 +15,8 @@ from openpilot.koipilot.common.koipilot_variables import MODELS_PATH
 METADATA_SCRIPT = Path(BASEDIR) / "koipilot/tinygrad_modeld/get_model_metadata.py"
 TINYGRAD_REPO_PATH = Path(BASEDIR) / "tinygrad_repo"
 
-MODELS_SOURCE = "https://api.github.com/repos/FrogAi/KoiPilot-Resources/contents/uncompiled?ref=Models"
-MODELS_SOURCE_RAW = "https://raw.githubusercontent.com/FrogAi/KoiPilot-Resources/Models/uncompiled"
+MODELS_SOURCE = "https://api.github.com/repos/KoiAi/KoiPilot-Resources/contents/uncompiled?ref=Models"
+MODELS_SOURCE_RAW = "https://raw.githubusercontent.com/KoiAi/KoiPilot-Resources/Models/uncompiled"
 
 COMPILED_DIR = Path(MODELS_PATH) / "compiled"
 UNCOMPILED_DIR = Path(MODELS_PATH) / "uncompiled_downloads"
@@ -36,7 +36,7 @@ def compile_model(onnx_path):
 def download_models():
   session = requests.Session()
   session.headers.update({"Accept-Language": "en"})
-  session.headers.update({"User-Agent": "koipilot-model-compiler/1.0 (https://github.com/FrogAi/KoiPilot)"})
+  session.headers.update({"User-Agent": "koipilot-model-compiler/1.0 (https://github.com/KoiAi/KoiPilot)"})
 
   COMPILED_DIR.mkdir(parents=True, exist_ok=True)
   UNCOMPILED_DIR.mkdir(parents=True, exist_ok=True)

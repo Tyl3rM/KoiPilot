@@ -33,7 +33,7 @@ from openpilot.koipilot.assets.theme_manager import HOLIDAY_THEME_PATH, THEME_CO
 from openpilot.koipilot.common.koipilot_utilities import delete_file, get_koipilot_api_info, get_lock_status, run_cmd, extract_tar
 from openpilot.koipilot.common.koipilot_variables import ACTIVE_THEME_PATH, ERROR_LOGS_PATH, EXCLUDED_KEYS, KOIPILOT_API, RESOURCES_REPO, SCREEN_RECORDINGS_PATH, THEME_SAVE_PATH,\
                                                            koipilot_default_params, params, params_memory, update_koipilot_toggles
-from openpilot.koipilot.system.the_pond import helpers, utilities
+from openpilot.koipilot.system.the_koi_stream import helpers, utilities
 
 FOOTAGE_PATHS = [
   Paths.log_root(HD=True, raw=True),
@@ -91,7 +91,7 @@ def _car_params():
     with car.CarParams.from_bytes(cp_bytes) as cp_reader:
       return cp_reader.as_builder()
   except Exception:
-    cloudlog.exception("the_pond: failed to parse CarParamsPersistent")
+    cloudlog.exception("the_koi_stream: failed to parse CarParamsPersistent")
     return None
 
 def _favorite_id(fav):
@@ -197,7 +197,7 @@ def setup(app):
     if cp is None or cp.carName != "toyota":
       return jsonify({"error": "Door control is only supported on Toyota vehicles"}), 409
 
-    cloudlog.warning("the_pond audit: door lock requested")
+    cloudlog.warning("the_koi_stream audit: door lock requested")
     can_parser = CANParser("toyota_nodsu_pt_generated", [("DOOR_LOCKS", 3)], bus=0)
     can_sock = messaging.sub_sock("can", timeout=100)
     try:
@@ -220,7 +220,7 @@ def setup(app):
     if cp is None or cp.carName != "toyota":
       return jsonify({"error": "Door control is only supported on Toyota vehicles"}), 409
 
-    cloudlog.warning("the_pond audit: door unlock requested")
+    cloudlog.warning("the_koi_stream audit: door unlock requested")
     can_parser = CANParser("toyota_nodsu_pt_generated", [("DOOR_LOCKS", 3)], bus=0)
     can_sock = messaging.sub_sock("can", timeout=100)
     try:
@@ -466,7 +466,7 @@ def setup(app):
           result = utilities.route_metadata(path, name)
           yield f"data: {json.dumps({'routes': [result]})}\n\n"
         except Exception:
-          cloudlog.exception(f"the_pond list_routes: failed to process route {name}")
+          cloudlog.exception(f"the_koi_stream list_routes: failed to process route {name}")
         yield f"data: {json.dumps({'progress': processed, 'total': total})}\n\n"
 
     return Response(stream_with_context(generate()), mimetype="text/event-stream")
@@ -650,7 +650,7 @@ def setup(app):
           renamed = True
         except OSError as e:
           write_error = True
-          cloudlog.exception(f"the_pond rename_route: could not write name marker in {segment_dir}: {e}")
+          cloudlog.exception(f"the_koi_stream rename_route: could not write name marker in {segment_dir}: {e}")
 
     if renamed:
       return jsonify({"message": "Route renamed successfully!"}), 200
@@ -708,7 +708,7 @@ def setup(app):
           result = utilities.screen_recording_metadata(mp4)
           yield f"data: {json.dumps({'recordings': [result]})}\n\n"
         except Exception:
-          cloudlog.exception(f"the_pond list_screen_recordings: failed to process {mp4.name}")
+          cloudlog.exception(f"the_koi_stream list_screen_recordings: failed to process {mp4.name}")
         yield f"data: {json.dumps({'progress': processed, 'total': total})}\n\n"
 
     return Response(stream_with_context(generate()), mimetype="text/event-stream")
@@ -829,7 +829,7 @@ def setup(app):
 
   @app.route("/api/tailscale/setup", methods=["POST"])
   def tailscale_setup():
-    cloudlog.warning("the_pond audit: tailscale setup (sudo install systemd unit) requested")
+    cloudlog.warning("the_koi_stream audit: tailscale setup (sudo install systemd unit) requested")
     arch = "arm64"
     base = TAILSCALE_BASE
 
@@ -935,7 +935,7 @@ def setup(app):
       try:
         proc.wait(timeout=5)
       except subprocess.TimeoutExpired:
-        cloudlog.warning("the_pond tailscale_setup: tailscale up did not exit after SIGTERM")
+        cloudlog.warning("the_koi_stream tailscale_setup: tailscale up did not exit after SIGTERM")
 
     if not auth_url:
       return jsonify({"error": "Tailscale did not return an authentication URL. Please try again."}), 504
@@ -947,7 +947,7 @@ def setup(app):
 
   @app.route("/api/tailscale/uninstall", methods=["POST"])
   def tailscale_uninstall():
-    cloudlog.warning("the_pond audit: tailscale uninstall (sudo rm -rf / systemctl) requested")
+    cloudlog.warning("the_koi_stream audit: tailscale uninstall (sudo rm -rf / systemctl) requested")
     base = TAILSCALE_BASE
     state = f"{base}/state"
     unit_path = "/etc/systemd/system/tailscaled.service"
@@ -1204,7 +1204,7 @@ def setup(app):
         with open(colors_path, "r") as f:
           theme_data["colors"] = json.load(f)
       except (OSError, ValueError):
-        cloudlog.exception("the_pond get_default_theme: failed to read active colors.json")
+        cloudlog.exception("the_koi_stream get_default_theme: failed to read active colors.json")
 
     signals_dir = ACTIVE_THEME_PATH / "signals"
     if signals_dir.exists():
@@ -1349,7 +1349,7 @@ def setup(app):
         with open(colors_file) as f:
           response_data["colors"] = json.load(f)
       except (OSError, ValueError):
-        cloudlog.exception("the_pond load_theme: failed to read colors.json")
+        cloudlog.exception("the_koi_stream load_theme: failed to read colors.json")
 
     icons_dir = theme_dir / "icons"
     if icons_dir.exists():
@@ -1473,9 +1473,9 @@ def setup(app):
         try:
           resp = requests.post(f"{KOIPILOT_API}/discord/theme", json=payload, headers={"Content-Type": "application/json", "User-Agent": "koipilot-api/1.0"}, timeout=30)
           resp.raise_for_status()
-          cloudlog.info("the_pond: sent theme submission notification")
+          cloudlog.info("the_koi_stream: sent theme submission notification")
         except requests.exceptions.RequestException:
-          cloudlog.exception("the_pond: failed to send theme notification")
+          cloudlog.exception("the_koi_stream: failed to send theme notification")
 
       asset_types = []
       submission_urls = {}
@@ -1531,7 +1531,7 @@ def setup(app):
       }), 200
 
     except Exception:
-      cloudlog.exception("the_pond submit_theme failed")
+      cloudlog.exception("the_koi_stream submit_theme failed")
       return jsonify({"error": "Theme submission failed. Please try again later."}), 500
 
     finally:
@@ -1677,7 +1677,7 @@ def setup(app):
     if cp is None or not cp.secOcRequired:
       return jsonify({"error": "SecOC keys are not applicable to this vehicle"}), 409
 
-    cloudlog.warning("the_pond audit: SecOC key applied")
+    cloudlog.warning("the_koi_stream audit: SecOC key applied")
     params.put("SecOCKey", value)
     return "", 204
 
@@ -1730,14 +1730,14 @@ def setup(app):
 
   @app.route("/api/toggles/reset_default", methods=["POST"])
   def reset_toggle_values():
-    cloudlog.warning("the_pond audit: toggle reset (default) + reboot requested")
+    cloudlog.warning("the_koi_stream audit: toggle reset (default) + reboot requested")
     params.put_bool("DoToggleReset", True)
     threading.Timer(0.5, HARDWARE.reboot).start()
     return {"message": "Resetting toggles and rebooting..."}, 200
 
   @app.route("/api/toggles/reset_stock", methods=["POST"])
   def reset_toggle_values_to_stock():
-    cloudlog.warning("the_pond audit: toggle reset (stock) + reboot requested")
+    cloudlog.warning("the_koi_stream audit: toggle reset (stock) + reboot requested")
     params.put_bool("DoToggleResetStock", True)
     threading.Timer(0.5, HARDWARE.reboot).start()
     return {"message": "Resetting toggles to stock and rebooting..."}, 200
@@ -1797,7 +1797,7 @@ def _mdns_responder():
     sock.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP,
                     struct.pack("=4sl", socket.inet_aton(MDNS_GROUP), socket.INADDR_ANY))
   except OSError:
-    cloudlog.exception("the_pond mdns: setup failed")
+    cloudlog.exception("the_koi_stream mdns: setup failed")
     return
   while True:
     try:
@@ -1805,7 +1805,7 @@ def _mdns_responder():
       if helpers.is_mdns_query_for(data) and (ip := _local_ip_for(addr[0])):
         sock.sendto(helpers.build_mdns_a_response(ip), addr)
     except OSError:
-      cloudlog.exception("the_pond mdns: loop error")
+      cloudlog.exception("the_koi_stream mdns: loop error")
 
 def _iptables_redirect(op, port):
   return ["sudo", "iptables", "-t", "nat", op, "PREROUTING",
@@ -1820,11 +1820,11 @@ def _redirect_present(port):
 def _ensure_port80_redirect(port):
   if _redirect_present(port):
     return
-  cloudlog.warning(f"the_pond audit: redirecting port 80 -> {port}")
+  cloudlog.warning(f"the_koi_stream audit: redirecting port 80 -> {port}")
   try:
     subprocess.run(_iptables_redirect("-A", port), capture_output=True, timeout=_CMD_TIMEOUT, check=False)
   except (OSError, subprocess.SubprocessError):
-    cloudlog.exception("the_pond: port 80 redirect failed")
+    cloudlog.exception("the_koi_stream: port 80 redirect failed")
 
 def _mdns_reachable():
   query = struct.pack(">HHHHHH", 0, 0, 1, 0, 0, 0) + helpers.encode_dns_name(helpers.MDNS_HOSTNAME) + struct.pack(">HH", 1, 1)
@@ -1841,7 +1841,7 @@ def _mdns_reachable():
 def _self_check(port):
   time.sleep(2)
   for label, ok in (("mDNS responder", _mdns_reachable()), (f"port 80 -> {port} redirect", _redirect_present(port))):
-    (cloudlog.warning if ok else cloudlog.error)(f"the_pond self-check: {label} {'OK' if ok else 'FAILED'}")
+    (cloudlog.warning if ok else cloudlog.error)(f"the_koi_stream self-check: {label} {'OK' if ok else 'FAILED'}")
 
 def create_app():
   app = Flask(__name__, static_folder="assets", static_url_path="/assets")
@@ -1855,13 +1855,13 @@ def main():
 
   port = 8083 if PC else 8082
   if PC:
-    print("\"The Pond\" is not running on a comma device (PC mode, port 8083)")
+    print("\"The Koi Stream\" is not running on a comma device (PC mode, port 8083)")
 
   if not PC:
-    threading.Thread(target=_gear_monitor, daemon=True, name="the_pond_gear").start()
-    threading.Thread(target=_mdns_responder, daemon=True, name="the_pond_mdns").start()
+    threading.Thread(target=_gear_monitor, daemon=True, name="the_koi_stream_gear").start()
+    threading.Thread(target=_mdns_responder, daemon=True, name="the_koi_stream_mdns").start()
     _ensure_port80_redirect(port)
-    threading.Thread(target=_self_check, args=(port,), daemon=True, name="the_pond_selfcheck").start()
+    threading.Thread(target=_self_check, args=(port,), daemon=True, name="the_koi_stream_selfcheck").start()
 
   app.run(host="0.0.0.0", port=port, threaded=True, debug=False)
 

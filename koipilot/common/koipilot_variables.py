@@ -48,7 +48,7 @@ NON_DRIVING_GEARS = [GearShifter.neutral, GearShifter.park, GearShifter.reverse,
 
 KOIPILOT_API = "https://koipilot.com/api"
 
-RESOURCES_REPO = "FrogAi/KoiPilot-Resources"
+RESOURCES_REPO = "KoiAi/KoiPilot-Resources"
 
 ACTIVE_THEME_PATH = Path(__file__).parents[1] / "assets/active_theme"
 CITY_LOOKUP_PATH = Path(BASEDIR) / "koipilot/assets/city_lookup.sqlite"
@@ -217,14 +217,14 @@ koipilot_default_params: list[tuple[str, str | bytes, int, str]] = [
   ("CurvatureData", "", 2, ""),
   ("CurveSpeedController", "1", 1, "0"),
   ("CustomAlerts", "0", 0, "0"),
-  ("CustomColors", "frog", 0, "stock"),
+  ("CustomColors", "koi", 0, "stock"),
   ("CustomCruise", "1", 2, "1"),
   ("CustomCruiseLong", "5", 2, "5"),
   ("CustomDistanceIcons", "stock", 0, "stock"),
-  ("CustomIcons", "frog-animated", 0, "stock"),
+  ("CustomIcons", "koi-animated", 0, "stock"),
   ("CustomPersonalities", "0", 2, "0"),
-  ("CustomSignals", "frog", 0, "stock"),
-  ("CustomSounds", "frog", 0, "stock"),
+  ("CustomSignals", "koi", 0, "stock"),
+  ("CustomSounds", "koi", 0, "stock"),
   ("CustomUI", "1", 1, "0"),
   ("DecelerationProfile", "1", 2, "0"),
   ("DeveloperMetrics", "1", 3, "0"),
@@ -263,7 +263,7 @@ koipilot_default_params: list[tuple[str, str | bytes, int, str]] = [
   ("FPSCounter", "1", 3, "0"),
   ("KoiPilotStats", "", 0, ""),
   ("KoiPilotTelemetry", "1", 0, "1"),
-  ("FrogsGoMoosTweak", "1", 2, "0"),
+  ("KoisGoMoosTweak", "1", 2, "0"),
   ("FullMap", "0", 2, "0"),
   ("GasRegenCmd", "1", 2, "0"),
   ("GithubSshKeys", "", 0, ""),
@@ -446,7 +446,7 @@ koipilot_default_params: list[tuple[str, str | bytes, int, str]] = [
   ("StandbyMode", "0", 1, "0"),
   ("StartAccel", "", 3, ""),
   ("StartAccelStock", "", 3, ""),
-  ("StartupMessageBottom", "Human-tested, frog-approved 🐸", 0, "Always keep hands on wheel and eyes on road"),
+  ("StartupMessageBottom", "Human-tested, koi-approved 🐸", 0, "Always keep hands on wheel and eyes on road"),
   ("StartupMessageTop", "Hop in and buckle up!", 0, "Be ready to take over at any time"),
   ("StaticPedalsOnUI", "0", 1, "0"),
   ("SteerDelay", "", 3, ""),
@@ -491,7 +491,7 @@ koipilot_default_params: list[tuple[str, str | bytes, int, str]] = [
   ("WarningSoftVolume", "101", 2, "101"),
   ("WeatherPresets", "0", 2, "0"),
   ("WeatherToken", "", 2, ""),
-  ("WheelIcon", "frog", 0, "stock"),
+  ("WheelIcon", "koi", 0, "stock"),
   ("WheelSpeed", "0", 2, "0")
 ]
 
@@ -517,8 +517,8 @@ class KoiPilotVariables:
     level = self.tuning_levels
     toggle = self.koipilot_toggles
 
-    toggle.frogs_go_moo = Path("/persist/frogsgomoo.py").is_file()
-    toggle.block_user = (self.development_branch or short_branch == "MAKE-PRS-HERE" or self.vetting_branch) and not toggle.frogs_go_moo
+    toggle.kois_go_moo = Path("/persist/koisgomoo.py").is_file()
+    toggle.block_user = (self.development_branch or short_branch == "MAKE-PRS-HERE" or self.vetting_branch) and not toggle.kois_go_moo
 
     toggle.tuning_level = params.get_int("TuningLevel") if params.get_bool("TuningLevelConfirmed") else 3
 
@@ -833,10 +833,10 @@ class KoiPilotVariables:
 
     toggle.koipilot_telemetry = params.get_bool("KoiPilotTelemetry") if toggle.tuning_level >= level["KoiPilotTelemetry"] else default.get_bool("KoiPilotTelemetry")
 
-    toggle.frogsgomoo_tweak = toggle.openpilot_longitudinal and toggle.car_make == "toyota" and (params.get_bool("FrogsGoMoosTweak") if toggle.tuning_level >= level["FrogsGoMoosTweak"] else default.get_bool("FrogsGoMoosTweak"))
-    toggle.stoppingDecelRate = 0.01 if toggle.frogsgomoo_tweak else toggle.stoppingDecelRate
-    toggle.vEgoStarting = 0.1 if toggle.frogsgomoo_tweak else toggle.vEgoStarting
-    toggle.vEgoStopping = 0.5 if toggle.frogsgomoo_tweak else toggle.vEgoStopping
+    toggle.koisgomoo_tweak = toggle.openpilot_longitudinal and toggle.car_make == "toyota" and (params.get_bool("KoisGoMoosTweak") if toggle.tuning_level >= level["KoisGoMoosTweak"] else default.get_bool("KoisGoMoosTweak"))
+    toggle.stoppingDecelRate = 0.01 if toggle.koisgomoo_tweak else toggle.stoppingDecelRate
+    toggle.vEgoStarting = 0.1 if toggle.koisgomoo_tweak else toggle.vEgoStarting
+    toggle.vEgoStopping = 0.5 if toggle.koisgomoo_tweak else toggle.vEgoStopping
 
     toggle.holiday_themes = params.get_bool("HolidayThemes") if toggle.tuning_level >= level["HolidayThemes"] else default.get_bool("HolidayThemes")
     toggle.current_holiday_theme = holiday_theme if toggle.holiday_themes else "stock"

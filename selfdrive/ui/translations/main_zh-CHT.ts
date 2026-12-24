@@ -791,11 +791,11 @@
         <translation type="gpt-5-generated">使用「實驗模式」時間</translation>
     </message>
     <message>
-        <source>Total Frog Chirps</source>
+        <source>Total Koi Chirps</source>
         <translation type="gpt-5-generated">青蛙鳴叫總數</translation>
     </message>
     <message>
-        <source>Total Frog Hops</source>
+        <source>Total Koi Hops</source>
         <translation type="gpt-5-generated">青蛙總跳躍數</translation>
     </message>
     <message>
@@ -811,7 +811,7 @@
         <translation type="gpt-5-generated">總駕駛時間</translation>
     </message>
     <message>
-        <source>Total Frog Squeaks</source>
+        <source>Total Koi Squeaks</source>
         <translation type="gpt-5-generated">青蛙吱吱聲總數</translation>
     </message>
     <message>
@@ -907,7 +907,7 @@
         <translation type="gpt-5-generated">雜訊</translation>
     </message>
     <message>
-        <source>Attempted Frog Murders</source>
+        <source>Attempted Koi Murders</source>
         <translation type="gpt-5-generated">企圖謀殺青蛙</translation>
     </message>
     <message>
@@ -1237,7 +1237,7 @@
         <translation type="gpt-5-generated">噪音</translation>
     </message>
     <message>
-        <source>Attempted Frog Murders</source>
+        <source>Attempted Koi Murders</source>
         <translation type="gpt-5-generated">企圖青蛙謀殺</translation>
     </message>
     <message>
@@ -3238,8 +3238,8 @@
         <translation type="gpt-5-generated">速限填充器</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked and connected to Wi-Fi, KoiPilot will automatically processes this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;在駕駛時自動收集缺失或不正確的速限&lt;/b&gt;，使用來自您的儀表板（若支援）、Mapbox，以及「Navigate on openpilot」的速限資訊。&lt;br&gt;&lt;br&gt;當您停車並連上 Wi‑Fi 時，KoiPilot 會自動將這些資料處理成一個檔案，以搭配位於「SpeedLimitFiller.koipilot.download」的工具使用。&lt;br&gt;&lt;br&gt;您可以在「The Pond」的「Download Speed Limits」選單中下載這個檔案。&lt;br&gt;&lt;br&gt;需要逐步指南嗎？請前往 KoiPilot Discord 的 &lt;b&gt;#speed-limit-filler&lt;/b&gt;！</translation>
+        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked and connected to Wi-Fi, KoiPilot will automatically processes this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;You can download this file from "The Koi Stream" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;在駕駛時自動收集缺失或不正確的速限&lt;/b&gt;，使用來自您的儀表板（若支援）、Mapbox，以及「Navigate on openpilot」的速限資訊。&lt;br&gt;&lt;br&gt;當您停車並連上 Wi‑Fi 時，KoiPilot 會自動將這些資料處理成一個檔案，以搭配位於「SpeedLimitFiller.koipilot.download」的工具使用。&lt;br&gt;&lt;br&gt;您可以在「The Koi Stream」的「Download Speed Limits」選單中下載這個檔案。&lt;br&gt;&lt;br&gt;需要逐步指南嗎？請前往 KoiPilot Discord 的 &lt;b&gt;#speed-limit-filler&lt;/b&gt;！</translation>
     </message>
     <message>
         <source>Cancel the speed-limit update?</source>
@@ -3330,7 +3330,7 @@ It will reset in %1 hours and %2 minutes.</source>
         <translation type="gpt-5-generated">輸入您的秘密 Mapbox 金鑰</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked, KoiPilot will automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.com".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
+        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked, KoiPilot will automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.com".&lt;br&gt;&lt;br&gt;You can download this file from "The Koi Stream" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3620,56 +3620,56 @@ Developer - 為資深愛好者提供高度自訂的設定</translation>
         <translation type="gpt-5-generated">自訂佈景主題</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The overall look and feel of openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;openpilot 的整體外觀與感受。&lt;/b&gt;在「The Pond」中使用「Theme Maker」來建立並分享你的自訂主題！</translation>
+        <source>&lt;b&gt;The overall look and feel of openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;openpilot 的整體外觀與感受。&lt;/b&gt;在「The Koi Stream」中使用「Theme Maker」來建立並分享你的自訂主題！</translation>
     </message>
     <message>
         <source>Color Scheme</source>
         <translation type="gpt-5-generated">配色方案</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The color scheme used throughout openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;openpilot 全域使用的配色方案。&lt;/b&gt;在「The Pond」中使用「Theme Maker」建立並分享你自己的主題！</translation>
+        <source>&lt;b&gt;The color scheme used throughout openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;openpilot 全域使用的配色方案。&lt;/b&gt;在「The Koi Stream」中使用「Theme Maker」建立並分享你自己的主題！</translation>
     </message>
     <message>
         <source>Distance Button</source>
         <translation type="gpt-5-generated">距離按鈕</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The distance button icons shown on the driving screen.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;駕駛畫面上顯示的距離按鈕圖示。&lt;/b&gt; 使用「The Pond」中的「Theme Maker」來建立並分享你自己的主題！</translation>
+        <source>&lt;b&gt;The distance button icons shown on the driving screen.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;駕駛畫面上顯示的距離按鈕圖示。&lt;/b&gt; 使用「The Koi Stream」中的「Theme Maker」來建立並分享你自己的主題！</translation>
     </message>
     <message>
         <source>Icon Pack</source>
         <translation type="gpt-5-generated">圖示套件</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The icon style used across openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;openpilot 全域使用的圖示風格。&lt;/b&gt;在「The Pond」中使用「Theme Maker」來建立並分享你的自訂主題！</translation>
+        <source>&lt;b&gt;The icon style used across openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;openpilot 全域使用的圖示風格。&lt;/b&gt;在「The Koi Stream」中使用「Theme Maker」來建立並分享你的自訂主題！</translation>
     </message>
     <message>
         <source>Sound Pack</source>
         <translation type="gpt-5-generated">音效套件</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The sound pack used by openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;openpilot 使用的音效包。&lt;/b&gt; 在「The Pond」中使用「Theme Maker」來建立並分享你自己的主題！</translation>
+        <source>&lt;b&gt;The sound pack used by openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;openpilot 使用的音效包。&lt;/b&gt; 在「The Koi Stream」中使用「Theme Maker」來建立並分享你自己的主題！</translation>
     </message>
     <message>
         <source>Steering Wheel</source>
         <translation type="gpt-5-generated">方向盤</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The steering-wheel icon&lt;/b&gt; shown at the top-right of the driving screen. Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;方向盤圖示&lt;/b&gt; 顯示在駕駛畫面右上角。使用「The Pond」中的「Theme Maker」來建立並分享你自己的主題！</translation>
+        <source>&lt;b&gt;The steering-wheel icon&lt;/b&gt; shown at the top-right of the driving screen. Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;方向盤圖示&lt;/b&gt; 顯示在駕駛畫面右上角。使用「The Koi Stream」中的「Theme Maker」來建立並分享你自己的主題！</translation>
     </message>
     <message>
         <source>Turn Signal</source>
         <translation type="gpt-5-generated">方向燈</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Themed turn-signal animations.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;主題化方向燈動畫。&lt;/b&gt; 使用「The Pond」中的「Theme Maker」來建立並分享你自己的主題！</translation>
+        <source>&lt;b&gt;Themed turn-signal animations.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;主題化方向燈動畫。&lt;/b&gt; 使用「The Koi Stream」中的「Theme Maker」來建立並分享你自己的主題！</translation>
     </message>
     <message>
         <source>Download Status</source>
@@ -4150,12 +4150,12 @@ Developer - 為資深愛好者提供高度自訂的設定</translation>
         <translation type="gpt-5-generated">&lt;b&gt;適用於通用汽車車輛的 KoiPilot 功能。&lt;/b&gt;</translation>
     </message>
     <message>
-        <source>FrogsGoMoo's Experimental Tune</source>
-        <translation type="gpt-5-generated">FrogsGoMoo 的實驗調校</translation>
+        <source>KoisGoMoo's Experimental Tune</source>
+        <translation type="gpt-5-generated">KoisGoMoo 的實驗調校</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Experimental GM tune by FrogsGoMoo&lt;/b&gt; that attempts to smoothen stopping and takeoff control. Use at your own risk!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;FrogsGoMoo 的實驗性 GM 調校&lt;/b&gt;，嘗試使停車與起步控制更順暢。風險自負！</translation>
+        <source>&lt;b&gt;Experimental GM tune by KoisGoMoo&lt;/b&gt; that attempts to smoothen stopping and takeoff control. Use at your own risk!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;KoisGoMoo 的實驗性 GM 調校&lt;/b&gt;，嘗試使停車與起步控制更順暢。風險自負！</translation>
     </message>
     <message>
         <source>Smooth Pedal Response on Hills</source>
@@ -4222,12 +4222,12 @@ Developer - 為資深愛好者提供高度自訂的設定</translation>
         <translation type="gpt-5-generated">&lt;b&gt;openpilot 用於匹配儀表板顯示速度的速度偏移量。&lt;/b&gt;</translation>
     </message>
     <message>
-        <source>FrogsGoMoo's Personal Tweaks</source>
-        <translation type="gpt-5-generated">FrogsGoMoo 的個人調整</translation>
+        <source>KoisGoMoo's Personal Tweaks</source>
+        <translation type="gpt-5-generated">KoisGoMoo 的個人調整</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Personal tweaks by FrogsGoMoo for quicker acceleration and smoother braking.&lt;/b&gt;</source>
-        <translation type="gpt-5-generated">&lt;b&gt;由 FrogsGoMoo 提供的個人化調整，以加快加速並使剎車更平順。&lt;/b&gt;</translation>
+        <source>&lt;b&gt;Personal tweaks by KoisGoMoo for quicker acceleration and smoother braking.&lt;/b&gt;</source>
+        <translation type="gpt-5-generated">&lt;b&gt;由 KoisGoMoo 提供的個人化調整，以加快加速並使剎車更平順。&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Lock Doors On Ignition Off After</source>

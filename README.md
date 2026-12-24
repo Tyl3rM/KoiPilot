@@ -53,18 +53,25 @@ We have detailed instructions for [how to install the harness and device in a ca
 
 <div align="center" style="text-align: center;">
 
-<h1>KoiPilot 🐸</h1>
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="koipilot/assets/brand/koipilot_lockup_on_dark.svg">
+    <img src="koipilot/assets/brand/koipilot_lockup_on_light.svg" alt="KoiPilot" width="440">
+  </picture>
+</h1>
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/FrogAi/KoiPilot)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/KoiAi/KoiPilot)
 [![Discord](https://img.shields.io/discord/1137853399715549214?label=Discord)](https://discord.koipilot.com)
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-July%204th%2C%202026-brightgreen)](https://github.com/FrogAi/KoiPilot/releases/latest)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-July%204th%2C%202026-brightgreen)](https://github.com/KoiAi/KoiPilot/releases/latest)
 [![Wiki](https://img.shields.io/badge/Wiki-KoiPilot-blue?logo=wiki)](https://koipilot.com/wiki/)
 
 </div>
 
 ------
 
-**KoiPilot** is a custom, community-driven, frog-themed fork of openpilot that grows and improves through the ideas and contributions of its users. It offers exciting new features and cutting-edge experiments that often arrive long before official releases. As an unofficial and highly experimental version of openpilot, **KoiPilot** should *always* be used with caution!
+**KoiPilot** is a custom, community-driven, Nissan-focused fork of openpilot that grows and improves through the ideas and contributions of its users. It offers exciting new features and cutting-edge experiments that often arrive long before official releases. As an unofficial and highly experimental version of openpilot, **KoiPilot** should *always* be used with caution!
+
+> **Attribution:** KoiPilot is a fork of [FrogPilot](https://github.com/FrogAi/FrogPilot) (by FrogAi/KoisGoMoo) and [openpilot](https://github.com/commaai/openpilot) (by comma.ai), both of which are MIT-licensed. All upstream copyright, license, and permission notices from openpilot, comma.ai, and FrogPilot are retained.
 
 openpilot vs **KoiPilot**
 ------
@@ -249,4 +256,4 @@ I'll do my best to respond promptly, but not every request can be addressed righ
 Star History
 ------
 
-[![Star History Chart](https://api.star-history.com/svg?repos=FrogAi/KoiPilot&type=Date)](https://www.star-history.com/#FrogAi/KoiPilot&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=KoiAi/KoiPilot&type=Date)](https://www.star-history.com/#KoiAi/KoiPilot&Date)

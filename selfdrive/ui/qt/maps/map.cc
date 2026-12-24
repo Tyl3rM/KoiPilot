@@ -344,7 +344,7 @@ void MapWindow::updateState(const UIState &s) {
   if (map_style != previous_map_style) {
     std::array<std::string, 12> styleUrls = {
       "mapbox://styles/commaai/clkqztk0f00ou01qyhsa5bzpj",     // Stock openpilot
-      "mapbox://styles/frogsgomoo/cmcfv151j000o01rcdxebhl76",  // FrogsGoMoo's Personalized Style
+      "mapbox://styles/koisgomoo/cmcfv151j000o01rcdxebhl76",  // KoisGoMoo's Personalized Style
       "mapbox://styles/mapbox/streets-v11",                    // Mapbox Streets
       "mapbox://styles/mapbox/outdoors-v11",                   // Mapbox Outdoors
       "mapbox://styles/mapbox/light-v10",                      // Mapbox Light

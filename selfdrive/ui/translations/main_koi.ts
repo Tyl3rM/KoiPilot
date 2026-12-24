@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.1" language="en-x-frog">
+<TS version="2.1" language="en-x-koi">
 <context>
     <name>AbstractAlert</name>
     <message>
@@ -791,12 +791,12 @@
         <translation type="gpt-5-generated">Ribbit time using "Experimental Mode", croak!</translation>
     </message>
     <message>
-        <source>Total Frog Chirps</source>
+        <source>Total Koi Chirps</source>
         <translation type="gpt-5-generated">Ribbit Count, total croaks</translation>
     </message>
     <message>
-        <source>Total Frog Hops</source>
-        <translation type="gpt-5-generated">Ribbit Total Frog Hops Croak</translation>
+        <source>Total Koi Hops</source>
+        <translation type="gpt-5-generated">Ribbit Total Koi Hops Croak</translation>
     </message>
     <message>
         <source>Total Drives</source>
@@ -811,8 +811,8 @@
         <translation type="gpt-5-generated">Ribbit Total Driving Time Croak</translation>
     </message>
     <message>
-        <source>Total Frog Squeaks</source>
-        <translation type="gpt-5-generated">Ribbit Tally of Frog Squeaks</translation>
+        <source>Total Koi Squeaks</source>
+        <translation type="gpt-5-generated">Ribbit Tally of Koi Squeaks</translation>
     </message>
     <message>
         <source>Total Goat Screams</source>
@@ -907,8 +907,8 @@
         <translation type="gpt-5-generated">Croaks</translation>
     </message>
     <message>
-        <source>Attempted Frog Murders</source>
-        <translation type="gpt-5-generated">Ribbit! Attempts at frog murders, croak!</translation>
+        <source>Attempted Koi Murders</source>
+        <translation type="gpt-5-generated">Ribbit! Attempts at koi murders, croak!</translation>
     </message>
     <message>
         <source>Total Mail Received</source>
@@ -1237,8 +1237,8 @@
         <translation type="gpt-5-generated">Ribbit-nice noises! Croak!</translation>
     </message>
     <message>
-        <source>Attempted Frog Murders</source>
-        <translation type="gpt-5-generated">Ribbit! Attempts at frog slayings, croak!</translation>
+        <source>Attempted Koi Murders</source>
+        <translation type="gpt-5-generated">Ribbit! Attempts at koi slayings, croak!</translation>
     </message>
     <message>
         <source>Total Mail Received</source>
@@ -3238,8 +3238,8 @@
         <translation type="gpt-5-generated">Ribbit Speed Limit Filler, croak!</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked and connected to Wi-Fi, KoiPilot will automatically processes this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Ribbit! Auto-snatch missing or wrong speed limits as you drive&lt;/b&gt; using speed limits from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When parked and on Wi‑Fi, KoiPilot will croak-croak process this data into a file for the tool at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;Hop to download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a lily-pad-by-lily-pad guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</translation>
+        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked and connected to Wi-Fi, KoiPilot will automatically processes this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;You can download this file from "The Koi Stream" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Ribbit! Auto-snatch missing or wrong speed limits as you drive&lt;/b&gt; using speed limits from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When parked and on Wi‑Fi, KoiPilot will croak-croak process this data into a file for the tool at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;Hop to download this file from "The Koi Stream" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a lily-pad-by-lily-pad guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</translation>
     </message>
     <message>
         <source>Cancel the speed-limit update?</source>
@@ -3330,7 +3330,7 @@ It’ll reset in %1 hours and %2 minutes.</translation>
         <translation type="gpt-5-generated">Ribbit! Hop in your Secret Mapbox Key here, croak!</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked, KoiPilot will automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.com".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
+        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked, KoiPilot will automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.com".&lt;br&gt;&lt;br&gt;You can download this file from "The Koi Stream" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3472,7 +3472,7 @@ Advanced - Fine-tuning for experienced users
 Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">Choose your tuning level, ribbit. Lower keeps it simple; higher unlocks more toggles for fine control, croak.
 
-Minimal - For frogs who like it simple, easy lily-pad use
+Minimal - For kois who like it simple, easy lily-pad use
 Standard - Recommended for most tadpoles for a balanced splash
 Advanced - Fine-tuning for experienced hoppers
 Developer - Highly customizable settings for seasoned swamp pros</translation>
@@ -3620,56 +3620,56 @@ Developer - Highly customizable settings for seasoned swamp pros</translation>
         <translation type="gpt-5-generated">Ribbit! Custom Themes, croak!</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The overall look and feel of openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Ribbit! The overall look and feel of openpilot.&lt;/b&gt; Hop into "The Pond" and use the "Theme Maker" to craft and share your own themes, croak!</translation>
+        <source>&lt;b&gt;The overall look and feel of openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Ribbit! The overall look and feel of openpilot.&lt;/b&gt; Hop into "The Koi Stream" and use the "Theme Maker" to craft and share your own themes, croak!</translation>
     </message>
     <message>
         <source>Color Scheme</source>
         <translation type="gpt-5-generated">Ribbit Palette</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The color scheme used throughout openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;The color scheme used throughout openpilot.&lt;/b&gt; Ribbit! Use the "Theme Maker" in "The Pond" to craft and share your own splashy themes! Croak!</translation>
+        <source>&lt;b&gt;The color scheme used throughout openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;The color scheme used throughout openpilot.&lt;/b&gt; Ribbit! Use the "Theme Maker" in "The Koi Stream" to craft and share your own splashy themes! Croak!</translation>
     </message>
     <message>
         <source>Distance Button</source>
         <translation type="gpt-5-generated">Ribbit Distance Button croak</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The distance button icons shown on the driving screen.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Croak! The distance button icons shown on the driving screen.&lt;/b&gt; Ribbit! Use the "Theme Maker" in "The Pond" to craft and share your own themes!</translation>
+        <source>&lt;b&gt;The distance button icons shown on the driving screen.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Croak! The distance button icons shown on the driving screen.&lt;/b&gt; Ribbit! Use the "Theme Maker" in "The Koi Stream" to craft and share your own themes!</translation>
     </message>
     <message>
         <source>Icon Pack</source>
         <translation type="gpt-5-generated">Ribbit Pack</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The icon style used across openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Croak! The icon style splashed across openpilot.&lt;/b&gt; Hop into "Theme Maker" in "The Pond" to craft and share your own themes, ribbit!</translation>
+        <source>&lt;b&gt;The icon style used across openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Croak! The icon style splashed across openpilot.&lt;/b&gt; Hop into "Theme Maker" in "The Koi Stream" to craft and share your own themes, ribbit!</translation>
     </message>
     <message>
         <source>Sound Pack</source>
         <translation type="gpt-5-generated">Ribbit Rhythm Pack</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The sound pack used by openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Croak! The sound pack used by openpilot.&lt;/b&gt; Hop into "The Pond" and use the "Theme Maker" to craft and share your own themes, ribbit!</translation>
+        <source>&lt;b&gt;The sound pack used by openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Croak! The sound pack used by openpilot.&lt;/b&gt; Hop into "The Koi Stream" and use the "Theme Maker" to craft and share your own themes, ribbit!</translation>
     </message>
     <message>
         <source>Steering Wheel</source>
         <translation type="gpt-5-generated">Ribbit! Steering Wheel, croak!</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The steering-wheel icon&lt;/b&gt; shown at the top-right of the driving screen. Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;The steering-wheel icon&lt;/b&gt; croaks at top-right of the driving screen. Ribbit! Use the "Theme Maker" in "The Pond" to craft and share your own themes!</translation>
+        <source>&lt;b&gt;The steering-wheel icon&lt;/b&gt; shown at the top-right of the driving screen. Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;The steering-wheel icon&lt;/b&gt; croaks at top-right of the driving screen. Ribbit! Use the "Theme Maker" in "The Koi Stream" to craft and share your own themes!</translation>
     </message>
     <message>
         <source>Turn Signal</source>
         <translation type="gpt-5-generated">Ribbit Signal</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Themed turn-signal animations.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Ribbit! Themed turn-signal animations.&lt;/b&gt; Hop into "Theme Maker" in "The Pond" to craft and share your own themes, croak!</translation>
+        <source>&lt;b&gt;Themed turn-signal animations.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Ribbit! Themed turn-signal animations.&lt;/b&gt; Hop into "Theme Maker" in "The Koi Stream" to craft and share your own themes, croak!</translation>
     </message>
     <message>
         <source>Download Status</source>
@@ -3908,7 +3908,7 @@ Developer - Highly customizable settings for seasoned swamp pros</translation>
     </message>
     <message>
         <source>&lt;b&gt;Use KoiPilot's developer metrics on your next drive&lt;/b&gt; to diagnose issues and improve bug reports.</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Ribbit! Use KoiPilot’s dev metrics next drive&lt;/b&gt; to sniff issues and leapfrog bug reports, croak!</translation>
+        <translation type="gpt-5-generated">&lt;b&gt;Ribbit! Use KoiPilot’s dev metrics next drive&lt;/b&gt; to sniff issues and leapkoi bug reports, croak!</translation>
     </message>
     <message>
         <source>Flash Panda</source>
@@ -4044,7 +4044,7 @@ Developer - Highly customizable settings for seasoned swamp pros</translation>
     </message>
     <message>
         <source>Please describe what's happening</source>
-        <translation type="gpt-5-generated">Ribbit! Please croak what’s happening so this frog can hop to help!</translation>
+        <translation type="gpt-5-generated">Ribbit! Please croak what’s happening so this koi can hop to help!</translation>
     </message>
     <message>
         <source>Send Report</source>
@@ -4150,12 +4150,12 @@ Developer - Highly customizable settings for seasoned swamp pros</translation>
         <translation type="gpt-5-generated">&lt;b&gt;Ribbit! KoiPilot features for General Motors vehicles, croak.&lt;/b&gt;</translation>
     </message>
     <message>
-        <source>FrogsGoMoo's Experimental Tune</source>
+        <source>KoisGoMoo's Experimental Tune</source>
         <translation type="gpt-5-generated">RibbitGoMoo’s Experimental Tune, croak!</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Experimental GM tune by FrogsGoMoo&lt;/b&gt; that attempts to smoothen stopping and takeoff control. Use at your own risk!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Croaky GM tune by FrogsGoMoo&lt;/b&gt; that tries to smooth stop-and-go hops. Use at your own risk, ribbit!</translation>
+        <source>&lt;b&gt;Experimental GM tune by KoisGoMoo&lt;/b&gt; that attempts to smoothen stopping and takeoff control. Use at your own risk!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Croaky GM tune by KoisGoMoo&lt;/b&gt; that tries to smooth stop-and-go hops. Use at your own risk, ribbit!</translation>
     </message>
     <message>
         <source>Smooth Pedal Response on Hills</source>
@@ -4222,12 +4222,12 @@ Developer - Highly customizable settings for seasoned swamp pros</translation>
         <translation type="gpt-5-generated">&lt;b&gt;Ribbit! The speed offset openpilot uses to match the dashboard speed, croak.&lt;/b&gt;</translation>
     </message>
     <message>
-        <source>FrogsGoMoo's Personal Tweaks</source>
+        <source>KoisGoMoo's Personal Tweaks</source>
         <translation type="gpt-5-generated">RibbitGoMoo’s Personal Tweaks, croak!</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Personal tweaks by FrogsGoMoo for quicker acceleration and smoother braking.&lt;/b&gt;</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Ribbit! FrogsGoMoo’s hoppin’ tweaks for faster zooms and smoother stops, croak.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;Personal tweaks by KoisGoMoo for quicker acceleration and smoother braking.&lt;/b&gt;</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Ribbit! KoisGoMoo’s hoppin’ tweaks for faster zooms and smoother stops, croak.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Lock Doors On Ignition Off After</source>
@@ -6143,7 +6143,7 @@ This may take up to a minute, croak.</translation>
     </message>
     <message>
         <source>Let the driving model control the gas and brakes. openpilot will drive as it thinks a human would, including stopping for red lights and stop signs. Since the driving model decides the speed to drive, the set speed will only act as an upper bound. This is an alpha quality feature; mistakes should be expected.</source>
-        <translation type="gpt-5-generated">Ribbit! Let the driving model croak-control gas and brakes. openpilot hops like a human would, stopping at red lights and stop signs. Since the model chooses the pace, the set speed is only a lily-pad upper bound. This is alpha quality; expect froggy mistakes.</translation>
+        <translation type="gpt-5-generated">Ribbit! Let the driving model croak-control gas and brakes. openpilot hops like a human would, stopping at red lights and stop signs. Since the model chooses the pace, the set speed is only a lily-pad upper bound. This is alpha quality; expect koigy mistakes.</translation>
     </message>
     <message>
         <source>New Driving Visualization</source>

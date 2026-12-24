@@ -791,11 +791,11 @@
         <translation type="gpt-5-generated">เวลาที่ใช้ “โหมดทดลอง”</translation>
     </message>
     <message>
-        <source>Total Frog Chirps</source>
+        <source>Total Koi Chirps</source>
         <translation type="gpt-5-generated">จำนวนเสียงร้องกบทั้งหมด</translation>
     </message>
     <message>
-        <source>Total Frog Hops</source>
+        <source>Total Koi Hops</source>
         <translation type="gpt-5-generated">จำนวนการกระโดดของกบทั้งหมด</translation>
     </message>
     <message>
@@ -811,7 +811,7 @@
         <translation type="gpt-5-generated">เวลาขับขี่ทั้งหมด</translation>
     </message>
     <message>
-        <source>Total Frog Squeaks</source>
+        <source>Total Koi Squeaks</source>
         <translation type="gpt-5-generated">จำนวนเสียงเอี๊ยดกบทั้งหมด</translation>
     </message>
     <message>
@@ -907,7 +907,7 @@
         <translation type="gpt-5-generated">เสียงรบกวน</translation>
     </message>
     <message>
-        <source>Attempted Frog Murders</source>
+        <source>Attempted Koi Murders</source>
         <translation type="gpt-5-generated">พยายามฆ่ากบ</translation>
     </message>
     <message>
@@ -1237,7 +1237,7 @@
         <translation type="gpt-5-generated">เสียงดัง</translation>
     </message>
     <message>
-        <source>Attempted Frog Murders</source>
+        <source>Attempted Koi Murders</source>
         <translation type="gpt-5-generated">พยายามฆ่าเม่นอ๊บ</translation>
     </message>
     <message>
@@ -3238,8 +3238,8 @@
         <translation type="gpt-5-generated">ตัวเติมจำกัดความเร็ว</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked and connected to Wi-Fi, KoiPilot will automatically processes this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;รวบรวมข้อมูลจำกัดความเร็วที่ขาดหายหรือไม่ถูกต้องโดยอัตโนมัติขณะคุณขับ&lt;/b&gt; โดยใช้ข้อมูลจำกัดความเร็วจากแผงหน้าปัดของคุณ (หากรองรับ), Mapbox และ "Navigate on openpilot"&lt;br&gt;&lt;br&gt;เมื่อคุณจอดและเชื่อมต่อกับ Wi‑Fi แล้ว KoiPilot จะประมวลผลข้อมูลนี้โดยอัตโนมัติเป็นไฟล์เพื่อใช้กับเครื่องมือที่อยู่ที่ "SpeedLimitFiller.koipilot.download"&lt;br&gt;&lt;br&gt;คุณสามารถดาวน์โหลดไฟล์นี้ได้จาก "The Pond" ในเมนู "Download Speed Limits"&lt;br&gt;&lt;br&gt;ต้องการคำแนะนำทีละขั้นตอนหรือไม่? ไปที่ &lt;b&gt;#speed-limit-filler&lt;/b&gt; ใน KoiPilot Discord!</translation>
+        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked and connected to Wi-Fi, KoiPilot will automatically processes this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;You can download this file from "The Koi Stream" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;รวบรวมข้อมูลจำกัดความเร็วที่ขาดหายหรือไม่ถูกต้องโดยอัตโนมัติขณะคุณขับ&lt;/b&gt; โดยใช้ข้อมูลจำกัดความเร็วจากแผงหน้าปัดของคุณ (หากรองรับ), Mapbox และ "Navigate on openpilot"&lt;br&gt;&lt;br&gt;เมื่อคุณจอดและเชื่อมต่อกับ Wi‑Fi แล้ว KoiPilot จะประมวลผลข้อมูลนี้โดยอัตโนมัติเป็นไฟล์เพื่อใช้กับเครื่องมือที่อยู่ที่ "SpeedLimitFiller.koipilot.download"&lt;br&gt;&lt;br&gt;คุณสามารถดาวน์โหลดไฟล์นี้ได้จาก "The Koi Stream" ในเมนู "Download Speed Limits"&lt;br&gt;&lt;br&gt;ต้องการคำแนะนำทีละขั้นตอนหรือไม่? ไปที่ &lt;b&gt;#speed-limit-filler&lt;/b&gt; ใน KoiPilot Discord!</translation>
     </message>
     <message>
         <source>Cancel the speed-limit update?</source>
@@ -3330,7 +3330,7 @@ It will reset in %1 hours and %2 minutes.</source>
         <translation type="gpt-5-generated">ป้อน Secret Mapbox Key ของคุณ</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked, KoiPilot will automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.com".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
+        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked, KoiPilot will automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.com".&lt;br&gt;&lt;br&gt;You can download this file from "The Koi Stream" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3620,56 +3620,56 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">ธีมกำหนดเอง</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The overall look and feel of openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;รูปลักษณ์และความรู้สึกโดยรวมของ openpilot&lt;/b&gt; ใช้ "Theme Maker" ใน "The Pond" เพื่อสร้างและแบ่งปันธีมของคุณเอง!</translation>
+        <source>&lt;b&gt;The overall look and feel of openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;รูปลักษณ์และความรู้สึกโดยรวมของ openpilot&lt;/b&gt; ใช้ "Theme Maker" ใน "The Koi Stream" เพื่อสร้างและแบ่งปันธีมของคุณเอง!</translation>
     </message>
     <message>
         <source>Color Scheme</source>
         <translation type="gpt-5-generated">โทนสี</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The color scheme used throughout openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;ชุดสีที่ใช้ทั่วทั้ง openpilot&lt;/b&gt; ใช้ "Theme Maker" ใน "The Pond" เพื่อสร้างและแชร์ธีมของคุณเอง!</translation>
+        <source>&lt;b&gt;The color scheme used throughout openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;ชุดสีที่ใช้ทั่วทั้ง openpilot&lt;/b&gt; ใช้ "Theme Maker" ใน "The Koi Stream" เพื่อสร้างและแชร์ธีมของคุณเอง!</translation>
     </message>
     <message>
         <source>Distance Button</source>
         <translation type="gpt-5-generated">ปุ่มระยะห่าง</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The distance button icons shown on the driving screen.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;ไอคอนปุ่มระยะห่างที่แสดงบนหน้าจอขณะขับขี่&lt;/b&gt; ใช้ "Theme Maker" ใน "The Pond" เพื่อสร้างและแชร์ธีมของคุณเอง!</translation>
+        <source>&lt;b&gt;The distance button icons shown on the driving screen.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;ไอคอนปุ่มระยะห่างที่แสดงบนหน้าจอขณะขับขี่&lt;/b&gt; ใช้ "Theme Maker" ใน "The Koi Stream" เพื่อสร้างและแชร์ธีมของคุณเอง!</translation>
     </message>
     <message>
         <source>Icon Pack</source>
         <translation type="gpt-5-generated">ชุดไอคอน</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The icon style used across openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;สไตล์ไอคอนที่ใช้ทั่วทั้ง openpilot&lt;/b&gt; ใช้ "Theme Maker" ใน "The Pond" เพื่อสร้างและแบ่งปันธีมของคุณเอง!</translation>
+        <source>&lt;b&gt;The icon style used across openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;สไตล์ไอคอนที่ใช้ทั่วทั้ง openpilot&lt;/b&gt; ใช้ "Theme Maker" ใน "The Koi Stream" เพื่อสร้างและแบ่งปันธีมของคุณเอง!</translation>
     </message>
     <message>
         <source>Sound Pack</source>
         <translation type="gpt-5-generated">แพ็กเสียง</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The sound pack used by openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;แพ็กเสียงที่ openpilot ใช้&lt;/b&gt; ใช้ "Theme Maker" ใน "The Pond" เพื่อสร้างและแชร์ธีมของคุณเอง!</translation>
+        <source>&lt;b&gt;The sound pack used by openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;แพ็กเสียงที่ openpilot ใช้&lt;/b&gt; ใช้ "Theme Maker" ใน "The Koi Stream" เพื่อสร้างและแชร์ธีมของคุณเอง!</translation>
     </message>
     <message>
         <source>Steering Wheel</source>
         <translation type="gpt-5-generated">พวงมาลัย</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The steering-wheel icon&lt;/b&gt; shown at the top-right of the driving screen. Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;ไอคอนพวงมาลัย&lt;/b&gt; จะแสดงที่มุมขวาบนของหน้าจอการขับขี่ ใช้ "Theme Maker" ใน "The Pond" เพื่อสร้างและแชร์ธีมของคุณเอง!</translation>
+        <source>&lt;b&gt;The steering-wheel icon&lt;/b&gt; shown at the top-right of the driving screen. Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;ไอคอนพวงมาลัย&lt;/b&gt; จะแสดงที่มุมขวาบนของหน้าจอการขับขี่ ใช้ "Theme Maker" ใน "The Koi Stream" เพื่อสร้างและแชร์ธีมของคุณเอง!</translation>
     </message>
     <message>
         <source>Turn Signal</source>
         <translation type="gpt-5-generated">สัญญาณเลี้ยว</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Themed turn-signal animations.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;แอนิเมชันไฟเลี้ยวตามธีม&lt;/b&gt; ใช้ "Theme Maker" ใน "The Pond" เพื่อสร้างและแชร์ธีมของคุณเอง!</translation>
+        <source>&lt;b&gt;Themed turn-signal animations.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;แอนิเมชันไฟเลี้ยวตามธีม&lt;/b&gt; ใช้ "Theme Maker" ใน "The Koi Stream" เพื่อสร้างและแชร์ธีมของคุณเอง!</translation>
     </message>
     <message>
         <source>Download Status</source>
@@ -4150,12 +4150,12 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">&lt;b&gt;ฟีเจอร์ KoiPilot สำหรับรถยนต์ General Motors.&lt;/b&gt;</translation>
     </message>
     <message>
-        <source>FrogsGoMoo's Experimental Tune</source>
-        <translation type="gpt-5-generated">การปรับจูนทดลองของ FrogsGoMoo</translation>
+        <source>KoisGoMoo's Experimental Tune</source>
+        <translation type="gpt-5-generated">การปรับจูนทดลองของ KoisGoMoo</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Experimental GM tune by FrogsGoMoo&lt;/b&gt; that attempts to smoothen stopping and takeoff control. Use at your own risk!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;การปรับแต่ง GM แบบทดลองโดย FrogsGoMoo&lt;/b&gt; ที่พยายามทำให้การหยุดและการออกตัวนุ่มนวลขึ้น ใช้งานโดยรับความเสี่ยงเอง!</translation>
+        <source>&lt;b&gt;Experimental GM tune by KoisGoMoo&lt;/b&gt; that attempts to smoothen stopping and takeoff control. Use at your own risk!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;การปรับแต่ง GM แบบทดลองโดย KoisGoMoo&lt;/b&gt; ที่พยายามทำให้การหยุดและการออกตัวนุ่มนวลขึ้น ใช้งานโดยรับความเสี่ยงเอง!</translation>
     </message>
     <message>
         <source>Smooth Pedal Response on Hills</source>
@@ -4222,12 +4222,12 @@ Developer - Highly customizable settings for seasoned enthusiasts</source>
         <translation type="gpt-5-generated">&lt;b&gt;ออฟเซ็ตความเร็วที่ openpilot ใช้เพื่อให้ตรงกับความเร็วบนหน้าปัดแสดงผล&lt;/b&gt;</translation>
     </message>
     <message>
-        <source>FrogsGoMoo's Personal Tweaks</source>
-        <translation type="gpt-5-generated">การปรับแต่งส่วนตัวของ FrogsGoMoo</translation>
+        <source>KoisGoMoo's Personal Tweaks</source>
+        <translation type="gpt-5-generated">การปรับแต่งส่วนตัวของ KoisGoMoo</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Personal tweaks by FrogsGoMoo for quicker acceleration and smoother braking.&lt;/b&gt;</source>
-        <translation type="gpt-5-generated">&lt;b&gt;การปรับแต่งส่วนบุคคลโดย FrogsGoMoo เพื่อการเร่งที่รวดเร็วขึ้นและการเบรกที่นุ่มนวลขึ้น&lt;/b&gt;</translation>
+        <source>&lt;b&gt;Personal tweaks by KoisGoMoo for quicker acceleration and smoother braking.&lt;/b&gt;</source>
+        <translation type="gpt-5-generated">&lt;b&gt;การปรับแต่งส่วนบุคคลโดย KoisGoMoo เพื่อการเร่งที่รวดเร็วขึ้นและการเบรกที่นุ่มนวลขึ้น&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Lock Doors On Ignition Off After</source>

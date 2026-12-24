@@ -426,7 +426,7 @@ def ffmpeg_mp4_wrap_process_builder(filename):
   return cache_path
 
 def format_git_date(raw_date: str):
-  from openpilot.koipilot.system.the_pond.helpers import format_ordinal_date
+  from openpilot.koipilot.system.the_koi_stream.helpers import format_ordinal_date
   return format_ordinal_date(datetime.strptime(raw_date.split()[1], "%Y-%m-%d"))
 
 def get_all_segment_names(footage_path):

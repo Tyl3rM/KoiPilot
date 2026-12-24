@@ -120,7 +120,7 @@ export function Home() {
       if (!state.data) return "";
       const { driveStats, softwareInfo } = state.data;
       return html`
-        <h1>The Pond</h1>
+        <h1>The Koi Stream</h1>
 
         <div class="drivingStats">
           ${DriveStat("All Time", driveStats?.all, state.unit)}

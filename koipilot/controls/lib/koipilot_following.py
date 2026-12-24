@@ -72,7 +72,7 @@ class KoiPilotFollowing:
       self.desired_follow_distance = 0
 
   def update_follow_values(self, lead_distance, v_ego, v_lead, koipilot_toggles):
-    # Offset by FrogAi for KoiPilot for a more natural approach to a faster lead
+    # Offset by KoiAi for KoiPilot for a more natural approach to a faster lead
     if v_lead > v_ego:
       distance_factor = max(lead_distance - (v_ego * self.t_follow), 1)
       accelerating_offset = float(np.clip(STOP_DISTANCE - v_ego, 1, distance_factor))
@@ -81,7 +81,7 @@ class KoiPilotFollowing:
       self.speed_jerk /= accelerating_offset
       self.t_follow /= accelerating_offset
 
-    # Offset by FrogAi for KoiPilot for a more natural approach to a slower lead
+    # Offset by KoiAi for KoiPilot for a more natural approach to a slower lead
     if v_lead < v_ego:
       distance_factor = max(lead_distance - (v_lead * self.t_follow), 1)
       braking_offset = float(np.clip(min(v_ego - v_lead, v_lead) - COMFORT_BRAKE, 1, distance_factor))

@@ -385,7 +385,7 @@ void KoiPilotModelPanel::showEvent(QShowEvent *event) {
   currentModel = modelFileToNameMap.value(modelKey);
   selectModelButton->setValue(currentModel);
 
-  bool parked = !s.scene.started || fs.koipilot_scene.parked || fs.koipilot_toggles.value("frogs_go_moo").toBool();
+  bool parked = !s.scene.started || fs.koipilot_scene.parked || fs.koipilot_toggles.value("kois_go_moo").toBool();
 
   deleteModelButton->setEnabled(!(allModelsDownloading || modelDownloading || noModelsDownloaded));
 
@@ -404,7 +404,7 @@ void KoiPilotModelPanel::updateState(const UIState &s, const KoiPilotUIState &fs
     return;
   }
 
-  bool parked = !started || fs.koipilot_scene.parked || fs.koipilot_toggles.value("frogs_go_moo").toBool();
+  bool parked = !started || fs.koipilot_scene.parked || fs.koipilot_toggles.value("kois_go_moo").toBool();
 
   if (allModelsDownloading || modelDownloading) {
     QString progress = QString::fromStdString(params_memory.get("ModelDownloadProgress"));

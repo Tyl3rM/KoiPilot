@@ -185,8 +185,8 @@ void Sidebar::updateState(const UIState &s, const KoiPilotUIState &fs) {
   setProperty("pandaStatus", QVariant::fromValue(pandaStatus));
 
   // KoiPilot variables
-  const SubMaster &frog_sm = *(fs.sm);
-  const cereal::KoiPilotDeviceState::Reader &koipilotDeviceState = frog_sm["koipilotDeviceState"].getKoipilotDeviceState();
+  const SubMaster &koi_sm = *(fs.sm);
+  const cereal::KoiPilotDeviceState::Reader &koipilotDeviceState = koi_sm["koipilotDeviceState"].getKoipilotDeviceState();
 
   if (isCPU || isGPU) {
     capnp::List<int8_t>::Reader cpu_loads = deviceState.getCpuUsagePercent();

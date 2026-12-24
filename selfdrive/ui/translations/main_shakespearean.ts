@@ -793,12 +793,12 @@
         <translation type="gpt-5-generated">Time Spent in "Experimental Mode"</translation>
     </message>
     <message>
-        <source>Total Frog Chirps</source>
-        <translation type="gpt-5-generated">Sum of Frogly Chirps</translation>
+        <source>Total Koi Chirps</source>
+        <translation type="gpt-5-generated">Sum of Koily Chirps</translation>
     </message>
     <message>
-        <source>Total Frog Hops</source>
-        <translation type="gpt-5-generated">Sum of Frogly Leaps</translation>
+        <source>Total Koi Hops</source>
+        <translation type="gpt-5-generated">Sum of Koily Leaps</translation>
     </message>
     <message>
         <source>Total Drives</source>
@@ -813,8 +813,8 @@
         <translation type="gpt-5-generated">Total Time Behind the Wheel</translation>
     </message>
     <message>
-        <source>Total Frog Squeaks</source>
-        <translation type="gpt-5-generated">Sum of Frogly Squeaks</translation>
+        <source>Total Koi Squeaks</source>
+        <translation type="gpt-5-generated">Sum of Koily Squeaks</translation>
     </message>
     <message>
         <source>Total Goat Screams</source>
@@ -911,8 +911,8 @@
         <translation type="gpt-5-generated">Noises</translation>
     </message>
     <message>
-        <source>Attempted Frog Murders</source>
-        <translation type="gpt-5-generated">Attempted Murders of Frogs</translation>
+        <source>Attempted Koi Murders</source>
+        <translation type="gpt-5-generated">Attempted Murders of Kois</translation>
     </message>
     <message>
         <source>Total Mail Received</source>
@@ -1244,8 +1244,8 @@
         <translation type="gpt-5-generated">Noises</translation>
     </message>
     <message>
-        <source>Attempted Frog Murders</source>
-        <translation type="gpt-5-generated">Attempted Slaughters of Frogs</translation>
+        <source>Attempted Koi Murders</source>
+        <translation type="gpt-5-generated">Attempted Slaughters of Kois</translation>
     </message>
     <message>
         <source>Total Mail Received</source>
@@ -3247,8 +3247,8 @@
         <translation type="gpt-5-generated">Speed Limit Filler, prithee</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked and connected to Wi-Fi, KoiPilot will automatically processes this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Whilst thou drivest, automatically gather speed limits that be lacking or in error&lt;/b&gt; using speed limits drawn from thy dashboard (an it be supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When thou art parked and joined to Wi‑Fi, KoiPilot shall automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;Thou canst download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Crav’st thou a step‑by‑step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</translation>
+        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked and connected to Wi-Fi, KoiPilot will automatically processes this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;You can download this file from "The Koi Stream" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Whilst thou drivest, automatically gather speed limits that be lacking or in error&lt;/b&gt; using speed limits drawn from thy dashboard (an it be supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When thou art parked and joined to Wi‑Fi, KoiPilot shall automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.download".&lt;br&gt;&lt;br&gt;Thou canst download this file from "The Koi Stream" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Crav’st thou a step‑by‑step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</translation>
     </message>
     <message>
         <source>Cancel the speed-limit update?</source>
@@ -3339,7 +3339,7 @@ It shall reset in %1 hours and %2 minutes.</translation>
         <translation type="gpt-5-generated">Prithee, enter thy Secret Mapbox Key</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked, KoiPilot will automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.com".&lt;br&gt;&lt;br&gt;You can download this file from "The Pond" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
+        <source>&lt;b&gt;Automatically collect missing or incorrect speed limits while you drive&lt;/b&gt; using speeds limits sourced from your dashboard (if supported), Mapbox, and "Navigate on openpilot".&lt;br&gt;&lt;br&gt;When you're parked, KoiPilot will automatically process this data into a file to be used with the tool located at "SpeedLimitFiller.koipilot.com".&lt;br&gt;&lt;br&gt;You can download this file from "The Koi Stream" in the "Download Speed Limits" menu.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the KoiPilot Discord!</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3629,56 +3629,56 @@ Developer - Most customizable settings for well-tried enthusiasts</translation>
         <translation type="gpt-5-generated">Custom Theams</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The overall look and feel of openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;The general visage and humours of openpilot.&lt;/b&gt; Employ the "Theme Maker" within "The Pond" to fashion and share thine own themes!</translation>
+        <source>&lt;b&gt;The overall look and feel of openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;The general visage and humours of openpilot.&lt;/b&gt; Employ the "Theme Maker" within "The Koi Stream" to fashion and share thine own themes!</translation>
     </message>
     <message>
         <source>Color Scheme</source>
         <translation type="gpt-5-generated">Colour Scheme</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The color scheme used throughout openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;The hueful livery employ’d throughout openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to fashion and share thine own themes!</translation>
+        <source>&lt;b&gt;The color scheme used throughout openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;The hueful livery employ’d throughout openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to fashion and share thine own themes!</translation>
     </message>
     <message>
         <source>Distance Button</source>
         <translation type="gpt-5-generated">Button of Distance</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The distance button icons shown on the driving screen.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;The distance button icons display’d upon the driving screen.&lt;/b&gt; Employ the "Theme Maker" in "The Pond" to fashion and share thine own themes!</translation>
+        <source>&lt;b&gt;The distance button icons shown on the driving screen.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;The distance button icons display’d upon the driving screen.&lt;/b&gt; Employ the "Theme Maker" in "The Koi Stream" to fashion and share thine own themes!</translation>
     </message>
     <message>
         <source>Icon Pack</source>
         <translation type="gpt-5-generated">Icon Pack</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The icon style used across openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;The icon style employ’d throughout openpilot.&lt;/b&gt; Betake thee to the "Theme Maker" in "The Pond" to fashion and share thine own themes!</translation>
+        <source>&lt;b&gt;The icon style used across openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;The icon style employ’d throughout openpilot.&lt;/b&gt; Betake thee to the "Theme Maker" in "The Koi Stream" to fashion and share thine own themes!</translation>
     </message>
     <message>
         <source>Sound Pack</source>
         <translation type="gpt-5-generated">Sound Pack</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The sound pack used by openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;The sound pack employ’d by openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to fashion and share thine own themes!</translation>
+        <source>&lt;b&gt;The sound pack used by openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;The sound pack employ’d by openpilot.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to fashion and share thine own themes!</translation>
     </message>
     <message>
         <source>Steering Wheel</source>
         <translation type="gpt-5-generated">Steering Wheel, thou noble helm</translation>
     </message>
     <message>
-        <source>&lt;b&gt;The steering-wheel icon&lt;/b&gt; shown at the top-right of the driving screen. Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;The steering-wheel icon&lt;/b&gt; doth appear at the top-right of the driving screen. Use the "Theme Maker" in "The Pond" to fashion and share thine own themes!</translation>
+        <source>&lt;b&gt;The steering-wheel icon&lt;/b&gt; shown at the top-right of the driving screen. Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;The steering-wheel icon&lt;/b&gt; doth appear at the top-right of the driving screen. Use the "Theme Maker" in "The Koi Stream" to fashion and share thine own themes!</translation>
     </message>
     <message>
         <source>Turn Signal</source>
         <translation type="gpt-5-generated">Turn Signal</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Themed turn-signal animations.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to create and share your own themes!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Themed turn-signal animations.&lt;/b&gt; Use the "Theme Maker" in "The Pond" to fashion and bequeath thine own themes!</translation>
+        <source>&lt;b&gt;Themed turn-signal animations.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to create and share your own themes!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Themed turn-signal animations.&lt;/b&gt; Use the "Theme Maker" in "The Koi Stream" to fashion and bequeath thine own themes!</translation>
     </message>
     <message>
         <source>Download Status</source>
@@ -4163,12 +4163,12 @@ Developer - Most customizable settings for well-tried enthusiasts</translation>
         <translation type="gpt-5-generated">&lt;b&gt;KoiPilot features for chariots of General Motors.&lt;/b&gt;</translation>
     </message>
     <message>
-        <source>FrogsGoMoo's Experimental Tune</source>
-        <translation type="gpt-5-generated">FrogsGoMoo’s Experimental Tune</translation>
+        <source>KoisGoMoo's Experimental Tune</source>
+        <translation type="gpt-5-generated">KoisGoMoo’s Experimental Tune</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Experimental GM tune by FrogsGoMoo&lt;/b&gt; that attempts to smoothen stopping and takeoff control. Use at your own risk!</source>
-        <translation type="gpt-5-generated">&lt;b&gt;An experimental GM tune by FrogsGoMoo&lt;/b&gt; that doth strive to smoothen halt and takeoff control. Use at thine own peril!</translation>
+        <source>&lt;b&gt;Experimental GM tune by KoisGoMoo&lt;/b&gt; that attempts to smoothen stopping and takeoff control. Use at your own risk!</source>
+        <translation type="gpt-5-generated">&lt;b&gt;An experimental GM tune by KoisGoMoo&lt;/b&gt; that doth strive to smoothen halt and takeoff control. Use at thine own peril!</translation>
     </message>
     <message>
         <source>Smooth Pedal Response on Hills</source>
@@ -4235,12 +4235,12 @@ Developer - Most customizable settings for well-tried enthusiasts</translation>
         <translation type="gpt-5-generated">&lt;b&gt;The speed offset which openpilot useth to match the speed upon the dashboard display.&lt;/b&gt;</translation>
     </message>
     <message>
-        <source>FrogsGoMoo's Personal Tweaks</source>
-        <translation type="gpt-5-generated">FrogsGoMoo’s Private Embellishments</translation>
+        <source>KoisGoMoo's Personal Tweaks</source>
+        <translation type="gpt-5-generated">KoisGoMoo’s Private Embellishments</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Personal tweaks by FrogsGoMoo for quicker acceleration and smoother braking.&lt;/b&gt;</source>
-        <translation type="gpt-5-generated">&lt;b&gt;Private embroid’ments by FrogsGoMoo for swifter acceleration and gentler braking.&lt;/b&gt;</translation>
+        <source>&lt;b&gt;Personal tweaks by KoisGoMoo for quicker acceleration and smoother braking.&lt;/b&gt;</source>
+        <translation type="gpt-5-generated">&lt;b&gt;Private embroid’ments by KoisGoMoo for swifter acceleration and gentler braking.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Lock Doors On Ignition Off After</source>

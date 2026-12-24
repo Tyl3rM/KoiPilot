@@ -148,7 +148,7 @@ def koipilot_thread():
     toggles_updated = (now - toggles_last_updated).total_seconds() <= 1
 
     run_update_checks |= params_memory.get_bool("ManualUpdateInitiated")
-    run_update_checks |= now.second == 0 and (now.minute % 60 == 0 or (now.minute % 5 == 0 and koipilot_toggles.frogs_go_moo))
+    run_update_checks |= now.second == 0 and (now.minute % 60 == 0 or (now.minute % 5 == 0 and koipilot_toggles.kois_go_moo))
     run_update_checks &= time_validated
 
     if run_update_checks:

@@ -41,7 +41,7 @@ KoiPilotDriveSummary::KoiPilotDriveSummary(QWidget *parent, bool randomEvents) :
     randomEventsMap.insert("thisIsFineSteerSaturated", tr("This Is Fine Moments"));
     randomEventsMap.insert("toBeContinued", tr("To Be Continued Moments"));
     randomEventsMap.insert("vCruise69", tr("Noices"));
-    randomEventsMap.insert("yourFrogTriedToKillMe", tr("Attempted Frog Murders"));
+    randomEventsMap.insert("yourKoiTriedToKillMe", tr("Attempted Koi Murders"));
     randomEventsMap.insert("youveGotMail", tr("Total Mail Received"));
   } else {
     listLayout->addWidget(createStatBox(tr("% of Drive With openpilot Engaged"), &engagementValue, this));

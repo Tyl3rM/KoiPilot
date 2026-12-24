@@ -12,15 +12,15 @@
     "alpha": 255
   },
   "Path": {
-    "red": 48,
-    "green": 255,
-    "blue": 156,
+    "red": 255,
+    "green": 140,
+    "blue": 0,
     "alpha": 255
   },
   "PathEdge": {
-    "red": 38,
-    "green": 209,
-    "blue": 125,
+    "red": 255,
+    "green": 140,
+    "blue": 0,
     "alpha": 255
   },
   "Sidebar1": {

@@ -43,7 +43,7 @@ class KoiPilotVCruise:
     v_ego_cluster = max(sm["carState"].vEgoCluster, v_ego)
     v_ego_diff = v_ego_cluster - v_ego
 
-    # FrogsGoMoo's Curve Speed Controller
+    # KoisGoMoo's Curve Speed Controller
     if v_ego > CRUISING_SPEED and sm["controlsState"].enabled and self.koipilot_planner.road_curvature_detected and koipilot_toggles.curve_speed_controller:
       self.csc.update_target(v_ego)
 
